@@ -2,14 +2,10 @@
 <html lang="it">
 
   <head>
+  <script src="privacy-consent.js" data-gtm="GTM-TDC4FVDX" data-analytics="no"></script>
 
-          <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-TDC4FVDX');</script>
-<!-- End Google Tag Manager -->
+
+          
 
   <!-- Verifica Google Search Console -->
   <meta name="google-site-verification" content="5-kam6aK3nMX8pb5dczefcCj29VOOaRr7Fop8z9jWI8" />
@@ -29,14 +25,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <!-- Canonical URL -->
   <link rel="canonical" href="https://www.cdstudiotecnico.it/contact.html">
 
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17708716400"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'AW-17708716400');
-</script>
+    
 
  <!-- Favicons ufficiali -->
 <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
@@ -573,9 +562,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             </div>
           </div>
 
-          <iframe
-            src="https://www.google.com/maps?q=Via%20Paolo%20Marchese%203%2C%2090040%20Montelepre%20PA&output=embed"
-            style="width:100%; height:300px; border:0;" allowfullscreen loading="lazy"></iframe>
+          <div id="cd-map" style="min-height:110px;padding:15px;text-align:center;border:1px solid #ccc;border-radius:8px"><p>La mappa esterna viene caricata soltanto su richiesta (Google Maps).</p><button type="button" id="cd-map-load" class="btn btn-outline-secondary">Carica mappa Google</button><noscript><a href="https://www.google.com/maps?q=Via%20Paolo%20Marchese%203%2C%2090040%20Montelepre%20PA&output=embed">Apri Google Maps</a></noscript></div><script>document.getElementById("cd-map-load").addEventListener("click",function(){const f=document.createElement("iframe");f.src="https://www.google.com/maps?q=Via%20Paolo%20Marchese%203%2C%2090040%20Montelepre%20PA&output=embed";f.title="Mappa dello studio";f.referrerPolicy="no-referrer";f.style="width:100%;height:300px;border:0";document.getElementById("cd-map").replaceChildren(f);});</script>
 
           <div class="highlight-box mt-4"
             style="background:#f8f9fa; border-radius:12px; padding:25px; box-shadow:0 3px 8px rgba(0,0,0,0.08);">
@@ -709,8 +696,11 @@ document.addEventListener("DOMContentLoaded", function () {
   const errorMessage = form.querySelector(".error-message");
   const sentMessage = form.querySelector(".sent-message");
 
+  let sending = false;
+  const submitButton = form.querySelector('button[type="submit"]');
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
+    if (sending) return;
 
     // ✅ Validazione HTML5 completa (campi vuoti o email errata)
     if (!form.checkValidity()) {
@@ -718,6 +708,7 @@ document.addEventListener("DOMContentLoaded", function () {
       return; // Ferma l’invio se non valido
     }
 
+    sending = true; if(submitButton) submitButton.disabled = true;
     loading.style.display = "block";
     errorMessage.style.display = "none";
     sentMessage.style.display = "none";
@@ -737,7 +728,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         setTimeout(() => {
   sentMessage.style.display = "none";
-  window.location.href = "https://www.cdstudiotecnico.it/grazie.html";
+  window.location.href = "grazie.html";
 }, 3000);
 
         // Nasconde il messaggio verde dopo 3 secondi
@@ -745,6 +736,7 @@ document.addEventListener("DOMContentLoaded", function () {
           sentMessage.style.display = "none";
         }, 3000);
       } else {
+        sending = false; if(submitButton) submitButton.disabled = false;
         const data = await response.json();
         if (data.errors) {
           errorMessage.textContent = data.errors.map(e => e.message).join(", ");
@@ -759,6 +751,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }, 3000);
       }
     } catch (error) {
+      sending = false; if(submitButton) submitButton.disabled = false;
       loading.style.display = "none";
       errorMessage.textContent = "Errore di connessione, controlla la rete.";
       errorMessage.style.display = "block";
