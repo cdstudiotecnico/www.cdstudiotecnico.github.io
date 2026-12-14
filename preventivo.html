@@ -447,7 +447,7 @@ Richiedi Preventivo Tecnico Online – Ing. Dario Cucchiara
    
 <!-- Link Privacy -->
 <div class="text-center" style="margin-bottom: 30px;">
-  <p>Compila il form e ricevi un preventivo su misura</p>
+  <p>Richiedi un preventivo su misura per il tuo incarico tecnico. Seleziona il servizio e descrivi brevemente le tue esigenze: l’ingegnere valuterà la richiesta e ti contatterà attraverso i recapiti indicati.</p>
   <br>
   <a href="privacy.html" target="_blank" style="color: #356c6c; font-weight: 500; text-decoration: none;">Privacy Policy</a>
 
@@ -462,31 +462,31 @@ Richiedi Preventivo Tecnico Online – Ing. Dario Cucchiara
             <!-- Nome e Cognome -->
             <div class="col-md-15">
               <label for="name-field" class="pb-2">Nome e Cognome</label>
-              <input type="text" name="name" id="name-field" class="form-control" required>
+              <input type="text" name="name" id="name-field" class="form-control" autocomplete="name" required>
             </div>
             
            <!-- Città -->
                         <div class="col-md-15">
-              <label for="name-field" class="pb-2">Città</label>
-              <input type="text" name="città" id="città-field" class="form-control" required>
+              <label for="città-field" class="pb-2">Città</label>
+              <input type="text" name="città" id="città-field" class="form-control" autocomplete="address-level2" required>
             </div>
             
             <!-- Indirizzo Residenza -->
             <div class="col-md-15">
-              <label for="name-field" class="pb-2">Indirizzo Residenza</label>
-              <input type="text" name="indirizzo residenza" id="indirizzo residenza-field" class="form-control" required>
+              <label for="indirizzo-residenza-field" class="pb-2">Indirizzo di residenza</label>
+              <input type="text" name="indirizzo residenza" id="indirizzo-residenza-field" class="form-control" autocomplete="street-address" required>
             </div>
 
             <!-- Cellulare -->
             <div class="col-md-15">
             <label for="cellulare-field" class="pb-2">Cellulare</label>
-            <input type="tel" name="cellulare" id="cellulare-field" class="form-control" required>
+            <input type="tel" name="cellulare" id="cellulare-field" class="form-control" autocomplete="tel" required>
             </div>
             
             <!-- Email -->
             <div class="col-md-15">
               <label for="email-field" class="pb-2">e-mail</label>
-              <input type="email" name="email" id="email-field" class="form-control" required>
+              <input type="email" name="email" id="email-field" class="form-control" autocomplete="email" required>
             </div>
 
             <!-- Servizio Richiesto -->
@@ -520,13 +520,13 @@ Richiedi Preventivo Tecnico Online – Ing. Dario Cucchiara
             <!-- Oggetto -->
             <div class="col-md-15">
               <label for="subject-field" class="pb-2">Oggetto</label>
-              <input type="text" name="subject" id="subject-field" class="form-control" required>
+              <input type="text" name="subject" id="subject-field" class="form-control" placeholder="Es. Perizia di stima immobiliare" required>
             </div>
 
             <!-- Messaggio -->
             <div class="col-md-15">
               <label for="message-field" class="pb-2">Messaggio</label>
-              <textarea name="message" id="message-field" class="form-control" rows="10" required></textarea>
+              <textarea name="message" id="message-field" class="form-control" rows="10" placeholder="Descrivi il servizio richiesto, il Comune interessato ed eventuali scadenze." required></textarea>
             </div>
 
             <!-- Messaggi e Pulsante -->
@@ -534,7 +534,7 @@ Richiedi Preventivo Tecnico Online – Ing. Dario Cucchiara
               <div class="loading" style="display:none;">Invio in corso...</div>
               <div class="error-message" style="display:none; color:red;">Errore durante l'invio! Riprova più tardi.</div>
               <div class="sent-message" style="display:none; color:green;">Messaggio inviato con successo! Ti risponderemo al più presto.</div>
-              <button type="submit" class="btn btn-primary px-4 py-2 mt-2">Invia</button>
+              <button type="submit" class="btn btn-primary px-4 py-2 mt-2">Invia richiesta di preventivo</button>
             </div>
 
           </div>
