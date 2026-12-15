@@ -244,140 +244,7 @@
   
   <link href="assets/css/main.css?v=editoriale-20261215" rel="stylesheet">
 
-<style>
-/* ======== SEZIONE PREVENTIVO – CENTRATA E PROPORZIONATA ======== */
 
-#preventivo {
-  background: #f8faf9;
-  padding: 60px 0 80px 0;
-}
-
-/* Link privacy centrato e distanziato */
-#preventivo .section-title a {
-  display: inline-block;
-  margin-top: 5px;
-  color: #102d4b;
-  font-weight: 500;
-  text-decoration: none;
-}
-
-#preventivo .section-title a:hover {
-  text-decoration: underline;
-}
-
-/* --- Contenitore centrato --- */
-#preventivo .container {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 0 20px;
-}
-
-/* --- BOX FORM (sfondo bianco) --- */
-#preventivo .php-email-form {
-  background: #ffffff;
-  border-radius: 18px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
-  padding: 45px 55px;
-  width: 100%;
-  max-width: 720px; /* box più compatto anche su schermo largo */
-  margin: 0 auto;
-  transition: all 0.3s ease;
-}
-
-#preventivo .php-email-form:hover {
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
-  transform: translateY(-2px);
-}
-
-/* --- CAMPI --- */
-#preventivo .php-email-form label {
-  font-weight: 600;
-  color: #102d4b;
-  margin-bottom: 6px;
-  text-align: left;
-}
-
-#preventivo .php-email-form input,
-#preventivo .php-email-form textarea,
-#preventivo .php-email-form select {
-  width: 100%;
-  border: 1.3px solid #ccc;
-  border-radius: 10px;
-  padding: 12px 15px;
-  font-size: 1rem;
-  background-color: #fdfdfd;
-  transition: all 0.3s ease;
-  box-sizing: border-box;
-}
-
-#preventivo .php-email-form input:focus,
-#preventivo .php-email-form textarea:focus,
-#preventivo .php-email-form select:focus {
-  border-color: #102d4b;
-  box-shadow: 0 0 0 3px rgba(53, 108, 108, 0.1);
-  outline: none;
-}
-
-/* --- BOTTONE INVIA --- */
-#preventivo .php-email-form button[type="submit"] {
-  background: #102d4b;
-  color: #fff;
-  font-weight: 600;
-  padding: 12px 40px;
-  border: none;
-  border-radius: 8px;
-  transition: all 0.3s ease;
-  margin-top: 15px;
-  align-self: flex-start;
-  box-shadow: 0 4px 10px rgba(53, 108, 108, 0.25);
-}
-
-#preventivo .php-email-form button[type="submit"]:hover {
-  background: #2d5858;
-  transform: translateY(-2px);
-}
-
-/* --- MESSAGGI --- */
-#preventivo .php-email-form .loading,
-#preventivo .php-email-form .error-message,
-#preventivo .php-email-form .sent-message {
-  font-size: 0.95rem;
-  margin-top: 10px;
-}
-
-/* === RESPONSIVE === */
-@media (max-width: 991px) {
-  #preventivo .php-email-form {
-    padding: 40px 35px;
-    max-width: 88%;
-  }
-}
-
-@media (max-width: 575px) {
-  #preventivo .php-email-form {
-    padding: 28px 22px;
-    border-radius: 15px;
-    max-width: 95%;
-  }
-
-  #preventivo .php-email-form label {
-    font-size: 0.95rem;
-  }
-
-  #preventivo .php-email-form input,
-  #preventivo .php-email-form textarea,
-  #preventivo .php-email-form select {
-    font-size: 0.95rem;
-    padding: 10px 13px;
-  }
-
-  #preventivo .php-email-form button[type="submit"] {
-    width: 100%;
-    text-align: center;
-  }
-}
-</style>
  
 </head>
 
@@ -409,70 +276,56 @@
   </header>
 
   <main class="main">
-  <h1 style="display:none;">
-Richiedi Preventivo Tecnico Online – Ing. Dario Cucchiara
-</h1>
+<section id="preventivo" class="contact section cd-form-section" aria-labelledby="cd-quote-heading">
+  <div class="cd-form-shell">
+    <div class="cd-form-intro">
+      <p class="cd-form-kicker">Consulenza tecnica in tutta Italia</p>
+      <h1 id="cd-quote-heading">Richiedi un preventivo</h1>
+      <p class="cd-form-lead">Descrivi la tua esigenza. Ti invieremo un preventivo personalizzato e le istruzioni per trasmettere la documentazione.</p>
+      <p class="cd-form-remote"><i class="bi bi-globe-americas" aria-hidden="true"></i> Gestisci il tuo incarico a distanza, senza recarti in sede.</p>
+    </div>
+    <nav class="cd-form-shortcuts" aria-label="Collegamenti rapidi"><a href="index.html" class="cd-home-shortcut" aria-label="Torna alla homepage di CD Studio Tecnico" title="Torna alla Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5M5 9v12h14V9M9 21v-7h6v7"/></svg><span>Home</span></a><a href="https://wa.me/393289250353?text=Buongiorno%2C%20vorrei%20richiedere%20un%20preventivo" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contatta CD Studio Tecnico su WhatsApp" title="WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 0 1 0 16c-1.5 0-2.9-.4-4.1-1.1l-.5-.3-2.6.7.7-2.5-.3-.5A8 8 0 0 1 12 4zm-3.5 3.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.5 1 2.7c.1.2 1.8 2.9 4.5 4 2.2.9 2.7.7 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.6-.4l-1.8-.8c-.3-.1-.5-.2-.7.1l-.8 1c-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.3-1.4-.8-.7-1.4-1.5-1.5-1.8-.2-.3 0-.4.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.4-.4-.4-.6-.4z"/></svg>
+<span>WhatsApp</span></a></nav>
+    <div class="cd-form-card">
+      <div class="cd-form-card-heading"><h2>I tuoi dati</h2><p>Compila tutti i campi per consentirci di valutare la richiesta.</p></div>
+      <form action="https://formspree.io/f/xjkpnylz" method="POST" class="php-email-form" novalidate>
 
-    <!-- Preventivo Section -->
-    
-    <section id="preventivo" class="contact section">
-
-    <!-- Logo Studio Tecnico -->
-      
- <div class="section-title" style="text-align: center; margin-top: 10px; margin-bottom: 10px;">
-      <!-- Section Title -->
-      <div class="container section-title">
-          <h2 style="font-weight: 700; color: #102d4b;">Richiedi un preventivo</h2>
-</div>
-   
-<!-- Link Privacy -->
-<div class="text-center" style="margin-bottom: 30px;">
-  <p><strong>Richiedi qualsiasi servizio tecnico da tutta Italia, senza spostarti.</strong> Seleziona la prestazione e descrivi le tue esigenze. Riceverai il preventivo e le istruzioni per trasmettere la documentazione di pertinenza. Lo Studio gestisce l’incarico e la consegna digitale degli elaborati, coordinando le verifiche obbligatorie quando necessarie.</p>
-  <br>
-  <a href="privacy.html" target="_blank" style="color: #102d4b; font-weight: 500; text-decoration: none;">Privacy Policy</a>
-
-</div>
-
-      <p class="text-center mx-auto" style="max-width:740px;">Per le <strong>Dichiarazioni di Conformità (DICO)</strong>, il rilascio avviene tramite la nostra impresa installatrice abilitata, con l’Ing. Dario Cucchiara responsabile tecnico, per le tipologie impiantistiche di abilitazione e dopo le verifiche prescritte.</p>
-      <!-- Form di Contatto per Preventivo -->
-      <div class="container">
-        <form action="https://formspree.io/f/xjkpnylz" method="POST" class="php-email-form" novalidate>
-
-          <div class="row gy-4">
+          <div class="cd-quote-fields">
 
             <!-- Nome e Cognome -->
-            <div class="col-md-15">
-              <label for="name-field" class="pb-2">Nome e Cognome</label>
+            <div class="col-12">
+              <label for="name-field" class="pb-2">Nome e cognome</label>
               <input type="text" name="name" id="name-field" class="form-control" autocomplete="name" required>
             </div>
             
            <!-- Città -->
-                        <div class="col-md-15">
+                        <div class="col-12">
               <label for="città-field" class="pb-2">Città</label>
               <input type="text" name="città" id="città-field" class="form-control" autocomplete="address-level2" required>
             </div>
             
             <!-- Indirizzo Residenza -->
-            <div class="col-md-15">
+            <div class="col-12">
               <label for="indirizzo-residenza-field" class="pb-2">Indirizzo di residenza</label>
               <input type="text" name="indirizzo residenza" id="indirizzo-residenza-field" class="form-control" autocomplete="street-address" required>
             </div>
 
             <!-- Cellulare -->
-            <div class="col-md-15">
+            <div class="col-12">
             <label for="cellulare-field" class="pb-2">Cellulare</label>
             <input type="tel" name="cellulare" id="cellulare-field" class="form-control" autocomplete="tel" required>
             </div>
             
             <!-- Email -->
-            <div class="col-md-15">
-              <label for="email-field" class="pb-2">e-mail</label>
+            <div class="col-12">
+              <label for="email-field" class="pb-2">Email</label>
               <input type="email" name="email" id="email-field" class="form-control" autocomplete="email" required>
             </div>
 
             <!-- Servizio Richiesto -->
-            <div class="col-md-15">
-              <label for="service-field" class="pb-2">Seleziona il Servizio Richiesto</label>
+            <div class="col-12">
+              <label for="service-field" class="pb-2">Servizio richiesto</label>
               <select name="service" id="service-field" class="form-control" required>
         <option value="">Seleziona</option>
         <option>Perizie Tecniche</option>
@@ -501,44 +354,37 @@ Richiedi Preventivo Tecnico Online – Ing. Dario Cucchiara
             </div>
 
             <!-- Oggetto -->
-            <div class="col-md-15">
+            <div class="col-12">
               <label for="subject-field" class="pb-2">Oggetto</label>
               <input type="text" name="subject" id="subject-field" class="form-control" placeholder="Es. Perizia di stima immobiliare" required>
             </div>
 
             <!-- Messaggio -->
-            <div class="col-md-15">
+            <div class="col-12">
               <label for="message-field" class="pb-2">Messaggio</label>
-              <textarea name="message" id="message-field" class="form-control" rows="10" placeholder="Descrivi il servizio richiesto, il Comune interessato ed eventuali scadenze." required></textarea>
+              <textarea name="message" id="message-field" class="form-control" rows="5" placeholder="Descrivi il servizio richiesto, il Comune interessato ed eventuali scadenze." required></textarea>
             </div>
 
             <!-- Messaggi e Pulsante -->
-            <div class="col-md-15 text-center">
+            <div class="col-12 cd-form-submit">
               <div class="loading" style="display:none;">Invio in corso...</div>
               <div class="error-message" style="display:none; color:red;">Errore durante l'invio! Riprova più tardi.</div>
               <div class="sent-message" style="display:none; color:green;">Messaggio inviato con successo! Ti risponderemo al più presto.</div>
-              <button type="submit" class="btn btn-primary px-4 py-2 mt-2">Invia richiesta di preventivo</button>
+              <p class="cd-form-privacy">Prima di inviare la richiesta, consulta l’<a href="privacy.html" target="_blank" rel="noopener">informativa sulla privacy</a>.</p>
+              <button type="submit" class="btn btn-primary">Invia richiesta di preventivo</button>
             </div>
 
           </div>
         </form>
-
-    </section><!-- /Preventivo Section -->
-
-<div style="display:none;">
-  <h2>Preventivo Tecnico Online – Studio di Ingegneria</h2>
-  <p>
-    Richiedi un preventivo tecnico professionale per perizie, certificazioni energetiche, progettazioni,
-    sanatorie edilizie, rilievi, pratiche urbanistiche, consulenze tecniche di parte e molto altro.
-    Assistenza rapida in tutta Italia grazie ai servizi digitali dello Studio Ing. Dario Cucchiara.
-  </p>
-  <p>
-    Compila il form e ricevi un preventivo dettagliato entro 24 ore. Servizi tecnici per privati,
-    aziende, professionisti e pubbliche amministrazioni.
-  </p>
-</div>
-        
-  </main>
+    </div>
+    <details class="cd-form-note">
+      <summary>Dichiarazioni di conformità (DICO)</summary>
+      <p>Il rilascio avviene tramite la nostra impresa installatrice abilitata, con l’Ing. Dario Cucchiara responsabile tecnico, per le tipologie impiantistiche di abilitazione e dopo le verifiche prescritte. Puoi avviare la pratica a distanza, seguendo le istruzioni per la documentazione e gli accertamenti necessari.</p>
+      <a href="services.html#dico">Approfondisci il servizio DICO</a>
+    </details>
+  </div>
+</section>
+</main>
 
   <footer id="footer" class="footer light-background">
     <div class="container">
@@ -655,9 +501,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   <!-- Main JS File -->
 <script src="assets/js/main.js"></script>
-<a href="https://wa.me/393289250353?text=Buongiorno%2C%20vorrei%20richiedere%20un%20preventivo" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contatta CD Studio Tecnico su WhatsApp" title="WhatsApp">
-  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 0 1 0 16c-1.5 0-2.9-.4-4.1-1.1l-.5-.3-2.6.7.7-2.5-.3-.5A8 8 0 0 1 12 4zm-3.5 3.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.5 1 2.7c.1.2 1.8 2.9 4.5 4 2.2.9 2.7.7 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.6-.4l-1.8-.8c-.3-.1-.5-.2-.7.1l-.8 1c-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.3-1.4-.8-.7-1.4-1.5-1.5-1.8-.2-.3 0-.4.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.4-.4-.4-.6-.4z"/></svg>
-</a>
-<a href="index.html" class="cd-home-shortcut" aria-label="Torna alla homepage di CD Studio Tecnico" title="Torna alla Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5M5 9v12h14V9M9 21v-7h6v7"/></svg><span>Home</span></a>
+
+
 </body>
 </html>

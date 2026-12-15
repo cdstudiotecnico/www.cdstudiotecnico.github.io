@@ -2387,3 +2387,75 @@ img.cd-brand-image[src*="logo-cd-studio-nuovo.webp"]{
 #footer .cd-footer-tax a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;pointer-events:none;cursor:text}
 #footer .social-links a:focus-visible,#footer .cd-footer-address a:focus-visible{outline:2px solid #ad873c;outline-offset:3px}
 #footer .credits{font-size:.8rem;color:#526174}
+
+/* Harmonized mobile layout and form flow: no floating controls over form fields. */
+:root{--cd-ink:#102d4b;--cd-muted:#45596c;--cd-border:#dfe5ec;--cd-gold:#ad873c;--cd-paper:#f7f9fc}
+.main .section-title h2:after{width:34px;height:2px;background:#ad873c}
+.main .section-title p{font-size:clamp(.95rem,1.3vw,1.03rem);line-height:1.65;color:#45596c;letter-spacing:0}
+.main .section-title>.section-title,.main .section-title>.container.section-title{padding-bottom:0}
+.main :is(.cd-home-card,.cd-service-card,.cd-review-card) p{line-height:1.65}
+#footer{padding:clamp(28px,5vw,44px) 0 24px}
+#footer .social-links{gap:6px;flex-wrap:wrap}
+#footer .social-links a{margin:0}
+.whatsapp-float{right:max(14px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:48px;height:48px;box-shadow:0 3px 12px rgba(16,45,75,.16)}
+.cd-home-shortcut{left:max(14px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));min-height:46px;padding:10px 14px;box-shadow:0 3px 12px rgba(16,45,75,.12)}
+.scroll-top.active{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+body.mobile-nav-active .whatsapp-float{visibility:hidden}
+.cd-form-section{padding:clamp(32px,5vw,64px) 0!important;background:#f7f9fc!important;color:#45596c}
+.cd-form-shell{width:min(100% - 36px,760px);margin:0 auto}
+.cd-form-intro{max-width:640px;margin:0 auto 20px;text-align:left}
+.cd-form-kicker{margin:0 0 9px!important;color:#78591d;font-size:.74rem;line-height:1.45;font-weight:650;letter-spacing:.075em;text-transform:uppercase}
+.cd-form-intro h1{font-size:clamp(28px,4.4vw,42px);line-height:1.18;letter-spacing:-.03em;color:#102d4b;margin:0 0 14px;text-wrap:balance}
+.cd-form-lead{font:400 clamp(15px,1.7vw,17px)/1.65 Roboto,system-ui,sans-serif;color:#45596c;margin:0 0 15px;text-wrap:pretty}
+.cd-form-remote{display:flex;align-items:flex-start;gap:8px;font-size:.86rem;line-height:1.5;color:#102d4b;margin:0}
+.cd-form-remote i{flex:none;color:#78591d}
+.cd-form-shortcuts{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 auto 22px;max-width:760px;padding:0}
+.cd-form-shortcuts .cd-home-shortcut,.cd-form-shortcuts .whatsapp-float{position:static!important;display:inline-flex!important;align-items:center;justify-content:center;gap:7px;min-height:44px;width:auto;height:auto;min-width:0;padding:9px 13px;border:1px solid #c9d4df;border-radius:6px;background:#fff;color:#102d4b;box-shadow:none;font:600 13px/1.4 system-ui,sans-serif;visibility:visible}
+.cd-form-shortcuts .whatsapp-float{border-color:#102d4b;background:#102d4b;color:#fff}
+.cd-form-shortcuts .whatsapp-float svg{width:20px;height:20px}
+.cd-form-shortcuts .cd-home-shortcut svg{width:17px;height:17px}
+.cd-form-shortcuts .whatsapp-float:hover{background:#214b70;color:#fff}
+.cd-form-shortcuts .cd-home-shortcut:hover{background:#edf1f5;color:#102d4b}
+.cd-form-card,#contact .info-box,#contact .form-box{padding:clamp(20px,4vw,34px);background:#fff;border:1px solid #dfe5ec;border-radius:12px;box-shadow:0 4px 18px rgba(16,45,75,.045);min-width:0}
+.cd-form-card-heading{margin:0 0 22px;text-align:left}
+.cd-form-card-heading h2{color:#102d4b;font-size:clamp(20px,2.4vw,25px);line-height:1.3;margin:0 0 7px}
+.cd-form-card-heading p{color:#526174;font-size:.9rem;line-height:1.55;margin:0}
+#preventivo .php-email-form,#contact .php-email-form{width:100%;max-width:100%;height:auto;flex:none;padding:0;margin:0;background:transparent;box-shadow:none;border:0;text-align:left;transform:none}
+#preventivo .php-email-form .cd-quote-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;align-items:start}
+#preventivo .cd-quote-fields>div{min-width:0;width:100%;margin:0;padding:0}
+#preventivo .cd-quote-fields>div:has(select,textarea,#subject-field),#preventivo .cd-form-submit{grid-column:1/-1}
+.cd-form-section .php-email-form label{display:block;color:#102d4b;font:600 14px/1.45 Roboto,system-ui,sans-serif;text-align:left!important;margin:0 0 7px;padding:0!important}
+.cd-form-section .php-email-form :is(input:not([type=hidden],[type=checkbox],[type=radio]),select,textarea){display:block;width:100%;min-width:0;min-height:46px;padding:11px 12px;background:#fff;border:1px solid #c3ceda;border-radius:7px;box-shadow:none;font:400 16px/1.45 Roboto,system-ui,sans-serif;color:#102d4b;scroll-margin-block:110px}
+.cd-form-section .php-email-form textarea{resize:vertical;min-height:130px}
+.cd-form-section .php-email-form :is(input,textarea,select):focus{border-color:#102d4b;box-shadow:0 0 0 3px rgba(16,45,75,.09)}
+.cd-form-privacy{font-size:.84rem;line-height:1.6;color:#526174;text-align:left;margin:3px 0 14px!important}
+.cd-form-privacy a{color:#102d4b;text-decoration:underline;text-underline-offset:3px}
+.cd-form-section .php-email-form button[type=submit]{width:100%;min-height:48px;border:1px solid #102d4b;border-radius:7px;padding:12px 18px;margin:0;background:#102d4b;color:#fff;box-shadow:none;font:600 15px/1.4 Roboto,system-ui,sans-serif;white-space:normal;transform:none}
+.cd-form-section .php-email-form button[type=submit]:hover{background:#214b70;color:#fff}
+.cd-form-note{background:#fff;border:1px solid #dfe5ec;border-left:3px solid #ad873c;border-radius:8px;margin:24px 0 0;padding:16px 18px}
+.cd-form-note summary{color:#102d4b;font-weight:600;line-height:1.45;cursor:pointer}
+.cd-form-note p{font-size:.9rem;line-height:1.65;margin:12px 0}
+.cd-form-note a{font-size:.9rem;color:#102d4b;text-decoration:underline}
+#contact .cd-contact-shell{max-width:1080px;padding-inline:18px;margin:0 auto}
+#contact .cd-contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:0;align-items:start}
+#contact .cd-contact-grid>.col-lg-6{width:100%;max-width:none;min-width:0;padding:0;margin:0}
+#contact .info-box .info-item{margin:0 0 18px!important;align-items:flex-start!important;box-shadow:none}
+#contact .info-box .info-item h3{font-size:1rem;margin:0 0 5px}
+#contact .info-box .info-item p{font-size:.95rem;line-height:1.5;overflow-wrap:anywhere;margin:0}
+#contact .info-box #cd-map{margin-top:22px}
+#contact .form-box .row{margin-top:0}
+body.contact-page .scroll-top{display:none!important}
+@media(max-width:767px){
+ .main>.section:not(.cd-form-section){padding-block:clamp(32px,6vw,48px)}
+ .main .section-title{padding-inline:14px;padding-block-end:22px}
+ .main .section-title h2{margin-bottom:14px;padding-bottom:15px}
+ .cd-form-shell{width:calc(100% - 32px)}
+ .cd-form-section{padding:30px 0 38px!important}
+ .cd-form-card,#contact .info-box,#contact .form-box{padding:20px 17px}
+ #preventivo .php-email-form .cd-quote-fields,#contact .cd-contact-grid{grid-template-columns:minmax(0,1fr);gap:17px}
+ .cd-form-shortcuts{margin-bottom:20px}
+ .cd-form-card-heading{margin-bottom:18px}
+ .whatsapp-float{width:46px;height:46px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+ .cd-home-shortcut{min-height:44px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+ .scroll-top.active{bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+}

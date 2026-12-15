@@ -243,217 +243,7 @@
   
   <link href="assets/css/main.css?v=editoriale-20261215" rel="stylesheet">
 
-<style>
-/* ====== SEZIONE CONTATTI – LAYOUT SIMMETRICO E RESPONSIVO ====== */
 
-/* Layout desktop: due box affiancati e della stessa altezza */
-@media (min-width: 992px) {
-  .contact .row {
-    display: flex;
-    align-items: stretch;
-    justify-content: center;
-    gap: 40px; /* Spazio tra i due box */
-  }
-
-  /* Ogni colonna prende metà larghezza */
-  .contact .col-lg-6 {
-    flex: 1;
-    max-width: 50%;
-    display: flex;
-    flex-direction: column;
-  }
-
-  /* Box sinistro (info + mappa + operatività) */
-  .contact .info-box {
-    flex: 1;
-    background: #ffffff;
-    border-radius: 15px;
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.1);
-    margin-top: 15px;
-    padding: 30px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  /* Aggiunge margini interni al contenuto del box sinistro */
-.contact .info-box > * {
-  margin-left: 10px;
-  margin-right: 10px;
-}
-
-  /* Box destro (form) – stessa dimensione del sinistro */
-  .contact .form-box {
-    flex: 1;
-    background: #ffffff;
-    border-radius: 15px;
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.1);
-    margin-top: 15px;
-    padding: 30px; /* Allarga solo il contenuto interno */
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  .contact .php-email-form {
-  width: 100%;
-  max-width: 100%;
-  padding-left: 15px;  /* ← margine interno sinistro */
-  padding-right: 15px; /* ← margine interno destro */
-}
-
-  /* Allineamento sinistro del contenuto del form */
-.contact .php-email-form {
-  text-align: left;        /* tutto il testo e gli elementi allineati a sinistra */
-}
-
-  /* Il form occupa tutta l’altezza disponibile nel box */
-  .contact .php-email-form {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  /* Mappa con bordi armonizzati */
-  .contact iframe {
-    border-radius: 10px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-  }
-}
-
-  /* Allinea a sinistra i campi Nome e Email nel form contatti */
-.contact .php-email-form .col-md-6 {
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start; /* forza allineamento sinistro */
-}
-
-/* Assicura che gli input si adattino alla larghezza del contenitore */
-.contact .php-email-form .col-md-6 input {
-  width: 100%;
-}
-
-/* ======== VERSIONE MOBILE E TABLET ======== */
-@media (max-width: 991px) {
-  /* Impilamento verticale */
-  .contact .row {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  /* Ogni box occupa tutta la larghezza ma con margine laterale */
-  .contact .col-lg-6 {
-    flex: 0 0 100%;
-    max-width: 100%;
-    margin-bottom: 30px;
-    margin-top: 30px;
-    padding-left: 15px;
-    padding-right: 15px;
-  }
-
-  /* Box sinistro (info + mappa) */
-  .contact .info-box {
-    width: 100%;
-    background: #ffffff;
-    border-radius: 15px;
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.1);
-    margin-top: 30px;
-    padding: 30px 30px;
-  }
-
-  /* Box destro (form) */
-  .contact .form-box {
-    width: 100%;
-    background: rgba(255, 255, 255, 0.95);
-    border-radius: 15px; /* o 20px per curve più dolci */
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15);
-    margin-top: 30px;
-    padding: 30px 30px;
-  }
-
-  /* Contenuto interno del form ben proporzionato */
-  .contact .php-email-form {
-    width: 100%;
-    padding-left: 15px;
-    padding-right: 15px;
-    text-align: left;
-    border-radius: 15px; /* o 20px per curve più dolci */
-    align-items: flex-start;
-  }
-
-  .contact .php-email-form .btn-send {
-    align-self: flex-start;
-  }
-
-  /* Mappa adattata */
-  .contact iframe {
-    width: 100%;
-    height: 250px;
-    border-radius: 10px;
-  }
-}
-
-  /* Pulsante INVIA - ottimizzazione margini */
-.contact .php-email-form .btn-send {
-  margin-top: 20px;   /* riduce spazio sopra */
-  margin-bottom: 20px; /* aggiunge aria sotto */
-  align-self: flex-start;
-}
-
-  /* Allineamento perfetto dei campi nel form contatti */
-@media (min-width: 992px) {
-  .contact .php-email-form .row {
-    margin-left: 0;
-    margin-right: 0;
-    margin-top: 20px;   /* riduce spazio sopra */
-    margin-bottom: 20px; /* aggiunge aria sotto */
-  }
-
-  .contact .php-email-form .col-md-6,
-  .contact .php-email-form .col-md-12 {
-    padding-left: 0;
-    padding-right: 0;
-  }
-
-  /* Etichette e input allineati a sinistra */
-  .contact .php-email-form label {
-    text-align: left;
-    width: 100%;
-  }
-
-  /* Input e textarea uguale larghezza */
-  .contact .php-email-form input,
-  .contact .php-email-form textarea {
-    width: 100%;
-  }
-}
-
-  /* Correzione allineamento su schermi molto larghi (desktop full HD e oltre) */
-@media (min-width: 1400px) {
-  .contact .container {
-    max-width: 1200px;      /* fissa larghezza centrale armoniosa */
-    margin: 0 auto;         /* centra il contenitore */
-    margin-top: 30px;
-    padding-left: 0;        /* elimina margine extra sinistro */
-    padding-right: 0;       /* elimina margine extra destro */
-  }
-
-  .contact .php-email-form .col-md-6,
-  .contact .php-email-form .col-md-12 {
-    padding-left: 0;
-    padding-right: 0;
-    border-radius: 15px; /* o 20px per curve più dolci */
-  }
-
-  .contact .php-email-form input,
-  .contact .php-email-form textarea {
-    width: 100%;
-  }
-}
-
-</style>
   
 </head>
 
@@ -488,25 +278,15 @@
   </header>
   <!-- End Header -->
 
-  <main class="main">
-  <h1 style="display:none;">Contatti – Ing. Dario Cucchiara, Studio Tecnico di Ingegneria Civile, Edile e Ambientale</h1>
-        <!-- Logo Studio Tecnico -->
-    <section id="contact" class="contact section">
- <div class="section-title" data-aos="fade-up" style="text-align: center; margin-top: 10px; margin-bottom: 10px;">
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-          <h2 style="font-weight: 700; color: #102d4b;">Contatti</h2>
-          <p>Compila il modulo e ti contatteremo presto</p>
-
-      <div style="height: 15px;"></div>
-
-          <!-- Link alla pagina Privacy -->
-      <p><a href="privacy.html" target="_blank" style="color: #102d4b; font-weight: 500; text-decoration: none;">Privacy Policy</a></p>
-        </div>
-      </div>
-
-  <div class="container" data-aos="fade-up" data-aos-delay="100">
-    <div class="row gy-4 align-items-stretch">
+  <main class="main"><section id="contact" class="contact section cd-form-section" aria-labelledby="cd-contact-heading">
+  <div class="cd-form-shell">
+    <div class="cd-form-intro"><p class="cd-form-kicker">CD Studio Tecnico</p><h1 id="cd-contact-heading">Contatti</h1><p class="cd-form-lead">Scrivici per informazioni, consulenze o richieste relative a un incarico. Operiamo in tutta Italia, anche a distanza.</p></div>
+    <nav class="cd-form-shortcuts" aria-label="Collegamenti rapidi"><a href="index.html" class="cd-home-shortcut" aria-label="Torna alla homepage di CD Studio Tecnico" title="Torna alla Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5M5 9v12h14V9M9 21v-7h6v7"/></svg><span>Home</span></a><a href="https://wa.me/393289250353?text=Buongiorno%2C%20vorrei%20richiedere%20un%20preventivo" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contatta CD Studio Tecnico su WhatsApp" title="WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 0 1 0 16c-1.5 0-2.9-.4-4.1-1.1l-.5-.3-2.6.7.7-2.5-.3-.5A8 8 0 0 1 12 4zm-3.5 3.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.5 1 2.7c.1.2 1.8 2.9 4.5 4 2.2.9 2.7.7 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.6-.4l-1.8-.8c-.3-.1-.5-.2-.7.1l-.8 1c-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.3-1.4-.8-.7-1.4-1.5-1.5-1.8-.2-.3 0-.4.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.4-.4-.4-.6-.4z"/></svg>
+<span>WhatsApp</span></a></nav>
+  </div>
+  <div class="container cd-contact-shell">
+    <div class="row cd-contact-grid">
 
       <!-- 📍 Colonna sinistra: Info e mappa -->
       <div class="col-lg-6">
@@ -519,7 +299,7 @@
             </a>
             <div>
               <h3>Sede</h3>
-              <p><a href="https://www.google.com/maps/dir/?api=1&destination=Via+Pisa+20,+90047+Partinico,+PA" target="_blank" title="Apri Google Maps e avvia il percorso" class="text-decoration-none">Via Pisa 20, 90047 Partinico, <span class="cd-province">in provincia di Palermo</span></a></p>
+              <p><a href="https://www.google.com/maps/dir/?api=1&destination=Via+Pisa+20,+90047+Partinico,+PA" target="_blank" title="Apri Google Maps e avvia il percorso" class="text-decoration-none">Via Pisa 20 · 90047 Partinico</a></p>
             </div>
           </div>
 
@@ -562,6 +342,7 @@
       <!-- ✉️ Colonna destra: Form -->
       <div class="col-lg-6">
         <div class="form-box">
+          <div class="cd-form-card-heading"><h2>Scrivici</h2><p>Compila tutti i campi del modulo.</p></div>
           <form action="https://formspree.io/f/xjkpnylz" method="POST" class="php-email-form" novalidate>
             <div class="row gy-3">
               
@@ -591,7 +372,7 @@
               </div>
               
               <div class="col-md-12 text-center">
-                <button type="submit" class="btn-send mt-3">Invia</button>
+                <p class="cd-form-privacy">Consulta l’<a href="privacy.html" target="_blank" rel="noopener">informativa sulla privacy</a>.</p><button type="submit" class="btn-send">Invia messaggio</button>
                 <div class="loading" style="display:none;">Invio in corso...</div>
                 <div class="error-message" style="display:none; color:red;">Errore durante l'invio!</div>
                 <div class="sent-message" style="display:none; color:green;">Messaggio inviato con successo!</div>
@@ -605,18 +386,7 @@
   </div>
 </section> 
 
-<div style="display:none;">
-  <h2>Contatti Studio Tecnico Ingegnere Palermo</h2>
-  <p>
-    Contatta l’Ing. Dario Cucchiara per consulenze tecniche, progettazioni, perizie, certificazioni energetiche
-    APE, pratiche urbanistiche e servizi di ingegneria civile, edile e ambientale. Lo Studio Tecnico opera da
-    Partinico e Montelepre (Palermo) ed è attivo in tutta Italia grazie ai servizi online.
-  </p>
-  <p>
-    Lo studio fornisce assistenza professionale per sanatorie edilizie, condoni, progettazione strutturale,
-    pratiche ENEA, direzione lavori, sicurezza cantieri e consulenze per privati, aziende e professionisti.
-  </p>
-</div>
+
     
   </main>
 
@@ -744,9 +514,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   <!-- Main JS File -->
 <script src="assets/js/main.js"></script>
-<a href="https://wa.me/393289250353?text=Buongiorno%2C%20vorrei%20richiedere%20un%20preventivo" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contatta CD Studio Tecnico su WhatsApp" title="WhatsApp">
-  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 0 1 0 16c-1.5 0-2.9-.4-4.1-1.1l-.5-.3-2.6.7.7-2.5-.3-.5A8 8 0 0 1 12 4zm-3.5 3.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.5 1 2.7c.1.2 1.8 2.9 4.5 4 2.2.9 2.7.7 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.6-.4l-1.8-.8c-.3-.1-.5-.2-.7.1l-.8 1c-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.3-1.4-.8-.7-1.4-1.5-1.5-1.8-.2-.3 0-.4.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.4-.4-.4-.6-.4z"/></svg>
-</a>
-<a href="index.html" class="cd-home-shortcut" aria-label="Torna alla homepage di CD Studio Tecnico" title="Torna alla Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5M5 9v12h14V9M9 21v-7h6v7"/></svg><span>Home</span></a>
+
+
 </body>
 </html>
