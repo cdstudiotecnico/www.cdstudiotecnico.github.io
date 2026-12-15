@@ -13,7 +13,7 @@
   --background-color: #ffffff; /* Background color for the entire website, including individual sections */
   --default-color: #444444; /* Default color used for the majority of the text content across the entire website */
   --heading-color: #222222; /* Color for headings, subheadings and title throughout the website */
-  --accent-color: #34b7a7; /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
+  --accent-color: #102d4b; /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
   --surface-color: #ffffff; /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background. */
   --contrast-color: #ffffff; /* Contrast color for text, ensuring readability against backgrounds of accent, heading, or default colors. */
 }
@@ -21,11 +21,11 @@
 /* Nav Menu Colors - The following color variables are used specifically for the navigation menu. They are separate from the global colors to allow for more customization options */
 :root {
   --nav-color: #444444;  /* The default color of the main navmenu links */
-  --nav-hover-color: #34b7a7; /* Applied to main navmenu links when they are hovered over or active */
+  --nav-hover-color: #102d4b; /* Applied to main navmenu links when they are hovered over or active */
   --nav-mobile-background-color: #ffffff; /* Used as the background color for mobile navigation menu */
   --nav-dropdown-background-color: #ffffff; /* Used as the background color for dropdown items that appear when hovering over primary navigation items */
   --nav-dropdown-color: #444444; /* Used for navigation links of the dropdown items in the navigation menu. */
-  --nav-dropdown-hover-color: #34b7a7; /* Similar to --nav-hover-color, this color is applied to dropdown navigation links when they are hovered over. */
+  --nav-dropdown-hover-color: #102d4b; /* Similar to --nav-hover-color, this color is applied to dropdown navigation links when they are hovered over. */
 }
 
 /* Color Presets - These classes override global colors when applied to any section or element, providing reuse of the sam color scheme. */
@@ -1975,7 +1975,7 @@ media (max-width: 576px) {
 .portfolio-text h4 {
   font-size: 1rem;
   font-weight: 600;
-  color: #2f4f4f;
+  color: #102d4b;
   margin-bottom: 8px;
   line-height: 1.45;
 }
@@ -2040,11 +2040,11 @@ media (max-width: 576px) {
     display: inline-block;
     margin: 6px 8px;
     padding: 8px 22px;
-    border: 2px solid #356c6c;
+    border: 2px solid #102d4b;
     border-radius: 30px;
     font-size: 0.95rem;
     font-weight: 500;
-    color: #356c6c;
+    color: #102d4b;
     background: transparent;
     transition: all 0.3s ease;
     cursor: pointer;
@@ -2052,7 +2052,7 @@ media (max-width: 576px) {
 
   .portfolio-filters .filter-btn:hover,
   .portfolio-filters .filter-btn.filter-active {
-    background: #356c6c;
+    background: #102d4b;
     color: #fff;
     box-shadow: 0 3px 10px rgba(0,0,0,0.15);
   }
@@ -2086,7 +2086,7 @@ media (max-width: 576px) {
   }
 
   .portfolio-info h4 {
-    color: #356c6c;
+    color: #102d4b;
     font-size: 1.05rem;
     font-weight: 600;
     margin-bottom: 8px;
@@ -2200,9 +2200,9 @@ h1, h2, h3, h4, h5, h6 {
 
 /* CTA secondaria - Richiedi Preventivo (Hero) */
 .cta-preventivo{
-  border:1.4px solid #356c6c !important;
-  color:#2b5555 !important;
-  background: rgba(53,108,108,0.06) !important;
+  border:1.4px solid #102d4b !important;
+  color:#102d4b !important;
+  background: rgba(16,45,75,0.06) !important;
   border-radius:30px !important;
   font-weight:500 !important;
   font-size:0.92rem !important;
@@ -2213,7 +2213,7 @@ h1, h2, h3, h4, h5, h6 {
 /* Hover / focus (mobile & desktop) */
 .cta-preventivo:hover,
 .cta-preventivo:focus{
-  background: rgba(53,108,108,0.12) !important;
+  background: rgba(16,45,75,0.12) !important;
   transform: translateY(-1px);
   box-shadow: 0 6px 16px rgba(0,0,0,0.10);
   text-decoration:none;
@@ -2285,3 +2285,18 @@ body:has(#cd-consent:not([hidden])) .whatsapp-float { visibility: hidden; }
 .cd-home-shortcut svg { width:17px; height:17px; flex:none; }
 body:has(#cd-consent:not([hidden])) .cd-home-shortcut, body.mobile-nav-active .cd-home-shortcut { visibility:hidden; }
 @media(prefers-reduced-motion:reduce){.cd-home-shortcut{transition:none}}
+
+/* Official identity: responsive logo, navy and gold. */
+:root{--heading-color:#102d4b;--cd-brand-gold:#ad873c}
+.header.light-background{--background-color:#fff;border-bottom:1px solid #e6dfd0;padding:10px 0}
+.header .container-fluid{gap:12px}
+.header .cd-brand-header{flex:0 1 270px;min-width:0}
+.header .cd-brand-header img{width:100%;height:auto;max-height:none;max-width:270px;object-fit:contain;margin:0}
+.cd-brand-image{display:inline-block;width:min(100%,320px);height:auto;max-width:100%;object-fit:contain;margin:10px 0 16px}
+.cd-hero-title{font-size:clamp(28px,4.5vw,46px);line-height:1.15;color:#102d4b;overflow-wrap:break-word}
+#hero{background-attachment:scroll!important;min-height: min(660px,85svh)!important;padding:48px 0}
+.header .navmenu>ul>li>a:before{background:#ad873c}
+@media(min-width:1200px) and (max-width:1450px){.header .cd-brand-header{flex-basis:220px}.header .navmenu>ul>li{padding:10px 7px}.header .navmenu a{font-size:13px}.header .header-social-links{padding-right:0;white-space:nowrap}}
+@media(max-width:1199px){.header .cd-brand-header{flex:0 1 240px;max-width:calc(100% - 112px)}.header .header-social-links{flex:none;padding-right:0}.header .navmenu{flex:none}}
+@media(max-width:480px){.header .cd-brand-header{flex:0 1 224px;max-width:calc(100% - 44px)}.header .header-social-links{display:none}.header .mobile-nav-toggle{margin:0}.header .container-fluid{gap:8px}#hero{min-height:0!important;padding:44px 0}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.header{transition:none}}
