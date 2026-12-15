@@ -1,0 +1,50 @@
+# INATTIVO: bozza per una migrazione separata, non copiare in workflows senza seguire pages-rollout.md.
+name: Pages after quality checks
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: production-pages
+  cancel-in-progress: false
+jobs:
+  quality:
+    uses: ./.github/workflows/site-quality.yml
+  package:
+    needs: quality
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble static site and confirm custom domain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat CNAME)" = www.cdstudiotecnico.it
+          mkdir published
+          git archive "$GITHUB_SHA" | tar -x -C published
+          rm -rf published/.github published/scripts published/.gitignore
+          rm -f published/package.json published/package-lock.json published/README.md
+          test -f published/index.html
+          test -f published/robots.txt
+          test -f published/sitemap.xml
+          test "$(cat published/CNAME)" = www.cdstudiotecnico.it
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: published
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy exact tested revision
+        id: deployment
+        uses: actions/deploy-pages@v4
