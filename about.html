@@ -258,9 +258,33 @@
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
   <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
   <link href="assets/css/main.css" rel="stylesheet">
 
+<style>
+.cd-reviews{background:#f6f7f9;padding:clamp(35px,6vw,72px) 0;color:#273747}
+.cd-reviews-heading{max-width:760px;text-align:center;margin:0 auto 30px}
+.cd-reviews-eyebrow{font-size:.78rem;letter-spacing:.11em;text-transform:uppercase;font-weight:600;color:#78591d;margin-bottom:8px}
+.cd-reviews-heading h2{color:#102d4b;font-size:clamp(25px,3.8vw,38px);line-height:1.2}
+.cd-reviews-heading>p:last-child{line-height:1.65}
+.cd-review-year{background:#fff;border:1px solid #dfe5ec;border-radius:8px;margin:12px 0}
+.cd-review-year>summary{display:flex;align-items:center;gap:12px;padding:15px 20px;cursor:pointer;list-style:none;color:#102d4b;font-size:1.15rem;font-weight:650}
+.cd-review-year>summary::-webkit-details-marker{display:none}
+.cd-review-year>summary:after{content:"+";font-size:1.4rem;line-height:1;color:#78591d}
+.cd-review-year[open]>summary:after{content:"−"}
+.cd-review-year-count{margin-left:auto;font-size:.82rem;color:#596776;font-weight:400;text-align:right}
+.cd-review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0 16px 16px}
+.cd-review-grid.cd-review-single{grid-template-columns:minmax(0,1fr)}
+.cd-review-card{border:1px solid #e4e9ef;border-radius:6px;padding:clamp(14px,2.4vw,22px);min-width:0;display:flex;flex-direction:column;align-items:flex-start;overflow-wrap:break-word}
+.cd-review-service{font-size:.82rem;color:#78591d;font-weight:600;margin:0 0 7px}
+.cd-review-stars{color:#927035;letter-spacing:.12em;font-size:.95rem;margin-bottom:9px}
+.cd-review-card blockquote{font-size:1rem;line-height:1.65;color:#26384a;border:0;padding:0;margin:0 0 18px;font-style:normal}
+.cd-review-by{margin-top:auto;display:flex;flex-direction:column;gap:3px;font-size:.84rem;color:#526174}
+.cd-review-by strong{color:#102d4b;font-size:.95rem}
+.cd-review-by a{color:#102d4b;text-decoration:underline;text-underline-offset:3px}
+.cd-reviews-note{font-size:.85rem;color:#526174;line-height:1.55;text-align:center;margin:20px auto 0;max-width:760px}
+.cd-review-year>summary:focus-visible,.cd-reviews a:focus-visible{outline:2px solid #af8a41;outline-offset:3px}
+@media(max-width:700px){.cd-review-grid{grid-template-columns:minmax(0,1fr);padding:0 10px 10px;gap:10px}.cd-review-year>summary{padding:14px}}
+</style>
 </head>
 
 <body class="about-page">
@@ -481,438 +505,20 @@
     </section><!-- /Stats Section -->
 
 <!-- Testimonials Section -->
-<section id="testimonials" class="testimonials section">
+<section id="testimonials" class="section cd-reviews" aria-labelledby="cd-reviews-title">
+<div class="container" style="max-width:1080px;">
+<div class="cd-reviews-heading"><p class="cd-reviews-eyebrow">Esperienze dei clienti</p><h2 id="cd-reviews-title">La fiducia si costruisce nel tempo</h2><p>Una selezione di testimonianze pubblicate su ProntoPro, raccolte nel corso degli anni.</p></div>
+<details class="cd-review-year" open><summary><span>2026</span><span class="cd-review-year-count">1 testimonianza</span></summary><div class="cd-review-grid cd-review-single"><article class="cd-review-card"><p class="cd-review-service">Perizia giurata</p><blockquote>“L’ing. CUCCHIARA è un professionista serio, preciso, puntuale e disponibile.”</blockquote><div class="cd-review-by"><strong>Pietro A.</strong><span>ProntoPro, 11 aprile 2026</span><a href="https://prontopro.it/costi-prezzi/perizia-giurata_117376" target="_blank" rel="noopener noreferrer">Fonte ProntoPro · estratto</a></div></article></div></details>
+<details class="cd-review-year" open><summary><span>2025</span><span class="cd-review-year-count">5 testimonianze</span></summary><div class="cd-review-grid"><article class="cd-review-card"><p class="cd-review-service">Perizie Immobiliari</p><span class="cd-review-stars" aria-label="5 stelle su 5">★★★★★</span><blockquote>“Professionalità a 360 gradi. Consigliato al 100%!”</blockquote><div class="cd-review-by"><strong>Rossella C.</strong><span>ProntoPro, 03 novembre 2025</span></div></article><article class="cd-review-card"><p class="cd-review-service">Dichiarazione di Conformità</p><span class="cd-review-stars" aria-label="5 stelle su 5">★★★★★</span><blockquote>“Professionista impeccabile, gentile e veloce! Consigliatissimo!”</blockquote><div class="cd-review-by"><strong>Donatella P.</strong><span>ProntoPro, 15 ottobre 2025</span></div></article><article class="cd-review-card"><p class="cd-review-service">Perito Termotecnico</p><span class="cd-review-stars" aria-label="5 stelle su 5">★★★★★</span><blockquote>“Molto professionale e persona di grande disponibilità. Oltre ad avermi fornito la perizia in tempi rapidi, mi ha aiutato concretamente a orientarmi in una situazione condominiale tutt'altro che semplice. Consigliatissimo.”</blockquote><div class="cd-review-by"><strong>Paolo C.</strong><span>ProntoPro, 14 ottobre 2025</span></div></article><article class="cd-review-card"><p class="cd-review-service">Pratiche GSE</p><span class="cd-review-stars" aria-label="5 stelle su 5">★★★★★</span><blockquote>“Serio e professionale, vivamente consigliato.”</blockquote><div class="cd-review-by"><strong>Marco D.</strong><span>ProntoPro, 30 luglio 2025</span></div></article><article class="cd-review-card"><p class="cd-review-service">Certificazione APE</p><span class="cd-review-stars" aria-label="5 stelle su 5">★★★★★</span><blockquote>“Posso solo valutare positivamente la mia esperienza con l'ingegnere! E' stato molto celere nel lavoro e disponibile. Ringrazion ancora.”</blockquote><div class="cd-review-by"><strong>Giada P.</strong><span>ProntoPro, 16 agosto 2025</span></div></article></div></details>
+<details class="cd-review-year"><summary><span>2024</span><span class="cd-review-year-count">2 testimonianze</span></summary><div class="cd-review-grid"><article class="cd-review-card"><p class="cd-review-service">Certificazione Energetica</p><span class="cd-review-stars" aria-label="5 stelle su 5">★★★★★</span><blockquote>“L’Ingegnere Cucchiara si è dimostrato altamente competente e trasparente, spiegando ogni passaggio con chiarezza. Servizio eccellente, lo consiglio senza esitazioni!”</blockquote><div class="cd-review-by"><strong>Gabriele D.</strong><span>ProntoPro, 04 dicembre 2024</span></div></article><article class="cd-review-card"><p class="cd-review-service">Certificazione APE</p><span class="cd-review-stars" aria-label="5 stelle su 5">★★★★★</span><blockquote>“Alta professionalità e competenza; puntuale e velocissimo. Consigliatissimo!”</blockquote><div class="cd-review-by"><strong>Gerlando A.</strong><span>ProntoPro, 24 luglio 2024</span></div></article></div></details>
+<details class="cd-review-year"><summary><span>2023</span><span class="cd-review-year-count">1 testimonianza</span></summary><div class="cd-review-grid cd-review-single"><article class="cd-review-card"><p class="cd-review-service">Certificazione Energetica</p><span class="cd-review-stars" aria-label="5 stelle su 5">★★★★★</span><blockquote>“Risposta veloce, grande professionalità e prezzo equo. Servizio rapido ed efficiente, lo consiglio!”</blockquote><div class="cd-review-by"><strong>Roberto S.</strong><span>ProntoPro, 23 luglio 2023</span></div></article></div></details>
+<details class="cd-review-year"><summary><span>2021</span><span class="cd-review-year-count">1 testimonianza</span></summary><div class="cd-review-grid cd-review-single"><article class="cd-review-card"><p class="cd-review-service">Certificazione Energetica</p><span class="cd-review-stars" aria-label="5 stelle su 5">★★★★★</span><blockquote>“Professionista, preciso, veloce A++ consiglio.”</blockquote><div class="cd-review-by"><strong>Bonvissuto T.</strong><span>ProntoPro, 16 marzo 2021</span></div></article></div></details>
+<details class="cd-review-year"><summary><span>2019</span><span class="cd-review-year-count">1 testimonianza</span></summary><div class="cd-review-grid cd-review-single"><article class="cd-review-card"><p class="cd-review-service">Certificazione Energetica</p><span class="cd-review-stars" aria-label="5 stelle su 5">★★★★★</span><blockquote>“Persona gradevole e affidabile, ha svolto il lavoro in modo preciso e veloce.”</blockquote><div class="cd-review-by"><strong>Melchiorre S.</strong><span>ProntoPro, 9 luglio 2019</span></div></article></div></details>
+<details class="cd-review-year"><summary><span>2018</span><span class="cd-review-year-count">1 testimonianza</span></summary><div class="cd-review-grid cd-review-single"><article class="cd-review-card"><p class="cd-review-service">Recensione da cliente esterno</p><span class="cd-review-stars" aria-label="5 stelle su 5">★★★★★</span><blockquote>“Bravissimo. Una professionalità e una conoscenza sul campo da lasciare a bocca aperta. Sempre disponibile. Davvero una persona in gamba!”</blockquote><div class="cd-review-by"><strong>Melchiorre S.</strong><span>ProntoPro, 8 marzo 2018</span></div></article></div></details>
+<p class="cd-reviews-note">Selezione non esaustiva delle recensioni disponibili. Gli estratti sono indicati come tali.</p>
+</div></section><!-- /Testimonials Section -->
 
-  <!-- Section Title -->
-  <div class="container section-title" data-aos="fade-up">
-    <h2>Recensioni Clienti</h2>
-    <p>La fiducia dei nostri clienti è il nostro miglior riconoscimento. Di seguito alcune testimonianze reali, che raccontano l’impegno, la professionalità e la serietà con cui CD Studio Tecnico affronta ogni incarico</p>
-  </div><!-- End Section Title -->
 
-  <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-    <div class="swiper init-swiper">
-      <script type="application/json" class="swiper-config">
-        {
-          "loop": true,
-          "speed": 600,
-          "autoplay": {
-            "delay": 6000
-          },
-          "slidesPerView": "auto",
-          "pagination": {
-            "el": ".swiper-pagination",
-            "type": "bullets",
-            "clickable": true
-          }
-        }
-      </script>
-
-      <div class="swiper-wrapper">
-
-                <!-- Testimonial 1 -->
-        <div class="swiper-slide">
-          <div class="testimonial-item">
-            <h3>Rossella C. <span style="font-weight:400; font-size:0.9em;">– ProntoPro, 03 novembre 2025</span></h3>
-            <h4>Perizie Immobiliari</h4>
-            <div class="stars">
-              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-            </div>
-            <p><i class="bi bi-quote quote-icon-left"></i>
-              <span>Professionalità a 360 gradi. Consigliato al 100%!</span>
-              <i class="bi bi-quote quote-icon-right"></i>
-            </p>
-          </div>
-        </div>
-        
-        <!-- Testimonial 2 -->
-        <div class="swiper-slide">
-          <div class="testimonial-item">
-            <h3>Tecla B. <span style="font-weight:400; font-size:0.9em;">– ProntoPro, 15 ottobre 2025</span></h3>
-            <h4>Stime Immobiliari</h4>
-            <div class="stars">
-              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-            </div>
-            <p><i class="bi bi-quote quote-icon-left"></i>
-              <span>Professionista eccezionale, economico, puntuale e bravissimo. Andate tranquilli!</span>
-              <i class="bi bi-quote quote-icon-right"></i>
-            </p>
-          </div>
-        </div>
-
-        <!-- Testimonial 3 -->
-        <div class="swiper-slide">
-          <div class="testimonial-item">
-            <h3>Donatella P. <span style="font-weight:400; font-size:0.9em;">– ProntoPro, 15 ottobre 2025</span></h3>
-            <h4>Dichiarazione di Conformità</h4>
-            <div class="stars">
-              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-            </div>
-            <p><i class="bi bi-quote quote-icon-left"></i>
-              <span>Professionista impeccabile, gentile e veloce! Consigliatissimo!</span>
-              <i class="bi bi-quote quote-icon-right"></i>
-            </p>
-          </div>
-        </div>
-
-                <!-- Testimonial 4 -->
-        <div class="swiper-slide">
-          <div class="testimonial-item">
-            <h3>Paolo C. <span style="font-weight:400; font-size:0.9em;">– ProntoPro, 14 ottobre 2025</span></h3>
-            <h4>Perito Termotecnico</h4>
-            <div class="stars">
-              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-            </div>
-            <p><i class="bi bi-quote quote-icon-left"></i>
-              <span>Molto professionale e persona di grande disponibilità. Oltre ad avermi fornito la perizia in tempi rapidi, mi ha aiutato concretamente a orientarmi in una situazione condominiale tutt'altro che semplice. Consigliatissimo.</span>
-              <i class="bi bi-quote quote-icon-right"></i>
-            </p>
-          </div>
-        </div>
-
-             <!-- Testimonial 5 -->
-        <div class="swiper-slide">
-          <div class="testimonial-item">
-            <h3>N.N. <span style="font-weight:400; font-size:0.9em;">– ProntoPro, 16 settembre 2025</span></h3>
-            <h4>Perizia Giurata</h4>
-            <div class="stars">
-              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-            </div>
-            <p><i class="bi bi-quote quote-icon-left"></i>
-              <span>Molto soddisfatta. Efficiente, è stato molto disponibile nonostante periodo di agosto; la pratica si è conclusa in breve tempo. Consiglio!</span>
-               <i class="bi bi-quote quote-icon-right"></i>
-            </p>
-          </div>
-        </div>
-
-                     <!-- Testimonial 6 -->
-        <div class="swiper-slide">
-          <div class="testimonial-item">
-            <h3>Erica C. <span style="font-weight:400; font-size:0.9em;">– ProntoPro, 15 agosto 2025</span></h3>
-            <h4>Perizie Immobiliari</h4>
-            <div class="stars">
-              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-            </div>
-            <p><i class="bi bi-quote quote-icon-left"></i>
-             <span>Il servizio ricevuto è stato ottimo. Lo studio è stato veloce, professionale, gentile e attento ai dettagli per fornirmi la perizia richiesta. Sono rimasta molto soddisfatta.</span>
-               <i class="bi bi-quote quote-icon-right"></i>
-            </p>
-          </div>
-        </div>
-
-                           <!-- Testimonial 7 -->
-        <div class="swiper-slide">
-          <div class="testimonial-item">
-            <h3>Marco D. <span style="font-weight:400; font-size:0.9em;">– ProntoPro, 30 luglio 2025</span></h3>
-            <h4>Pratiche GSE</h4>
-            <div class="stars">
-              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-            </div>
-            <p><i class="bi bi-quote quote-icon-left"></i>
-              <span>Serio e professionale, vivamente consigliato.</span>
-               <i class="bi bi-quote quote-icon-right"></i>
-            </p>
-          </div>
-        </div>
-
-                                   <!-- Testimonial 8 -->
-        <div class="swiper-slide">
-          <div class="testimonial-item">
-            <h3>Filippo C. <span style="font-weight:400; font-size:0.9em;">– ProntoPro, 25 luglio 2025</span></h3>
-            <h4>Perizie Immobiliari</h4>
-            <div class="stars">
-              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-            </div>
-            <p><i class="bi bi-quote quote-icon-left"></i>
-              <span>L'ing. Dario è stato cordiale, professionale e anche veloce. La qualità del lavoro è stata ottima. Mi sono trovato molto bene.</span>
-               <i class="bi bi-quote quote-icon-right"></i>
-            </p>
-          </div>
-        </div>
-
-        <!-- Testimonial 9 -->
-        <div class="swiper-slide">
-          <div class="testimonial-item">
-            <h3>Vincenzo R. <span style="font-weight:400; font-size:0.9em;">– ProntoPro, 23 luglio 2025</span></h3>
-            <h4>Certificazione Impianto</h4>
-            <div class="stars">
-              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-            </div>
-            <p><i class="bi bi-quote quote-icon-left"></i>
-              <span>Difficile descrivere la professionalità di questo straordinario ingegnere: gentile, competente e particolarmente veloce. Non potevo trovare professionista migliore, lo consiglio vivamente!</span>
-               <i class="bi bi-quote quote-icon-right"></i>
-            </p>
-          </div>
-        </div>
-
-                <!-- Testimonial 10 -->
-        <div class="swiper-slide">
-          <div class="testimonial-item">
-            <h3>Fra E. <span style="font-weight:400; font-size:0.9em;">– ProntoPro, 9 maggio 2025</span></h3>
-            <h4>Ingegnere</h4>
-            <div class="stars">
-              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-            </div>
-            <p><i class="bi bi-quote quote-icon-left"></i>
-              <span>Un professionista nel suo lavoro. Sono veramente soddisfatto del lavoro che ha svolto e lo consiglio 1000*1000, sarò sicuramente un suo cliente per altre volte, grazie mille Ing.!</span>
-               <i class="bi bi-quote quote-icon-right"></i>
-            </p>
-          </div>
-        </div>
-        
-        <!-- Testimonial 11 -->
-        <div class="swiper-slide">
-          <div class="testimonial-item">
-            <h3>Giada P. <span style="font-weight:400; font-size:0.9em;">– ProntoPro, 16 agosto 2025</span></h3>
-            <h4>Certificazione APE</h4>
-            <div class="stars">
-              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-            </div>
-            <p><i class="bi bi-quote quote-icon-left"></i>
-              <span>Posso solo valutare positivamente la mia esperienza con l'ingegnere! E' stato molto celere nel lavoro e disponibile. Ringrazion ancora.</span>
-               <i class="bi bi-quote quote-icon-right"></i>
-            </p>
-          </div>
-        </div>
-
-        <!-- Testimonial 12 -->
-        <div class="swiper-slide">
-          <div class="testimonial-item">
-            <h3>Gabriele D. <span style="font-weight:400; font-size:0.9em;">– ProntoPro, 04 dicembre 2024</span></h3>
-            <h4>Certificazione Energetica</h4>
-            <div class="stars">
-              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-            </div>
-            <p><i class="bi bi-quote quote-icon-left"></i>
-              <span>L’Ingegnere Cucchiara si è dimostrato altamente competente e trasparente, spiegando ogni passaggio con chiarezza. Servizio eccellente, lo consiglio senza esitazioni!</span>
-               <i class="bi bi-quote quote-icon-right"></i>
-            </p>
-          </div>
-        </div>
-
-        <!-- Testimonial 13 -->
-        <div class="swiper-slide">
-          <div class="testimonial-item">
-            <h3>Jonada G. <span style="font-weight:400; font-size:0.9em;">– ProntoPro, 4 marzo 2025</span></h3>
-            <h4>Certificazione APE</h4>
-            <div class="stars">
-              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-            </div>
-            <p><i class="bi bi-quote quote-icon-left"></i>
-              <span>Ho ricevuto l’APE persino di domenica! Tempi record e grande disponibilità. Spiegazioni chiare e servizio impeccabile.</span>
-               <i class="bi bi-quote quote-icon-right"></i>
-            </p>
-          </div>
-        </div>
-
-        <!-- Testimonial 14 -->
-        <div class="swiper-slide">
-          <div class="testimonial-item">
-            <h3>Angelina F. <span style="font-weight:400; font-size:0.9em;">– ProntoPro, 26 febbraio 2025</span></h3>
-            <h4>Certificazione Condizionatori</h4>
-            <div class="stars">
-              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-            </div>
-            <p><i class="bi bi-quote quote-icon-left"></i>
-              <span>Soddisfattissima del lavoro svolto. Il dott. Cucchiara è un professionista preparato, preciso e veloce.</span>
-               <i class="bi bi-quote quote-icon-right"></i>
-            </p>
-          </div>
-        </div>
-
-        <!-- Testimonial 15 -->
-        <div class="swiper-slide">
-          <div class="testimonial-item">
-            <h3>Gerlando A. <span style="font-weight:400; font-size:0.9em;">– ProntoPro, 24 luglio 2024</span></h3>
-            <h4>Certificazione APE</h4>
-            <div class="stars">
-              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-            </div>
-            <p><i class="bi bi-quote quote-icon-left"></i>
-              <span>Alta professionalità e competenza; puntuale e velocissimo. Consigliatissimo!</span>
-               <i class="bi bi-quote quote-icon-right"></i>
-            </p>
-          </div>
-        </div>
-
-        <!-- Testimonial 16 -->
-        <div class="swiper-slide">
-          <div class="testimonial-item">
-            <h3>Roberto S. <span style="font-weight:400; font-size:0.9em;">– ProntoPro, 23 luglio 2023</span></h3>
-            <h4>Certificazione Energetica</h4>
-            <div class="stars">
-              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-            </div>
-            <p><i class="bi bi-quote quote-icon-left"></i>
-              <span>Risposta veloce, grande professionalità e prezzo equo. Servizio rapido ed efficiente, lo consiglio!</span>
-               <i class="bi bi-quote quote-icon-right"></i>
-            </p>
-          </div>
-        </div>
-
-        <!-- Testimonial 17 -->
-        <div class="swiper-slide">
-          <div class="testimonial-item">
-            <h3>Mg. Morassi <span style="font-weight:400; font-size:0.9em;">– Pagina Facebook, 14 giugno 2025</span></h3>
-            <h4>Recensione Generale</h4>
-            <div class="stars">
-              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-            </div>
-            <p><i class="bi bi-quote quote-icon-left"></i>
-              <span>Preciso, veloce e molto cortese. Lo consiglio assolutamente!</span>
-               <i class="bi bi-quote quote-icon-right"></i>
-            </p>
-          </div>
-        </div>
-
-                 <!-- Testimonial 18 -->
-        <div class="swiper-slide">
-          <div class="testimonial-item">
-            <h3>Laura F. <span style="font-weight:400; font-size:0.9em;">– ProntoPro, 10 maggio 2025</span></h3>
-            <h4>Certificazione APE</h4>
-            <div class="stars">
-              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-            </div>
-            <p><i class="bi bi-quote quote-icon-left"></i>
-              <span>Economico, veloce, preparato, disponibile, attento, il meglio che potessi trovare! Consigliatissimo.</span>
-               <i class="bi bi-quote quote-icon-right"></i>
-            </p>
-          </div>
-        </div>
-
-                        <!-- Testimonial 19 -->
-        <div class="swiper-slide">
-          <div class="testimonial-item">
-            <h3>Maria Rosaria S. <span style="font-weight:400; font-size:0.9em;">– ProntoPro, 28 aprile 2025</span></h3>
-            <h4>Certificazione APE</h4>
-            <div class="stars">
-              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-            </div>
-            <p><i class="bi bi-quote quote-icon-left"></i>
-              <span>Ottimo. Esperienza più che positiva. Ho constatato personalmente la serietà e scrupolosità con cui ha lavorato l'Ingegnere. Lo consiglio vivamente!</span>
-               <i class="bi bi-quote quote-icon-right"></i>
-            </p>
-          </div>
-        </div>
-
-        
-                <!-- Testimonial 20 -->
-        <div class="swiper-slide">
-          <div class="testimonial-item">
-            <h3>Fabrizio D. <span style="font-weight:400; font-size:0.9em;">– ProntoPro, 20 aprile 2025</span></h3>
-            <h4>Certificazione APE</h4>
-            <div class="stars">
-              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-            </div>
-            <p><i class="bi bi-quote quote-icon-left"></i>
-              <span>Professionista serio, disponibile e molto preparato con una conoscenza approfondita della materia. L'Ing. Cucchiara adotta un approccio pratico per il lavoro che si traduce in un servizio veloce e molto efficiente. Consigliatissimo.</span>
-               <i class="bi bi-quote quote-icon-right"></i>
-            </p>
-          </div>
-        </div>
-
-                <!-- Testimonial 21 -->
-        <div class="swiper-slide">
-          <div class="testimonial-item">
-            <h3>Alessio M. <span style="font-weight:400; font-size:0.9em;">– ProntoPro, 11 marzo 2025</span></h3>
-            <h4>Recensione Generale</h4>
-            <div class="stars">
-              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-            </div>
-            <p><i class="bi bi-quote quote-icon-left"></i>
-              <span>Grazie Dario per la tua velocità ed efficienza!</span>
-               <i class="bi bi-quote quote-icon-right"></i>
-            </p>
-          </div>
-        </div>
-
-                       <!-- Testimonial 22 -->
-        <div class="swiper-slide">
-          <div class="testimonial-item">
-            <h3>Angelina F. <span style="font-weight:400; font-size:0.9em;">– ProntoPro, 26 febbraio 2025</span></h3>
-            <h4>Certificazione Condizionatori</h4>
-            <div class="stars">
-              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-            </div>
-            <p><i class="bi bi-quote quote-icon-left"></i>
-              <span>Soddisfatissima del lavoro svolto. Il dott. Cucchiara è un professionista preparato, preciso e veloce.</span>
-               <i class="bi bi-quote quote-icon-right"></i>
-            </p>
-          </div>
-        </div>
-
-                               <!-- Testimonial 23 -->
-        <div class="swiper-slide">
-          <div class="testimonial-item">
-            <h3>Bonvissuto T. <span style="font-weight:400; font-size:0.9em;">– ProntoPro, 16 marzo 2021</span></h3>
-            <h4>Certificazione Energetica</h4>
-            <div class="stars">
-              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-            </div>
-            <p><i class="bi bi-quote quote-icon-left"></i>
-              <span>Professionista, preciso, veloce A++ consiglio.</span>
-               <i class="bi bi-quote quote-icon-right"></i>
-            </p>
-          </div>
-        </div>
-
-                                     <!-- Testimonial 24 -->
-        <div class="swiper-slide">
-          <div class="testimonial-item">
-            <h3>Melchiorre S. <span style="font-weight:400; font-size:0.9em;">– ProntoPro, 9 luglio 2019</span></h3>
-            <h4>Certificazione Energetica</h4>
-            <div class="stars">
-              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-            </div>
-            <p><i class="bi bi-quote quote-icon-left"></i>
-              <span>Persona gradevole e affidabile, ha svolto il lavoro in modo preciso e veloce.</span>
-               <i class="bi bi-quote quote-icon-right"></i>
-            </p>
-          </div>
-        </div>
-
-                                           <!-- Testimonial 25 -->
-        <div class="swiper-slide">
-          <div class="testimonial-item">
-            <h3>Melchiorre S. <span style="font-weight:400; font-size:0.9em;">– ProntoPro, 8 marzo 2018</span></h3>
-            <h4>Recensione da cliente esterno</h4>
-            <div class="stars">
-              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-            </div>
-            <p><i class="bi bi-quote quote-icon-left"></i>
-              <span>Bravissimo. Una professionalità e una conoscenza sul campo da lasciare a bocca aperta. Sempre disponibile. Davvero una persona in gamba!</span>
-               <i class="bi bi-quote quote-icon-right"></i>
-            </p>
-          </div>
-        </div>
-        
-      </div><!-- End swiper-wrapper -->
-
-      <div class="swiper-pagination"></div>
-      
-    </div>
-    
-  </div>
-
-  <div class="container text-center mt-5" data-aos="fade-up" data-aos-delay="200">
-  <div class="highlight-box" style="background:#f8f9fa; border-radius:10px; padding:25px;">
-    <i class="bi bi-trophy" style="font-size:2rem; color:#0056b3;"></i>
-    <h4 class="mt-3">CD Studio Tecnico – Ing. Dario Cucchiara</h4>
-    <p style="margin-top:10px; font-size:1.05em;">
-      <p>Primo studio classificato nelle ricerche territoriali su <strong>ProntoPro</strong> 
-      per <em>servizi di ingegneria e consulenza tecnica</em>.  
-      Operiamo su tutto il <strong>territorio nazionale</strong> con un modello organizzativo
-      innovativo basato sullo <strong>Smart Working</strong>: il cliente può richiedere qualsiasi prestazione da tutta Italia, trasmettere la documentazione indicata e ricevere gli elaborati digitali senza recarsi in sede. Lo Studio coordina le attività e gli accertamenti necessari, anche tramite la propria rete di collaboratori qualificati.</p>
-  </div>
-     
-        </div>
-
-    </section><!-- /Testimonials Section -->
-
-<div style="display:none;">
-  <h2>Ingegnere civile, edile e ambientale a Palermo</h2>
-  <p>CD Studio Tecnico – Ing. Dario Cucchiara offre servizi tecnici, perizie, certificazioni energetiche e consulenze professionali online in tutta Italia.</p>
-</div>
     
     <section class="section" aria-labelledby="operativita-nazionale"><div class="container" style="max-width:880px;"><h2 id="operativita-nazionale" style="color:#102d4b;">Operatività nazionale e abilitazioni impiantistiche</h2><p>Tutti i servizi possono essere richiesti e gestiti a distanza da qualsiasi Comune italiano. Il cliente riceve l’elenco dei documenti necessari e le istruzioni per trasmetterli; lo Studio cura l’istruttoria, gli elaborati e la consegna digitale. Gli eventuali sopralluoghi, prove e accertamenti obbligatori vengono organizzati nell’ambito dell’incarico, senza richiedere al cliente di recarsi presso la sede dello Studio.</p><p>Per le dichiarazioni di conformità degli impianti, lo Studio opera tramite la propria impresa installatrice abilitata, con l’Ing. Dario Cucchiara quale responsabile tecnico. Il rilascio riguarda gli interventi di competenza dell’impresa e presuppone gli accertamenti previsti dal D.M. 37/2008.</p><a href="services.html#dico">Scopri il servizio DICO</a></div></section>
     <section class="section" aria-labelledby="logo-storico">
@@ -963,7 +569,6 @@
   <script src="assets/vendor/aos/aos.js"></script>
   <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
   <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
