@@ -632,15 +632,18 @@ document.addEventListener("DOMContentLoaded", function () {
         sentMessage.style.display = "block";
         form.reset();
 
-        setTimeout(() => {
-  sentMessage.style.display = "none";
-  window.location.href = window.CDPrivacy.markSuccess("studio_quote_success", "grazie.html");
-}, 3000);
-
-        // Nasconde il messaggio verde dopo 3 secondi
-        setTimeout(() => {
-          sentMessage.style.display = "none";
-        }, 3000);
+        // Conferma immediata dopo la risposta positiva di Formspree.
+        // Se lo script privacy non è disponibile, non impedire la conferma:
+        // in quel caso non vengono inoltrati identificativi pubblicitari.
+        let confirmationUrl = "grazie.html";
+        try {
+          if (window.CDPrivacy && typeof window.CDPrivacy.markSuccess === "function") {
+            confirmationUrl = window.CDPrivacy.markSuccess("studio_quote_success", confirmationUrl);
+          }
+        } catch (_) {
+          confirmationUrl = "grazie.html";
+        }
+        window.location.assign(confirmationUrl);
       } else {
         sending = false; if(submitButton) submitButton.disabled = false;
         const data = await response.json();
