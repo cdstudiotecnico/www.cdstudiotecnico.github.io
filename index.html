@@ -11,6 +11,7 @@
   <meta name="google-site-verification" content="5-kam6aK3nMX8pb5dczefcCj29VOOaRr7Fop8z9jWI8" />
 
   <meta charset="utf-8">
+  <meta name="format-detection" content="telephone=no">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
   <!-- Titolo e Descrizione -->
@@ -257,6 +258,8 @@
 #hero .cd-hero-signature a:focus-visible{outline:2px solid #ad873c;outline-offset:3px}
 @media(max-width:600px){#hero .cd-hero-copy h1{margin-bottom:12px}#hero .cd-hero-signature{margin-bottom:18px}}
 
+/* VAT number remains plain, selectable text even with Safari data detection. */
+#footer .cd-footer-tax a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;pointer-events:none;cursor:text}
 </style>
 </head>
 
