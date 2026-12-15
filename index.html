@@ -247,6 +247,16 @@
 @media(max-width:767px){.cd-home-steps{grid-template-columns:1fr;gap:19px}.cd-home-step+ .cd-home-step{border-top:1px solid #e0e5eb;padding-top:18px}}
 @media(max-width:600px){#header .cd-home-wordmark{margin-inline-end:0;max-width:calc(100% - 48px)}.cd-hero-availability{gap:9px 18px}.cd-home-card{padding:20px}.cd-home-workflow{padding:22px 18px}}
 
+
+/* Professional signature, distinct from the main headline. */
+#hero .cd-hero-copy h1{margin-bottom:14px}
+#hero .cd-hero-signature{display:flex;align-items:center;gap:10px;margin:0 0 23px;font-size:clamp(15px,1.7vw,19px);font-weight:550;line-height:1.45;color:#102d4b}
+#hero .cd-hero-signature::before{content:"";width:22px;height:1px;background:#ad873c;flex:none}
+#hero .cd-hero-signature a{color:inherit;text-decoration:none}
+#hero .cd-hero-signature a:hover{text-decoration:underline;text-underline-offset:4px}
+#hero .cd-hero-signature a:focus-visible{outline:2px solid #ad873c;outline-offset:3px}
+@media(max-width:600px){#hero .cd-hero-copy h1{margin-bottom:12px}#hero .cd-hero-signature{margin-bottom:18px}}
+
 </style>
 </head>
 
@@ -289,6 +299,7 @@
     <div class="cd-hero-copy">
       <p class="cd-hero-kicker">Ingegneria civile, edile e ambientale</p>
       <h1 id="cd-hero-heading">Competenza tecnica.<br><span>Soluzioni concrete.</span></h1>
+      <p class="cd-hero-signature"><a href="about.html">Ing. Dario Cucchiara</a></p>
       <p class="cd-hero-lead">Perizie, certificazioni, progettazione e consulenza per immobili, impianti e territorio.</p>
       <p class="cd-hero-description">Seguiamo il tuo incarico dalla raccolta dei documenti alle verifiche tecniche, fino alla consegna degli elaborati.</p>
       <div class="cd-hero-actions">
