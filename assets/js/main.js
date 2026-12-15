@@ -102,7 +102,7 @@
    * Animate the skills items on reveal
    */
   let skillsAnimation = document.querySelectorAll('.skills-animation');
-  skillsAnimation.forEach((item) => {
+  if (typeof Waypoint !== 'undefined') skillsAnimation.forEach((item) => {
     new Waypoint({
       element: item,
       offset: '80%',
@@ -124,12 +124,15 @@
    * Init swiper sliders
    */
   function initSwiper() {
+    if (typeof Swiper === "undefined") return;
     document.querySelectorAll(".init-swiper").forEach(function(swiperElement) {
-      let config = JSON.parse(
-        swiperElement.querySelector(".swiper-config").innerHTML.trim()
-      );
+      const configElement = swiperElement.querySelector(".swiper-config");
+      if (!configElement) return;
+      let config;
+      try { config = JSON.parse(configElement.textContent.trim()); }
+      catch (error) { console.warn("Configurazione galleria non valida", error); return; }
 
-      if (swiperElement.classList.contains("swiper-tab")) {
+      if (swiperElement.classList.contains("swiper-tab") && typeof initSwiperWithCustomPagination === "function") {
         initSwiperWithCustomPagination(swiperElement, config);
       } else {
         new Swiper(swiperElement, config);
@@ -149,7 +152,7 @@
   /**
    * Init isotope layout and filters
    */
-  document.querySelectorAll('.isotope-layout').forEach(function(isotopeItem) {
+  if (typeof imagesLoaded !== 'undefined' && typeof Isotope !== 'undefined') document.querySelectorAll('.isotope-layout').forEach(function(isotopeItem) {
     let layout = isotopeItem.getAttribute('data-layout') ?? 'masonry';
     let filter = isotopeItem.getAttribute('data-default-filter') ?? '*';
     let sort = isotopeItem.getAttribute('data-sort') ?? 'original-order';
@@ -168,6 +171,7 @@
       filters.addEventListener('click', function() {
         isotopeItem.querySelector('.isotope-filters .filter-active').classList.remove('filter-active');
         this.classList.add('filter-active');
+        if (!initIsotope) return;
         initIsotope.arrange({
           filter: this.getAttribute('data-filter')
         });
