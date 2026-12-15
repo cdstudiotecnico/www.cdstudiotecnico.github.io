@@ -1,115 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <!-- Homepage -->
-  <url>
-    <loc>https://www.cdstudiotecnico.it/</loc>
-    <priority>1.0</priority>
-  </url>
-
-  <!-- Pagine istituzionali -->
-  <url>
-    <loc>https://www.cdstudiotecnico.it/about.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.cdstudiotecnico.it/services.html</loc>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.cdstudiotecnico.it/preventivo.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.cdstudiotecnico.it/portfolio.html</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.cdstudiotecnico.it/resume.html</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.cdstudiotecnico.it/privacy.html</loc>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.cdstudiotecnico.it/contact.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.cdstudiotecnico.it/pagamenti.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Schede Portfolio -->
-  <url>
-    <loc>https://www.cdstudiotecnico.it/portfolio-studio-idraulico.html</loc>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.cdstudiotecnico.it/portfolio-muro-confine-trappeto.html</loc>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.cdstudiotecnico.it/portfolio-rimozione-amianto-tetto.html</loc>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.cdstudiotecnico.it/portfolio-parco-urbano.html</loc>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.cdstudiotecnico.it/portfolio-imhoff.html</loc>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.cdstudiotecnico.it/portfolio-rotatoria.html</loc>
-    <priority>0.6</priority>
-  </url>
-    <url>
-    <loc>https://www.cdstudiotecnico.it/portfolio-nocella.html</loc>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.cdstudiotecnico.it/portfolio-marsala-depurazione.html</loc>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.cdstudiotecnico.it/portfolio-erosione.html</loc>
-    <priority>0.6</priority>
-  </url> 
-<url>
-    <loc>https://www.cdstudiotecnico.it/portfolio-solare-termico.html</loc>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.cdstudiotecnico.it/portfolio-perizia-stima-giurata-abitazione.html</loc>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://www.cdstudiotecnico.it/portfolio-perizia-danni-infiltrazioni.html</loc>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://www.cdstudiotecnico.it/portfolio-potabilizzazione.html</loc>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.cdstudiotecnico.it/portfolio-stufa-pellet-detrazione.html</loc>
-    <priority>0.6</priority>
-  </url>
-    <url>
-    <loc>https://www.cdstudiotecnico.it/portfolio-fotovoltaico-montelepre.html</loc>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://www.cdstudiotecnico.it/portfolio-mediterranea-perennial-park-cermenate.html</loc>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.cdstudiotecnico.it/perizia-distacco-riscaldamento-centralizzato.html</loc>
-    <priority>0.9</priority>
-  </url>
+  <url><loc>https://www.cdstudiotecnico.it/</loc></url>
+  <url><loc>https://www.cdstudiotecnico.it/about.html</loc></url>
+  <url><loc>https://www.cdstudiotecnico.it/services.html</loc></url>
+  <url><loc>https://www.cdstudiotecnico.it/preventivo.html</loc></url>
+  <url><loc>https://www.cdstudiotecnico.it/portfolio.html</loc></url>
+  <url><loc>https://www.cdstudiotecnico.it/resume.html</loc></url>
+  <url><loc>https://www.cdstudiotecnico.it/privacy.html</loc></url>
+  <url><loc>https://www.cdstudiotecnico.it/contact.html</loc></url>
+  <url><loc>https://www.cdstudiotecnico.it/pagamenti.html</loc></url>
+  <url><loc>https://www.cdstudiotecnico.it/portfolio-studio-idraulico.html</loc></url>
+  <url><loc>https://www.cdstudiotecnico.it/portfolio-muro-confine-trappeto.html</loc></url>
+  <url><loc>https://www.cdstudiotecnico.it/portfolio-rimozione-amianto-tetto.html</loc></url>
+  <url><loc>https://www.cdstudiotecnico.it/portfolio-parco-urbano.html</loc></url>
+  <url><loc>https://www.cdstudiotecnico.it/portfolio-imhoff.html</loc></url>
+  <url><loc>https://www.cdstudiotecnico.it/portfolio-rotatoria.html</loc></url>
+  <url><loc>https://www.cdstudiotecnico.it/portfolio-nocella.html</loc></url>
+  <url><loc>https://www.cdstudiotecnico.it/portfolio-marsala-depurazione.html</loc></url>
+  <url><loc>https://www.cdstudiotecnico.it/portfolio-erosione.html</loc></url>
+  <url><loc>https://www.cdstudiotecnico.it/portfolio-solare-termico.html</loc></url>
+  <url><loc>https://www.cdstudiotecnico.it/portfolio-perizia-stima-giurata-abitazione.html</loc></url>
+  <url><loc>https://www.cdstudiotecnico.it/portfolio-perizia-danni-infiltrazioni.html</loc></url>
+  <url><loc>https://www.cdstudiotecnico.it/portfolio-potabilizzazione.html</loc></url>
+  <url><loc>https://www.cdstudiotecnico.it/portfolio-stufa-pellet-detrazione.html</loc></url>
+  <url><loc>https://www.cdstudiotecnico.it/portfolio-fotovoltaico-montelepre.html</loc></url>
+  <url><loc>https://www.cdstudiotecnico.it/portfolio-mediterranea-perennial-park-cermenate.html</loc></url>
+  <url><loc>https://www.cdstudiotecnico.it/perizia-distacco-riscaldamento-centralizzato.html</loc></url>
 </urlset>
