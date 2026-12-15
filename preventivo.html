@@ -427,6 +427,13 @@ document.addEventListener("DOMContentLoaded", function () {
   const form = document.querySelector(".php-email-form");
   if (!form) return;
 
+  // A contextual link can suggest one allowed service; the choice stays editable.
+  const requestedServices = new URLSearchParams(window.location.search).getAll("servizio");
+  const serviceField = form.querySelector("#service-field");
+  if (requestedServices.length === 1 && requestedServices[0] === "perizie-giurate" && serviceField && serviceField.value === "") {
+    serviceField.value = "Perizie Giurate";
+  }
+
   const loading = form.querySelector(".loading");
   const errorMessage = form.querySelector(".error-message");
   const sentMessage = form.querySelector(".sent-message");
