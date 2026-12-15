@@ -201,7 +201,1055 @@
 </style>
   
   
-  <link href="assets/css/main.css?v=20261215-2" rel="stylesheet">
+  <!-- studio-home-main-css:start -->
+<style>
+/*--------------------------------------------------------------
+# Font & Color Variables
+--------------------------------------------------------------*/
+/* Fonts */
+:root {
+  --default-font: "Roboto",  system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --heading-font: "Raleway",  sans-serif;
+  --nav-font: "Poppins",  sans-serif;
+}
+
+/* Global Colors - The following color variables are used throughout the website. Updating them here will change the color scheme of the entire website */
+:root { 
+  --background-color: #ffffff; /* Background color for the entire website, including individual sections */
+  --default-color: #444444; /* Default color used for the majority of the text content across the entire website */
+  --heading-color: #222222; /* Color for headings, subheadings and title throughout the website */
+  --accent-color: #102d4b; /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
+  --surface-color: #ffffff; /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background. */
+  --contrast-color: #ffffff; /* Contrast color for text, ensuring readability against backgrounds of accent, heading, or default colors. */
+}
+
+/* Nav Menu Colors - The following color variables are used specifically for the navigation menu. They are separate from the global colors to allow for more customization options */
+:root {
+  --nav-color: #444444;  /* The default color of the main navmenu links */
+  --nav-hover-color: #102d4b; /* Applied to main navmenu links when they are hovered over or active */
+  --nav-mobile-background-color: #ffffff; /* Used as the background color for mobile navigation menu */
+  --nav-dropdown-background-color: #ffffff; /* Used as the background color for dropdown items that appear when hovering over primary navigation items */
+  --nav-dropdown-color: #444444; /* Used for navigation links of the dropdown items in the navigation menu. */
+  --nav-dropdown-hover-color: #102d4b; /* Similar to --nav-hover-color, this color is applied to dropdown navigation links when they are hovered over. */
+}
+
+/* Color Presets - These classes override global colors when applied to any section or element, providing reuse of the sam color scheme. */
+
+.light-background {
+  --background-color: #e9e8e6;
+  --surface-color: #ffffff;
+}
+
+/* Smooth scroll */
+:root {
+  scroll-behavior: smooth;
+}
+
+/*--------------------------------------------------------------
+# General Styling & Shared Classes
+--------------------------------------------------------------*/
+body {
+  color: var(--default-color);
+  background-color: var(--background-color);
+  font-family: var(--default-font);
+}
+
+a {
+  color: var(--accent-color);
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+a:hover {
+  color: color-mix(in srgb, var(--accent-color), transparent 25%);
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--heading-color);
+  font-family: var(--heading-font);
+}
+
+/* PHP Email Form Messages
+------------------------------*/
+
+@keyframes php-email-form-loading {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/*--------------------------------------------------------------
+# Global Header
+--------------------------------------------------------------*/
+.header {
+  color: var(--default-color);
+  background-color: var(--background-color);
+  padding: 15px 0;
+  transition: all 0.5s;
+  z-index: 997;
+  box-shadow: 0px 0 18px rgba(0, 0, 0, 0.1);
+}
+
+.header .logo {
+  line-height: 1;
+}
+
+.header .logo img {
+  max-height: 36px;
+  margin-right: 8px;
+}
+
+.header .logo h1 {
+  font-size: 32px;
+  margin: 0;
+  font-weight: 300;
+  text-transform: uppercase;
+  color: var(--heading-color);
+}
+
+.header .header-social-links {
+  padding-right: 15px;
+}
+
+.header .header-social-links a {
+  color: color-mix(in srgb, var(--default-color), transparent 40%);
+  padding-left: 6px;
+  display: inline-block;
+  transition: 0.3s;
+  font-size: 16px;
+}
+
+.header .header-social-links a:hover {
+  color: var(--accent-color);
+}
+
+.header .header-social-links a i {
+  line-height: 0px;
+}
+
+@media (max-width: 1200px) {
+  .header .logo {
+    order: 1;
+  }
+
+  .header .header-social-links {
+    order: 2;
+  }
+
+  .header .navmenu {
+    order: 3;
+  }
+}
+
+/*--------------------------------------------------------------
+# Navigation Menu
+--------------------------------------------------------------*/
+/* Desktop Navigation */
+@media (min-width: 1200px) {
+  .navmenu {
+    padding: 0;
+  }
+
+  .navmenu ul {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    list-style: none;
+    align-items: center;
+  }
+
+  .navmenu li {
+    position: relative;
+  }
+
+  .navmenu>ul>li {
+    white-space: nowrap;
+    padding: 15px 14px;
+  }
+
+  .navmenu>ul>li:last-child {
+    padding-right: 0;
+  }
+
+  .navmenu a,
+  .navmenu a:focus {
+    color: var(--nav-color);
+    font-size: 15px;
+    padding: 0 2px;
+    font-family: var(--nav-font);
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    white-space: nowrap;
+    transition: 0.3s;
+    position: relative;
+  }
+
+  .navmenu a i,
+  .navmenu a:focus i {
+    font-size: 12px;
+    line-height: 0;
+    margin-left: 5px;
+    transition: 0.3s;
+  }
+
+  .navmenu>ul>li>a:before {
+    content: "";
+    position: absolute;
+    height: 2px;
+    bottom: -6px;
+    left: 0;
+    background-color: var(--nav-hover-color);
+    visibility: hidden;
+    width: 0px;
+    transition: all 0.3s ease-in-out 0s;
+  }
+
+  .navmenu a:hover:before,
+  .navmenu li:hover>a:before,
+  .navmenu .active:before {
+    visibility: visible;
+    width: 25px;
+  }
+
+  .navmenu li:hover>a,
+  .navmenu .active,
+  .navmenu .active:focus {
+    color: var(--nav-hover-color);
+  }
+}
+
+/* Mobile Navigation */
+@media (max-width: 1199px) {
+  .mobile-nav-toggle {
+    color: var(--nav-color);
+    font-size: 28px;
+    line-height: 0;
+    margin-right: 10px;
+    cursor: pointer;
+    transition: color 0.3s;
+  }
+
+  .navmenu {
+    padding: 0;
+    z-index: 9997;
+  }
+
+  .navmenu ul {
+    display: none;
+    list-style: none;
+    position: absolute;
+    inset: 60px 20px 20px 20px;
+    padding: 10px 0;
+    margin: 0;
+    border-radius: 6px;
+    background-color: var(--nav-mobile-background-color);
+    border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+    box-shadow: none;
+    overflow-y: auto;
+    transition: 0.3s;
+    z-index: 9998;
+  }
+
+  .navmenu a,
+  .navmenu a:focus {
+    color: var(--nav-dropdown-color);
+    padding: 10px 20px;
+    font-family: var(--nav-font);
+    font-size: 17px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    white-space: nowrap;
+    transition: 0.3s;
+  }
+
+  .navmenu a i,
+  .navmenu a:focus i {
+    font-size: 12px;
+    line-height: 0;
+    margin-left: 5px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: 0.3s;
+    background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
+  }
+
+  .navmenu a i:hover,
+  .navmenu a:focus i:hover {
+    background-color: var(--accent-color);
+    color: var(--contrast-color);
+  }
+
+  .navmenu a:hover,
+  .navmenu .active,
+  .navmenu .active:focus {
+    color: var(--nav-dropdown-hover-color);
+  }
+
+  .navmenu .active i,
+  .navmenu .active:focus i {
+    background-color: var(--accent-color);
+    color: var(--contrast-color);
+    transform: rotate(180deg);
+  }
+
+  .mobile-nav-active {
+    overflow: hidden;
+  }
+
+  .mobile-nav-active .mobile-nav-toggle {
+    color: #fff;
+    position: absolute;
+    font-size: 32px;
+    top: 15px;
+    right: 15px;
+    margin-right: 0;
+    z-index: 9999;
+  }
+
+  .mobile-nav-active .navmenu {
+    position: fixed;
+    overflow: hidden;
+    inset: 0;
+    background: rgba(33, 37, 41, 0.8);
+    transition: 0.3s;
+  }
+
+  .mobile-nav-active .navmenu>ul {
+    display: block;
+  }
+}
+
+/*--------------------------------------------------------------
+# Global Footer
+--------------------------------------------------------------*/
+/* Footer – versione definitiva e coerente */
+.footer {
+  background-color: #E8EFEF; /* tono istituzionale */
+  color: #4F6664; /* grigio-verde elegante */
+  font-size: 15px;
+  line-height: 1.6;
+  padding: 45px 0 30px;
+  text-align: center;
+}
+
+/* Link */
+.footer a {
+  color: var(--accent-color);
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.footer a:hover {
+  color: #6C8BAA; /* blu-grigio del logo */
+}
+
+/* Social links */
+.footer .social-links {
+  margin-top: 25px;
+}
+
+.footer .social-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 18px;
+  color: #4F6664;
+  border: 1px solid rgba(79, 102, 100, 0.4);
+  margin: 0 6px;
+  transition: all 0.3s ease;
+  background-color: transparent;
+}
+
+.footer .social-links a:hover {
+  background-color: var(--accent-color);
+  color: #fff;
+  border-color: var(--accent-color);
+  transform: translateY(-2px);
+}
+
+/* Testi */
+.footer p,
+.footer span {
+  color: #4F6664;
+}
+
+.footer .copyright p,
+.footer .credits {
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.footer .credits {
+  margin-top: 15px;
+  font-style: normal;
+  font-weight: 500;
+  color: #3b4b4a;
+}
+
+.footer strong {
+  font-weight: 700;
+  color: var(--heading-color);
+}
+
+/*--------------------------------------------------------------
+# Preloader
+--------------------------------------------------------------*/
+#preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  background-color: var(--background-color);
+  transition: all 0.6s ease-out;
+  width: 100%;
+  height: 100vh;
+}
+
+#preloader:before,
+#preloader:after {
+  content: "";
+  position: absolute;
+  border: 4px solid var(--accent-color);
+  border-radius: 50%;
+  animation: animate-preloader 2s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+}
+
+#preloader:after {
+  animation-delay: -0.5s;
+}
+
+@keyframes animate-preloader {
+  0% {
+    width: 10px;
+    height: 10px;
+    top: calc(50% - 5px);
+    left: calc(50% - 5px);
+    opacity: 1;
+  }
+
+  100% {
+    width: 72px;
+    height: 72px;
+    top: calc(50% - 36px);
+    left: calc(50% - 36px);
+    opacity: 0;
+  }
+}
+
+/*--------------------------------------------------------------
+# Scroll Top Button
+--------------------------------------------------------------*/
+.scroll-top {
+  position: fixed;
+  visibility: hidden;
+  opacity: 0;
+  right: 15px;
+  bottom: -15px;
+  z-index: 99999;
+  background-color: var(--accent-color);
+  width: 44px;
+  height: 44px;
+  border-radius: 50px;
+  transition: all 0.4s;
+}
+
+.scroll-top i {
+  font-size: 24px;
+  color: var(--contrast-color);
+  line-height: 0;
+}
+
+.scroll-top:hover {
+  background-color: color-mix(in srgb, var(--accent-color), transparent 20%);
+  color: var(--contrast-color);
+}
+
+.scroll-top.active {
+  visibility: visible;
+  opacity: 1;
+  bottom: 15px;
+}
+
+/*--------------------------------------------------------------
+# Disable aos animation delay on mobile devices
+--------------------------------------------------------------*/
+
+/*--------------------------------------------------------------
+# Global Page Titles & Breadcrumbs
+--------------------------------------------------------------*/
+
+/*--------------------------------------------------------------
+# Global Sections
+--------------------------------------------------------------*/
+section,
+.section {
+  color: var(--default-color);
+  background-color: var(--background-color);
+  padding: 60px 0;
+  scroll-margin-top: 100px;
+  overflow: clip;
+}
+
+@media (max-width: 1199px) {
+
+  section,
+  .section {
+    scroll-margin-top: 66px;
+  }
+}
+
+/*--------------------------------------------------------------
+# Global Section Titles
+--------------------------------------------------------------*/
+
+/* --------------------------------------------------------------
+# Uniforma sottotitoli (p) di tutte le sezioni, incluso Resume
+-------------------------------------------------------------- */
+
+/* Forza lo stesso stile anche dentro Resume */
+
+/*--------------------------------------------------------------
+# Hero Section
+--------------------------------------------------------------*/
+.hero {
+  width: 100%;
+  min-height: calc(100vh - 82px);
+  position: relative;
+  padding: 80px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 1200px) {
+  .hero {
+    min-height: calc(100vh - 68px);
+  }
+}
+
+.hero img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 3;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 3;
+  top: -65px; /* alza tutto il contenuto */
+}
+
+.hero h2 {
+  font-size: 42px;
+  font-weight: 700;
+  color: #1F2E2E; /* verde-grigio scuro, ottima leggibilità */
+  letter-spacing: 0.5px;
+  text-shadow: 0 3px 8px rgba(0,0,0,0.35); /* ombra più profonda e morbida */
+  margin-bottom: 6px;
+}
+
+.hero p {
+  font-size: 20px;
+  font-weight: 400;
+  color: #2E4A4A; /* tono medio-scuro coerente col titolo */
+  letter-spacing: 0.3px;
+  margin-top: 0;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+
+@media (max-width: 768px) {
+  .hero h2 {
+    font-size: 32px;
+  }
+
+  .hero p {
+    font-size: 18px;
+  }
+}
+
+/*--------------------------------------------------------------
+# About Section
+--------------------------------------------------------------*/
+.about .content h2 {
+  font-weight: 700;
+  font-size: 24px;
+}
+
+.about .content ul {
+  list-style: none;
+  padding: 0;
+}
+
+.about .content ul li {
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.about .content ul strong {
+  margin-right: 10px;
+}
+
+.about .content ul i {
+  font-size: 16px;
+  margin-right: 5px;
+  color: var(--accent-color);
+  line-height: 0;
+}
+
+/*--------------------------------------------------------------
+# Skills Section
+--------------------------------------------------------------*/
+.skills .progress {
+  height: 60px;
+  display: block;
+  background: none;
+  border-radius: 0;
+}
+
+.skills .progress-bar {
+  width: 1px;
+  height: 10px;
+  transition: 0.9s;
+  background-color: var(--accent-color);
+}
+
+/*--------------------------------------------------------------
+# Stats Section
+--------------------------------------------------------------*/
+
+/*--------------------------------------------------------------
+# Testimonials Section
+--------------------------------------------------------------*/
+
+/*--------------------------------------------------------------
+# Resume Section – Layout Elegante CD Studio Tecnico
+--------------------------------------------------------------*/
+
+
+
+/* Linea verticale della timeline */
+
+/* Titoli */
+
+/* Testo e paragrafi */
+
+/* Sottotitoli principali */
+
+/* Responsive */
+@media (max-width: 768px) {
+  .resume {
+    padding: 40px 20px;
+  }
+}
+
+/*--------------------------------------------------------------
+# Services Section – CD Studio Tecnico (colori e icone aggiornati)
+--------------------------------------------------------------*/
+
+/* ——— PALETTE PERSONALIZZATA ——— */
+
+/*--------------------------------------------------------------
+# Effetti extra su icone servizi – CD Studio Tecnico
+--------------------------------------------------------------*/
+
+/* Effetto al passaggio del mouse */
+
+/* Effetto di “respiro” continuo sulle icone */
+@keyframes iconPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+/* Ombra dolce sulle card per maggiore profondità */
+
+/*--------------------------------------------------------------
+# Bolla colorata dinamica sotto le icone – CD Studio Tecnico
+--------------------------------------------------------------*/
+
+/*--------------------------------------------------------------
+# Allineamento professionale servizi – CD Studio Tecnico
+--------------------------------------------------------------*/
+
+/*--------------------------------------------------------------
+# Portfolio Section
+--------------------------------------------------------------*/
+
+/*--------------------------------------------------------------
+# Portfolio Details Section
+--------------------------------------------------------------*/
+
+/*--------------------------------------------------------------
+# Contact Section
+--------------------------------------------------------------*/
+
+/*--------------------------------------------------------------
+# Starter Section Section
+--------------------------------------------------------------*/
+
+/*--------------------------------------------------------------
+# STILI AGGIUNTIVI OTTIMIZZATI
+--------------------------------------------------------------*/
+
+/* --- Palette Istituzionale CD Studio Tecnico --- */
+:root {
+  --accent-color: #4E7073;       /* Verde petrolio principale */
+  --secondary-color: #6C8BAA;    /* Blu secondario */
+  --heading-color: #2E3D3C;      /* Titoli */
+  --default-color: #445555;      /* Testo */
+  --background-color: #F4F7F7;   /* Sfondo sezione */
+  --surface-color: #FFFFFF;      /* Card e box */
+  --contrast-color: #FFFFFF;     /* Testo su sfondi scuri */
+}
+
+/* --- Sezione ProntoPro --- */
+
+/* --- Miglioramento foto About --- */
+.about img {
+  filter: brightness(1.04) contrast(1.12) saturate(0.88)
+          sepia(0.06) hue-rotate(-5deg)
+          drop-shadow(0 2px 6px rgba(0, 0, 0, 0.12));
+  transition: all 0.3s ease-in-out;
+}
+
+/* --- Logo Ordine Ingegneri --- */
+
+/* --- Menu di navigazione --- */
+.navmenu a {
+  color: var(--heading-color);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  transition: color 0.3s ease;
+}
+.navmenu a:hover,
+.navmenu .active {
+  color: var(--accent-color);
+}
+
+/* --- Pulsanti --- */
+
+/* --- Hero Section --- */
+.hero {
+  background-color: var(--background-color);
+}
+.hero h2 {
+  color: #2E3D3C;
+  font-size: 33px;
+  text-shadow: 0 3px 6px rgba(0,0,0,0.2);
+  font-weight: 700;
+}
+.hero p {
+  color: #5A6E6E;
+  font-size: 16px;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+
+/* --- Footer --- */
+.footer {
+  background-color: #E9ECEC;
+  color: #4F6664;
+}
+.footer a:hover {
+  color: var(--secondary-color);
+}
+
+/* --- Contatti (allineamento sinistro) --- */
+
+/* --- Formspree feedback messages --- */
+.loading {
+  display: none;
+  margin-top: 12px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.loading { color: #6c757d; }
+
+/* ==============================================================
+   RESTYLING ISTITUZIONALE – PORTFOLIO & DETAILS
+   CD Studio Tecnico – Ing. Dario Cucchiara
+============================================================== */
+
+/* ---- Palette tonale coerente ---- */
+:root {
+  --card-border: rgba(0, 0, 0, 0.08);
+  --card-bg: #ffffff;
+  --card-text: #374646;
+  --card-muted: #5c6c6c;
+  --card-title: #2c3e3e;
+}
+
+/* ==============================================================
+   PORTFOLIO – Griglia e Card
+============================================================== */
+
+/* Link icone */
+
+/* Filtri */
+
+/* ==============================================================
+   PORTFOLIO DETAILS – Layout tecnico minimalista
+============================================================== */
+
+/* Descrizione tecnica */
+
+/* Firma finale */
+
+/* ==============================================================
+   CITAZIONE DEL SINDACO – Versione istituzionale
+============================================================== */
+
+/* Pulsante di ritorno */
+
+/* ==============================================================
+   Responsive ottimizzato
+============================================================== */
+
+/* ==============================================================
+   PORTFOLIO – STILE MINIMALISTICO ISTITUZIONALE
+============================================================== */
+
+/* Immagine */
+
+/* Testo */
+
+/* Icone */
+
+/* Filtri */
+
+/* Responsive */
+
+  /* Filtri moderni */
+
+  /* Portfolio immagini */
+
+/* --- Tipografia e corpo --- */
+body {
+  font-family: "Roboto", sans-serif;
+  color: var(--default-color);
+  background-color: var(--background-color);
+  letter-spacing: 0.3px;
+  line-height: 1.6;
+}
+h1, h2, h3, h4 {
+  font-family: "Raleway", sans-serif;
+  color: var(--heading-color);
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+/* --- HEADER (nome e sottotitolo uniformati) --- */
+.header.light-background {
+  padding: 15px 0;
+  border-bottom: 1px solid #e8ecef;
+}
+
+/* Titolo principale */
+
+/* Sottotitolo */
+
+/* --- Responsive Header --- */
+
+/* Smartphone medi */
+
+/* Smartphone molto piccoli (iPhone SE, ecc.) */
+
+
+/* --- Ripristino layout contatto con form a destra --- */
+.contact .container .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+/* CTA secondaria - Richiedi Preventivo (Hero) */
+
+/* Hover / focus (mobile & desktop) */
+
+/* =========================
+   CUSTOM CTA TWEAKS
+   ========================= */
+
+/* WhatsApp: persistent, accessible, site-wide contact shortcut. */
+.whatsapp-float {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right, 0px));
+  left: auto;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #102d4b;
+  color: #fff;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 4px 16px rgba(16,45,75,.22);
+  z-index: 99998;
+  opacity: 1;
+  visibility: visible;
+  text-decoration: none;
+  transition: background-color .18s ease, box-shadow .18s ease;
+}
+.whatsapp-float:visited { color: #fff; }
+.whatsapp-float:hover, .whatsapp-float:focus-visible { background: #214b70; color: #fff; }
+.whatsapp-float:focus-visible { outline: 3px solid #af8a41; outline-offset: 3px; }
+.whatsapp-float svg { display: block; width: 26px; height: 26px; fill: currentColor; }
+.scroll-top.active { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); right: max(20px, env(safe-area-inset-right, 0px)); }
+body:has(#cd-consent:not([hidden])) .whatsapp-float { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .whatsapp-float { transition: none; } }
+
+
+/* Compact home shortcut, separate from WhatsApp and cookie preferences. */
+
+/* Official identity: preserve the 450:128 brand artwork in every context. */
+:root{--heading-color:#102d4b;--cd-brand-gold:#ad873c}
+.header.light-background{--background-color:#fff;border-bottom:1px solid #e6dfd0;padding:10px 0}
+.header .container-fluid{gap:12px;min-width:0}
+.header .navmenu>ul>li>a:before{background:#ad873c}
+#hero{background-attachment:scroll!important;min-height:min(660px,85svh)!important;padding:48px 0}
+@media(min-width:1200px) and (max-width:1450px){
+  .header .navmenu>ul>li{padding:10px 7px}
+  .header .navmenu a{font-size:13px}
+  .header .header-social-links{padding-right:0;white-space:nowrap}
+}
+@media(max-width:1199px){
+  .header .header-social-links{flex:none;padding-right:0}
+  .header .navmenu{flex:none}
+}
+@media(max-width:600px){
+  .header.light-background{padding:8px 0}
+  .header .container-fluid{gap:10px}
+  .header .header-social-links{display:none}
+  .header .mobile-nav-toggle{margin:0}
+  #hero{min-height:0!important;padding:44px 0}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.header{transition:none}}
+
+/* Studio editorial system: visual refinements without changing page behaviour. */
+:root {
+  --cd-ink: #102d4b;
+  --cd-muted: #45596c;
+  --cd-paper: #f7f9fc;
+  --cd-border: #dde5ec;
+  --cd-focus: #81601f;
+  --cd-radius: 12px;
+}
+#header .cd-home-wordmark {
+  flex: 0 0 auto; margin-inline-end: 10px; white-space: nowrap;
+  color: var(--cd-ink); font: 700 clamp(.96rem,2.4vw,1.14rem)/1.35 Poppins,system-ui,sans-serif;
+  letter-spacing: -.025em;
+}
+#header .mobile-nav-toggle { min-width: 44px; min-height: 44px; line-height: 44px; text-align:center; }
+#header a:focus-visible, .main :is(a,button,input):focus-visible {
+  outline: 2px solid var(--cd-focus); outline-offset: 3px;
+}
+.main :is(h1,h2,h3) { text-wrap: balance; overflow-wrap: break-word; }
+.main :is(p,li) { text-wrap: pretty; }
+.main :is(.cd-home-card) {
+  border-radius: var(--cd-radius); min-inline-size: 0;
+}
+.main :is(.cd-home-card) {
+  border-color: var(--cd-border); box-shadow: 0 3px 14px rgb(16 45 75 / 5%);
+}
+@media (hover:hover) {
+  .main :is(.cd-home-card):hover { border-color:#c3a671; }
+}
+#footer { background:var(--cd-paper); border-top: 1px solid var(--cd-border); }
+#footer .copyright p { line-height:1.55; text-wrap:pretty; }
+#footer .copyright a { text-decoration: underline; text-underline-offset: .2em; }
+#footer .credits { color:var(--cd-muted); }
+@media (max-width: 600px) {
+  .main :is(.cd-home-card) { overflow-wrap:break-word; }
+}
+
+/* Consistent, understated contact information in every institutional footer. */
+#footer .cd-footer-address{display:flex;flex-direction:column;align-items:center;gap:5px;margin:0 0 10px;line-height:1.6}
+#footer .cd-footer-address>span{font-size:.77rem;letter-spacing:.055em;text-transform:uppercase;color:#526174}
+#footer .cd-footer-address strong,#footer .cd-footer-address a{font-size:.96rem;font-weight:600;color:#102d4b;text-wrap:balance}
+#footer .cd-footer-tax{font-size:.83rem;color:#526174;margin:0 0 14px}
+#footer .cd-footer-tax a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;pointer-events:none;cursor:text}
+#footer .social-links a:focus-visible,#footer .cd-footer-address a:focus-visible{outline:2px solid #ad873c;outline-offset:3px}
+#footer .credits{font-size:.8rem;color:#526174}
+
+/* Harmonized mobile layout and form flow: no floating controls over form fields. */
+:root{--cd-ink:#102d4b;--cd-muted:#45596c;--cd-border:#dfe5ec;--cd-gold:#ad873c;--cd-paper:#f7f9fc}
+.main :is(.cd-home-card) p{line-height:1.65}
+#footer{padding:clamp(28px,5vw,44px) 0 24px}
+#footer .social-links{gap:6px;flex-wrap:wrap}
+#footer .social-links a{margin:0}
+.whatsapp-float{right:max(14px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:48px;height:48px;box-shadow:0 3px 12px rgba(16,45,75,.16)}
+.scroll-top.active{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+body.mobile-nav-active .whatsapp-float{visibility:hidden}
+@media(max-width:767px){
+ .main>.section:not(.cd-form-section){padding-block:clamp(32px,6vw,48px)}
+ .whatsapp-float{width:46px;height:46px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+ .scroll-top.active{bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+}
+
+/* Digital expertise: calm typography and a balanced three-part layout. */
+
+
+/* Unified editorial refinement and non-overlapping shortcuts. */
+#cd-cookie-settings{position:static!important;inset:auto!important;display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;max-width:100%;margin:0 auto!important;white-space:normal;text-align:center;border-radius:6px!important}
+.cd-cookie-preferences{display:flex;justify-content:center;align-items:center;clear:both;margin:20px auto 0;padding:0 12px 12px}
+body>#cd-cookie-settings{display:flex!important;width:max-content;margin:22px auto 76px!important}
+body:has(> .cd-home-shortcut),body:has(> .whatsapp-float){padding-bottom:68px}
+body:has(.cd-form-shortcuts){padding-bottom:0}
+
+body:has(#cd-consent:not([hidden])) > .whatsapp-float,
+body:has(#cd-consent:not([hidden])) .scroll-top{visibility:hidden!important}
+body > .whatsapp-float{bottom:calc(12px + env(safe-area-inset-bottom,0px));right:max(12px,env(safe-area-inset-right,0px))}
+#footer .container{max-width:1080px}
+#footer .cd-footer-address a{display:inline-block;padding:3px 4px;line-height:1.55}
+#footer .social-links a{min-width:40px;min-height:40px}
+body .page-wrapper{width:min(calc(100% - 32px),920px);max-width:920px;margin:clamp(20px,5vw,52px) auto!important;padding:clamp(17px,4vw,36px)!important;border:1px solid #dfe5ec;border-radius:12px!important;box-shadow:0 4px 18px rgba(16,45,75,.05)!important}
+body .page-wrapper :is(.description){margin-top:clamp(18px,3vw,28px);padding:clamp(17px,3vw,25px);border:1px solid #dfe5ec;border-radius:9px;box-shadow:none;overflow-wrap:break-word}
+body .page-wrapper :is(.description) h2{font-size:clamp(18px,2.5vw,22px);line-height:1.4;margin:0 0 14px}
+body .page-wrapper :is(.description) p{font-size:.96rem;line-height:1.7;color:#45596c;text-wrap:pretty}
+body .page-wrapper .swiper{border:1px solid #dfe5ec;border-radius:10px;box-shadow:none;margin-top:14px}
+@media(max-width:767px){
+ #pagamenti{padding:32px 0 38px!important}
+}
+@media(max-width:440px){
+ .cd-cookie-preferences #cd-cookie-settings{max-width:calc(100vw - 130px)}
+}
+</style>
+<!-- studio-home-main-css:end -->
 
 <style>
 #header .header-social-links>a{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:28px;padding:0;vertical-align:middle}
