@@ -214,6 +214,39 @@
   .cd-hero-availability{gap:9px 18px;font-size:13px}
 }
 
+
+/* Homepage refinement: balanced spacing, restrained gold details and clear mobile reading. */
+#header .cd-home-wordmark{letter-spacing:-.025em;white-space:normal;text-wrap:balance;min-width:0}
+#hero .cd-hero-copy h1{letter-spacing:-.035em;text-wrap:balance}
+.cd-hero-availability{gap:12px 28px}
+.cd-hero-detail-label{font-size:.875rem}
+.cd-home-services{padding-block:clamp(38px,6vw,78px)!important}
+.cd-home-services #servizi-principali{font-size:clamp(25px,3.8vw,36px);line-height:1.2;letter-spacing:-.025em}
+.cd-home-services .row.g-3{--bs-gutter-x:1.1rem;--bs-gutter-y:1.1rem}
+.cd-home-card{padding:clamp(19px,2.4vw,27px);border-color:#e0e5eb;border-radius:10px;box-shadow:0 3px 14px rgba(16,45,75,.035)}
+.cd-home-card>i{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;background:#f7f3e9;color:#856422;font-size:20px;margin-bottom:16px}
+.cd-home-card h3{line-height:1.32;letter-spacing:-.012em}
+.cd-home-card p{color:#4b5c6e;font-size:.95rem;line-height:1.65}
+.cd-home-card a{display:inline-flex;align-items:center;gap:7px;min-height:44px;text-decoration:none}
+.cd-home-card a:hover{text-decoration:underline}
+.cd-home-card a:focus-visible,.cd-home-all:focus-visible,.cd-home-quote:focus-visible{outline:2px solid #ad873c;outline-offset:3px}
+.cd-home-workflow{margin-top:clamp(26px,4vw,46px);padding:clamp(22px,4vw,36px);background:#f5f7fa;border:1px solid #e1e6eb;border-radius:10px;color:#102d4b}
+.cd-home-eyebrow{font-size:.75rem;letter-spacing:.085em;text-transform:uppercase;font-weight:650;color:#78591d;margin:0 0 8px}
+.cd-home-workflow h3{font-size:clamp(21px,3vw,28px);line-height:1.25;color:#102d4b;margin:0 0 24px;text-wrap:balance}
+.cd-home-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cd-home-step{display:flex;align-items:flex-start;gap:12px;min-width:0}
+.cd-step-number{flex:none;color:#78591d;border-bottom:1px solid #ad873c;padding-bottom:5px;font-weight:650;font-size:1.1rem;line-height:1.35;font-variant-numeric:tabular-nums}
+.cd-home-step h4{font-size:.98rem;line-height:1.4;margin:0 0 7px;color:#102d4b}
+.cd-home-step p{font-size:.9rem;line-height:1.6;color:#415367;margin:0}
+.cd-home-workflow-note{margin:22px 0 0;padding-top:15px;border-top:1px solid #dce3eb;font-size:.84rem;line-height:1.55;color:#526174}
+#footer .cd-footer-address{display:flex;flex-direction:column;align-items:center;gap:5px;line-height:1.6;margin:0 0 10px}
+#footer .cd-footer-address>span{font-size:.77rem;letter-spacing:.055em;text-transform:uppercase;color:#526174}
+#footer .cd-footer-address strong,#footer .cd-footer-address a{font-size:.96rem;color:#102d4b;font-weight:600;text-wrap:balance}
+#footer .cd-footer-tax{font-size:.83rem;color:#526174;margin:0 0 14px}
+#footer .credits{font-size:.8rem;color:#526174}
+@media(max-width:767px){.cd-home-steps{grid-template-columns:1fr;gap:19px}.cd-home-step+ .cd-home-step{border-top:1px solid #e0e5eb;padding-top:18px}}
+@media(max-width:600px){#header .cd-home-wordmark{margin-inline-end:0;max-width:calc(100% - 48px)}.cd-hero-availability{gap:9px 18px}.cd-home-card{padding:20px}.cd-home-workflow{padding:22px 18px}}
+
 </style>
 </head>
 
@@ -264,7 +297,7 @@
       </div>
       <div class="cd-hero-availability">
         <span class="cd-hero-detail"><i class="bi bi-globe-americas" aria-hidden="true"></i><span class="cd-hero-detail-label">Online in tutta Italia</span></span>
-        <span class="cd-hero-detail"><i class="bi bi-geo-alt" aria-hidden="true"></i><span class="cd-hero-detail-label">In sede a Partinico, <span class="cd-home-keep">in provincia di Palermo</span></span></span>
+        <span class="cd-hero-detail"><i class="bi bi-geo-alt" aria-hidden="true"></i><span class="cd-hero-detail-label">In sede a Partinico</span></span>
       </div>
       <p class="cd-hero-remote">Puoi inviare i documenti e ricevere gli elaborati online, senza venire in studio.</p>
     </div>
@@ -284,7 +317,16 @@
 <div class="col-md-6 col-lg-4"><article class="cd-home-card"><i class="bi bi-lightning-charge" aria-hidden="true"></i><h3>Certificazioni <span class="cd-home-keep">energetiche (APE)</span></h3><p>Valutazioni e attestazioni energetiche secondo i requisiti applicabili.</p><a href="services.html#ape">Approfondisci <span aria-hidden="true">→</span></a></article></div>
 <div class="col-md-6 col-lg-4"><article class="cd-home-card"><i class="bi bi-tools" aria-hidden="true"></i><h3>Dichiarazioni di conformità <span class="cd-home-keep">impianti (DICO)</span></h3><p>Rilascio tramite la nostra impresa installatrice abilitata, con l’Ing. Dario Cucchiara responsabile tecnico, per tutte le tipologie impiantistiche oggetto di abilitazione.</p><a href="services.html#dico">Approfondisci <span aria-hidden="true">→</span></a></article></div>
 </div>
-<div class="mt-4 p-3 p-md-4 rounded-3 border" style="background:#f5f7fa;color:#102d4b;"><h3 class="h5">Come funziona il servizio a distanza</h3><div class="row g-3"><div class="col-md-4"><strong>1. Richiedi un preventivo</strong><p class="mb-0">Seleziona il servizio, ovunque ti trovi in Italia.</p></div><div class="col-md-4"><strong>2. Invia la documentazione</strong><p class="mb-0">Ricevi istruzioni e l’elenco dei documenti richiesti.</p></div><div class="col-md-4"><strong>3. Ricevi gli elaborati</strong><p class="mb-0">Lo Studio gestisce l’incarico e la consegna digitale, dopo le verifiche necessarie.</p></div></div><p class="small mt-3 mb-0">Non occorre recarsi presso la nostra sede. Gli accertamenti tecnici obbligatori vengono organizzati nell’ambito dell’incarico.</p></div><div class="d-flex flex-wrap justify-content-center gap-2 mt-4"><a href="services.html" class="cd-home-all">Esplora tutti i servizi</a><a href="preventivo.html" class="cd-home-quote">Richiedi un preventivo</a></div>
+<div class="cd-home-workflow" aria-labelledby="cd-workflow-title">
+  <p class="cd-home-eyebrow">Un percorso semplice</p>
+  <h3 id="cd-workflow-title">Il tuo incarico, anche a distanza</h3>
+  <div class="cd-home-steps">
+    <div class="cd-home-step"><span class="cd-step-number" aria-hidden="true">01</span><div><h4>Richiedi un preventivo</h4><p>Seleziona il servizio, ovunque ti trovi in Italia.</p></div></div>
+    <div class="cd-home-step"><span class="cd-step-number" aria-hidden="true">02</span><div><h4>Invia la documentazione</h4><p>Ricevi le istruzioni e l’elenco dei documenti necessari.</p></div></div>
+    <div class="cd-home-step"><span class="cd-step-number" aria-hidden="true">03</span><div><h4>Ricevi gli elaborati</h4><p>Lo Studio cura l’incarico e la consegna digitale, dopo le verifiche necessarie.</p></div></div>
+  </div>
+  <p class="cd-home-workflow-note">Non occorre recarsi in sede. Gli accertamenti tecnici obbligatori vengono organizzati nell’ambito dell’incarico.</p>
+</div><div class="d-flex flex-wrap justify-content-center gap-2 mt-4"><a href="services.html" class="cd-home-all">Esplora tutti i servizi</a><a href="preventivo.html" class="cd-home-quote">Richiedi un preventivo</a></div>
 </div></section>
 
   </main>
@@ -293,8 +335,8 @@
   <footer id="footer" class="footer light-background">
     <div class="container">
       <div class="copyright text-center">
-        <p><span>Sede legale e operativa:</span> <strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Via%20Pisa%2020%2C%2090047%20Partinico%20PA" target="_blank" rel="noopener">Via Pisa 20, 90047 Partinico, <span class="cd-home-keep">in provincia di Palermo</span></a></strong></p>
-        <p><span>P.IVA:</span> <strong>06513<span style="display:none;">-</span>140829</strong></p>
+        <p class="cd-footer-address"><span>Sede legale e operativa</span> <strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Via%20Pisa%2020%2C%2090047%20Partinico%20PA" target="_blank" rel="noopener">Via Pisa 20 · 90047 Partinico</a></strong></p>
+        <p class="cd-footer-tax">Partita IVA <strong>06513140829</strong></p>
       </div>
       <div class="social-links d-flex justify-content-center">
         <a href="https://www.facebook.com/share/1BKxwNRBsj/?mibextid=wwXIfr" target="_blank" class="facebook" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
