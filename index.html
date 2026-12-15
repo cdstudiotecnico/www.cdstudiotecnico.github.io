@@ -171,6 +171,44 @@
 .cd-home-all,.cd-home-quote{min-height:44px;padding:12px 20px;display:inline-flex;align-items:center;justify-content:center;text-align:center;border:1px solid #102d4b;border-radius:6px;color:#102d4b;font-weight:600;text-decoration:none}
 .cd-home-quote{background:#102d4b;color:#fff}.cd-home-quote:hover{background:#214b70;color:#fff}.cd-home-all:hover{background:#f4f6f9;color:#102d4b}
 @media(max-width:420px){.cd-home-services .cd-home-all,.cd-home-services .cd-home-quote{flex:1 1 100%}}
+
+/* Editorial hero: clear hierarchy, strong contrast and fluid typography. */
+#hero.cd-hero-editorial {
+  position:relative;display:flex;align-items:center;
+  min-height:clamp(480px,70svh,650px)!important;
+  padding:clamp(42px,7vw,100px) 0!important;
+  background:linear-gradient(90deg,rgba(248,250,252,.98) 0%,rgba(248,250,252,.93) 46%,rgba(248,250,252,.58) 78%,rgba(248,250,252,.42) 100%),url('assets/img/hero-bg.png') center center/cover no-repeat;
+  border-bottom:1px solid #e6dfd0;
+}
+.cd-hero-inner{max-width:1120px;padding-inline:clamp(20px,4vw,36px)}
+.cd-hero-copy{max-width:740px;min-width:0;color:#102d4b;text-align:left}
+.cd-hero-kicker{display:flex;align-items:center;gap:12px;color:#78591d;font-size:clamp(11px,1.2vw,13px);line-height:1.55;font-weight:650;letter-spacing:.11em;text-transform:uppercase;margin:0 0 20px}
+.cd-hero-kicker:before{content:"";height:2px;width:32px;flex:none;background:#ad873c}
+#hero .cd-hero-copy h1{font-size:clamp(36px,5.5vw,66px);font-weight:700;line-height:1.09;letter-spacing:-.035em;color:#102d4b;margin:0 0 24px;overflow-wrap:break-word}
+#hero .cd-hero-copy h1 span{color:#102d4b}
+#hero .cd-hero-lead{font-size:clamp(17px,2.1vw,22px);line-height:1.5;font-weight:550;color:#243b52;max-width:640px;margin:0 0 12px}
+#hero .cd-hero-description{font-size:clamp(15px,1.5vw,17px);line-height:1.65;color:#415367;max-width:620px;margin:0 0 28px}
+.cd-hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 24px}
+.cd-hero-primary,.cd-hero-secondary{display:inline-flex;align-items:center;justify-content:center;gap:15px;box-sizing:border-box;min-height:50px;padding:12px 22px;max-width:100%;border:1px solid #102d4b;border-radius:6px;line-height:1.4;font-weight:600;font-size:15px;text-align:center;text-decoration:none}
+.cd-hero-primary,.cd-hero-primary:visited{background:#102d4b;color:#fff}
+.cd-hero-primary:hover,.cd-hero-primary:focus-visible{background:#214b70;color:#fff}
+.cd-hero-secondary,.cd-hero-secondary:visited{background:#fff;color:#102d4b}
+.cd-hero-secondary:hover,.cd-hero-secondary:focus-visible{background:#e8eef4;color:#102d4b}
+.cd-hero-actions a:focus-visible{outline:2px solid #ad873c;outline-offset:3px}
+.cd-hero-availability{display:flex;flex-wrap:wrap;gap:10px 24px;border-top:1px solid #c9d2dc;padding-top:18px;font-size:14px;font-weight:600;color:#102d4b}
+.cd-hero-availability span{display:inline-flex;align-items:center;gap:8px}
+.cd-hero-availability i{color:#78591d;font-size:18px}
+#hero .cd-hero-remote{font-size:13px;line-height:1.5;color:#415367;margin:10px 0 0}
+@media(max-width:600px){
+  #hero.cd-hero-editorial{min-height:0!important;padding:38px 0 42px!important;background:linear-gradient(110deg,rgba(248,250,252,.97),rgba(248,250,252,.90)),url('assets/img/hero-bg.png') center center/cover no-repeat}
+  #hero .cd-hero-copy h1{font-size:clamp(29px,8.5vw,43px);margin-bottom:18px}
+  .cd-hero-kicker{letter-spacing:.07em;margin-bottom:16px;gap:8px}
+  .cd-hero-kicker:before{width:20px}
+  .cd-hero-actions{gap:9px}
+  .cd-hero-primary,.cd-hero-secondary{flex:1 1 100%;min-height:48px}
+  .cd-hero-availability{gap:9px 18px;font-size:13px}
+}
+
 </style>
 </head>
 
@@ -210,49 +248,22 @@
   <main class="main">
 
     <!-- ======= Hero Section ======= -->
-    <section id="hero" class="d-flex align-items-center justify-content-center position-relative"
-      style="min-height: 100vh;
-             background: url('assets/img/hero-bg.png') no-repeat center center;
-             background-size: cover;
-             background-attachment: fixed;">
-
-      <div style="position: absolute; inset: 0; background: rgba(255, 255, 255, 0.1); z-index: 1;"></div>
-
-      <div class="container text-center position-relative" style="z-index: 2;" data-aos="fade-up">
-        <h1 class="fw-bold cd-hero-title">Ingegneria e consulenza tecnica</h1>
-        <p style="font-size: 0.95rem; color: #444;">Servizi di Ingegneria e Consulenza Tecnica</p>
-
-        <a href="services.html" class="btn btn-dark px-4 py-2"
-          style="background-color: #102d4b; border: none; border-radius: 30px; font-weight: 500; transition: 0.3s;">
-          I NOSTRI SERVIZI
-        </a>
-
-  <div class="mt-2">
-  <a href="preventivo.html" class="btn px-4 py-2 cta-preventivo">
-    Richiedi Preventivo
-  </a>
-</div>
-
-        <!-- Box Smart Engineering -->
-        <div class="mt-4 mx-auto text-center" style="max-width: 640px;">
-          <div style="
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 14px;
-            padding: 25px 25px 28px 25px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            transition: all 0.3s ease-in-out;
-          ">
-            <i class="bi bi-globe-americas" style="font-size: 1.8rem; color: #102d4b; margin-bottom: 10px;"></i>
-            <h2 style="font-weight: 700; color: #102d4b; font-size: 1.4rem; margin-bottom: 12px;">Smart Engineering</h2>
-            <p style="font-size: 0.98rem; color: #333; line-height: 1.5; margin: 0 auto; max-width: 540px;">
-              <strong>Servizi tecnici online in tutta Italia.</strong> Richiedi il tuo incarico da qualsiasi Comune, invia la documentazione richiesta e ricevi gli elaborati in formato digitale, senza recarti presso lo Studio. Riceviamo anche in sede, in Via Pisa 20, Partinico (PA).
-            </p>
-          </div>
-        </div>
+    <section id="hero" class="cd-hero-editorial" aria-labelledby="cd-hero-heading">
+  <div class="container cd-hero-inner">
+    <div class="cd-hero-copy">
+      <p class="cd-hero-kicker">Ingegneria civile, edile e ambientale</p>
+      <h1 id="cd-hero-heading">Competenza tecnica.<br><span>Soluzioni concrete.</span></h1>
+      <p class="cd-hero-lead">Perizie, certificazioni, progettazione e consulenza per immobili, impianti e territorio.</p>
+      <p class="cd-hero-description">Un unico interlocutore per il tuo incarico: dalla documentazione alle verifiche tecniche, fino alla consegna degli elaborati.</p>
+      <div class="cd-hero-actions">
+        <a href="preventivo.html" class="cd-hero-primary">Richiedi un preventivo <span aria-hidden="true">→</span></a>
+        <a href="services.html" class="cd-hero-secondary">Esplora i servizi</a>
       </div>
-    </section>
+      <div class="cd-hero-availability"><span><i class="bi bi-globe-americas" aria-hidden="true"></i> Online in tutta Italia</span><span><i class="bi bi-geo-alt" aria-hidden="true"></i> In sede a Partinico (PA)</span></div>
+      <p class="cd-hero-remote">Gestisci il tuo incarico a distanza, senza recarti presso lo Studio.</p>
+    </div>
+  </div>
+</section>
     <!-- End Hero -->
 
     <section class="py-5 cd-home-services" aria-labelledby="servizi-principali">
