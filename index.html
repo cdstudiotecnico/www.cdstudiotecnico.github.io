@@ -162,6 +162,17 @@
   
   <link href="assets/css/main.css" rel="stylesheet">
 
+<style>
+.cd-home-services h2,.cd-home-card h3{color:#102d4b}
+.cd-home-card{height:100%;display:flex;flex-direction:column;min-width:0;padding:20px;border:1px solid #dfe5ec;border-radius:8px;background:#fff}
+.cd-home-card i{font-size:23px;color:#927035;margin-bottom:12px}
+.cd-home-card h3{font-size:1.13rem;line-height:1.35;margin-bottom:10px}
+.cd-home-card p{line-height:1.55;margin-bottom:14px}
+.cd-home-card a{margin-top:auto;color:#102d4b;font-weight:600;align-self:flex-start;text-decoration:underline;text-underline-offset:3px}
+.cd-home-all,.cd-home-quote{min-height:44px;padding:12px 20px;display:inline-flex;align-items:center;justify-content:center;text-align:center;border:1px solid #102d4b;border-radius:6px;color:#102d4b;font-weight:600;text-decoration:none}
+.cd-home-quote{background:#102d4b;color:#fff}.cd-home-quote:hover{background:#214b70;color:#fff}.cd-home-all:hover{background:#f4f6f9;color:#102d4b}
+@media(max-width:420px){.cd-home-services .cd-home-all,.cd-home-services .cd-home-quote{flex:1 1 100%}}
+</style>
 </head>
 
 <body class="index-page">
@@ -248,41 +259,20 @@
     </section>
     <!-- End Hero -->
 
-    <section class="py-5" aria-labelledby="servizi-principali">
-      <div class="container" style="max-width:1080px;">
-        <h2 id="servizi-principali" class="text-center mb-3">Ingegneria e consulenza tecnica online in tutta Italia</h2>
-        <p class="text-center mx-auto mb-4" style="max-width:760px;">CD Studio Tecnico dell’Ing. Dario Cucchiara, con sede a Partinico e Montelepre (Palermo), offre consulenza tecnica a privati, imprese e professionisti. L’incarico viene definito in base alle esigenze del cliente, alla documentazione disponibile e alle verifiche necessarie.</p>
-        <div class="row g-3">
-          <div class="col-12"><div class="border rounded-3 p-4" style="border-left:4px solid #ad873c!important;background:#f5f7fa;">
-            <p class="small fw-semibold mb-2" style="color:#76551a;letter-spacing:.06em;text-transform:uppercase;">Servizio specialistico</p>
-            <h3 class="h4" style="color:#102d4b;">Perizia per distacco dall’impianto termico condominiale</h3>
-            <p>Relazione tecnica per il distacco dal riscaldamento centralizzato, con valutazione degli squilibri di funzionamento e degli eventuali aggravi di spesa per gli altri condomini.</p>
-            <a href="perizia-distacco-riscaldamento-centralizzato.html" class="btn" style="background:#102d4b;color:#fff;white-space:normal;">Scopri il servizio di distacco termico</a>
-          </div></div>
-          <div class="col-md-6"><div class="h-100 border rounded-3 p-4">
-            <h3 class="h5">Perizia di stima immobiliare</h3>
-            <p>Valutazione del valore di mercato di abitazioni e immobili, con relazione tecnica ed eventuale asseverazione o giuramento secondo l’incarico.</p>
-            <a href="portfolio-perizia-stima-giurata-abitazione.html">Scopri la perizia di stima immobiliare</a>
-          </div></div>
-          <div class="col-md-6"><div class="h-100 border rounded-3 p-4">
-            <h3 class="h5">Perizia tecnica per danni da infiltrazioni</h3>
-            <p>Analisi delle possibili cause, documentazione dei danni e quantificazione degli interventi di ripristino.</p>
-            <a href="portfolio-perizia-danni-infiltrazioni.html">Scopri la perizia per danni da infiltrazioni</a>
-          </div></div>
-          <div class="col-md-6"><div class="h-100 border rounded-3 p-4">
-            <h3 class="h5">Pratiche urbanistiche e catastali</h3>
-            <p>Verifiche documentali, conformità e pratiche tecniche in funzione della situazione dell’immobile.</p>
-            <a href="services.html">Consulta i servizi tecnici e catastali</a>
-          </div></div>
-          <div class="col-md-6"><div class="h-100 border rounded-3 p-4">
-            <h3 class="h5">Certificazioni energetiche e impiantistiche</h3>
-            <p>Servizi tecnici relativi agli immobili e agli impianti, secondo le condizioni e i requisiti applicabili.</p>
-            <a href="services.html#ape">Consulta i servizi di certificazione energetica</a>
-          </div></div>
-        </div>
-        <div class="text-center mt-4"><a href="preventivo.html" class="btn px-4 py-2 cta-preventivo">Richiedi preventivo</a></div>
-      </div>
-    </section>
+    <section class="py-5 cd-home-services" aria-labelledby="servizi-principali">
+<div class="container" style="max-width:1080px;">
+<h2 id="servizi-principali" class="text-center mb-3">I servizi più richiesti</h2>
+<p class="text-center mx-auto mb-4" style="max-width:760px;">CD Studio Tecnico offre servizi di ingegneria civile, edile e ambientale e consulenza tecnica a privati, imprese e professionisti, a Partinico, Montelepre e in tutta Italia, secondo le verifiche necessarie.</p>
+<div class="row g-3">
+<div class="col-md-6 col-lg-4"><article class="cd-home-card"><i class="bi bi-house-door" aria-hidden="true"></i><h3>Perizie di stima immobiliare</h3><p>Relazioni estimative e valutazioni del valore di mercato degli immobili.</p><a href="portfolio-perizia-stima-giurata-abitazione.html">Approfondisci <span aria-hidden="true">→</span></a></article></div>
+<div class="col-md-6 col-lg-4"><article class="cd-home-card"><i class="bi bi-droplet" aria-hidden="true"></i><h3>Perizie per danni e infiltrazioni</h3><p>Documentazione dei danni, analisi delle possibili cause e stima dei ripristini.</p><a href="portfolio-perizia-danni-infiltrazioni.html">Approfondisci <span aria-hidden="true">→</span></a></article></div>
+<div class="col-md-6 col-lg-4"><article class="cd-home-card"><i class="bi bi-thermometer-half" aria-hidden="true"></i><h3>Distacco dall’impianto termico condominiale</h3><p>Perizie tecniche per il distacco dal riscaldamento centralizzato.</p><a href="perizia-distacco-riscaldamento-centralizzato.html">Approfondisci <span aria-hidden="true">→</span></a></article></div>
+<div class="col-md-6 col-lg-4"><article class="cd-home-card"><i class="bi bi-building" aria-hidden="true"></i><h3>Conformità urbanistica e catastale</h3><p>Verifiche documentali e pratiche tecniche per gli immobili.</p><a href="services.html#settore-immobili">Approfondisci <span aria-hidden="true">→</span></a></article></div>
+<div class="col-md-6 col-lg-4"><article class="cd-home-card"><i class="bi bi-lightning-charge" aria-hidden="true"></i><h3>Certificazioni energetiche (APE)</h3><p>Valutazioni e attestazioni energetiche secondo i requisiti applicabili.</p><a href="services.html#ape">Approfondisci <span aria-hidden="true">→</span></a></article></div>
+<div class="col-md-6 col-lg-4"><article class="cd-home-card"><i class="bi bi-tools" aria-hidden="true"></i><h3>Conformità impianti e pratiche energetiche</h3><p>Assistenza tecnica per documentazione impiantistica, ENEA e GSE.</p><a href="services.html#settore-energia">Approfondisci <span aria-hidden="true">→</span></a></article></div>
+</div>
+<div class="d-flex flex-wrap justify-content-center gap-2 mt-4"><a href="services.html" class="cd-home-all">Esplora tutti i servizi</a><a href="preventivo.html" class="cd-home-quote">Richiedi preventivo</a></div>
+</div></section>
 
   </main>
 
