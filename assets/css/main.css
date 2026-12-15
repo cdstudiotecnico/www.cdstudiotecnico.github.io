@@ -2326,3 +2326,55 @@ img.cd-brand-image[src*="logo-cd-studio-nuovo.webp"]{
   #hero{min-height:0!important;padding:44px 0}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.header{transition:none}}
+
+/* Studio editorial system: visual refinements without changing page behaviour. */
+:root {
+  --cd-ink: #102d4b;
+  --cd-muted: #45596c;
+  --cd-paper: #f7f9fc;
+  --cd-border: #dde5ec;
+  --cd-focus: #81601f;
+  --cd-radius: 12px;
+}
+#header .cd-home-wordmark {
+  flex: 0 0 auto; margin-inline-end: 10px; white-space: nowrap;
+  color: var(--cd-ink); font: 700 clamp(.96rem,2.4vw,1.14rem)/1.35 Poppins,system-ui,sans-serif;
+  letter-spacing: -.025em;
+}
+#header .mobile-nav-toggle { min-width: 44px; min-height: 44px; line-height: 44px; text-align:center; }
+#header a:focus-visible, .main :is(a,button,summary,input,select,textarea):focus-visible {
+  outline: 2px solid var(--cd-focus); outline-offset: 3px;
+}
+.main :is(h1,h2,h3) { text-wrap: balance; overflow-wrap: break-word; }
+.main :is(p,li) { text-wrap: pretty; }
+.cd-province { display: inline-block; white-space: nowrap; }
+.main .section-title { padding-block-end: clamp(20px,4vw,36px); }
+.main .section-title h2 {
+  font-size: clamp(1.65rem,3.8vw,2.45rem); line-height: 1.16; letter-spacing: -.028em;
+}
+.main .section-title p { max-inline-size: 64ch; margin-inline: auto; line-height: 1.65; }
+.main :is(.cd-home-card,.cd-service-card,.cd-review-card,.contact .info-item) {
+  border-radius: var(--cd-radius); min-inline-size: 0;
+}
+.main :is(.cd-home-card,.cd-service-card,.cd-review-card) {
+  border-color: var(--cd-border); box-shadow: 0 3px 14px rgb(16 45 75 / 5%);
+}
+@media (hover:hover) {
+  .main :is(.cd-home-card,.cd-service-card):hover { border-color:#c3a671; }
+}
+.main .php-email-form :is(input:not([type=hidden]),select,textarea) {
+  border-radius: 8px; border-color: #b7c5d1;
+}
+.main .php-email-form :is(input:not([type=checkbox],[type=radio],[type=hidden]),select,textarea) {
+  font-size: max(16px,1rem); min-height: 44px;
+}
+#footer { background:var(--cd-paper); border-top: 1px solid var(--cd-border); }
+#footer .copyright p { line-height:1.55; text-wrap:pretty; }
+#footer .copyright a { text-decoration: underline; text-underline-offset: .2em; }
+#footer .credits { color:var(--cd-muted); }
+@media (max-width: 600px) {
+  .main :is(.cd-home-card,.cd-service-card,.cd-review-card) { overflow-wrap:break-word; }
+  .main .section-title h2 { overflow-wrap:anywhere; }
+  .main .contact .info-item { align-items:flex-start!important; }
+  .main .contact .info-item a { overflow-wrap:anywhere; }
+}
