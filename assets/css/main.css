@@ -2378,3 +2378,12 @@ img.cd-brand-image[src*="logo-cd-studio-nuovo.webp"]{
   .main .contact .info-item { align-items:flex-start!important; }
   .main .contact .info-item a { overflow-wrap:anywhere; }
 }
+
+/* Consistent, understated contact information in every institutional footer. */
+#footer .cd-footer-address{display:flex;flex-direction:column;align-items:center;gap:5px;margin:0 0 10px;line-height:1.6}
+#footer .cd-footer-address>span{font-size:.77rem;letter-spacing:.055em;text-transform:uppercase;color:#526174}
+#footer .cd-footer-address strong,#footer .cd-footer-address a{font-size:.96rem;font-weight:600;color:#102d4b;text-wrap:balance}
+#footer .cd-footer-tax{font-size:.83rem;color:#526174;margin:0 0 14px}
+#footer .cd-footer-tax a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;pointer-events:none;cursor:text}
+#footer .social-links a:focus-visible,#footer .cd-footer-address a:focus-visible{outline:2px solid #ad873c;outline-offset:3px}
+#footer .credits{font-size:.8rem;color:#526174}
