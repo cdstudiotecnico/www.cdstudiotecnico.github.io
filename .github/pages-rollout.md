@@ -1,9 +1,8 @@
-# Migrazione futura a GitHub Actions per Pages (non attiva)
+# Migrazione futura a GitHub Actions per Pages
 
-Il workflow `pages-gated.example.yml` resta fuori da `.github/workflows/`.
-Il sito attuale non dipende da questa bozza.
+Il workflow `.github/workflows/studio-pages-release.yml` è presente ma non pubblica finché Pages usa il ramo. Non cambia mai la sorgente. In modalità `dry_run` prova i test e crea l’artefatto senza pubblicare.
 
-Prima di attivare:
+Prima di cambiare sorgente:
 1. Verificare con accesso amministrativo che **Settings → Pages** sia impostato
    su deploy dal branch `main` e annotare directory di origine, dominio personalizzato,
    HTTPS e impostazioni dell'ambiente `github-pages`. Verificare che il repository
@@ -13,10 +12,7 @@ Prima di attivare:
    dell'artefatto senza deploy: file pubblico, sitemap, robots, immagini e
    `CNAME` devono essere presenti; `CNAME` deve essere `www.cdstudiotecnico.it`.
    Lasciare intatto il DNS. Concordare una finestra di modifica e il responsabile del rollback.
-3. Solo dopo l'approvazione, copiare il workflow nella directory attiva
-   e verificare nella PR che il job di qualità sia verde. Cambiare la sorgente
-   Pages in **GitHub Actions**, mantenendo dominio e HTTPS, poi avviare il workflow
-   su `main`. Confermare che `package` e `deploy` aspettino il successo dei test.
+3. Solo dopo l’approvazione, cambiare la sorgente Pages in **GitHub Actions**, mantenendo dominio e HTTPS, poi avviare **Studio Pages release** su `main` senza `dry_run`. Confermare che `package` e `deploy` aspettino il successo dei test. Il deploy rifiuta un run relativo a uno SHA non più corrente.
 4. Appena il deploy termina, verificare HTTPS, homepage, sitemap, immagini e
    percorso preventivo sul dominio pubblico, e controllare che il sito
    distribuito corrisponda allo SHA testato. Nessun invio di moduli durante il collaudo.

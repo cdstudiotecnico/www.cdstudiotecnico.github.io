@@ -32,6 +32,4 @@ Verificare il run e poi la homepage, il preventivo e le pagine modificate sul do
 Per annullare una modifica già pubblicata, fare un revert del commit e verificarne la nuova
 pubblicazione, evitando riscritture della cronologia.
 
-La bozza `.github/pages-gated.example.yml` non è attiva. Le condizioni per una futura migrazione
-e il piano di ripristino sono in `.github/pages-rollout.md`. Non cambiare sorgente Pages,
-branch rules o DNS durante un normale aggiornamento del sito.
+Il workflow **Studio Pages release** legge la sorgente Pages e non pubblica quando è impostata sul branch. Da **Run workflow**, `dry_run` prova i test e prepara l’artefatto senza pubblicare. Condizioni di migrazione e ripristino: `.github/pages-rollout.md`. Non cambiare sorgente Pages, branch rules o DNS durante un normale aggiornamento del sito.

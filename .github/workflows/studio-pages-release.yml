@@ -1,0 +1,114 @@
+name: Studio Pages release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Test and package only (never publish)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: studio-pages-release
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions:
+      pages: read
+    outputs:
+      release: ${{ steps.source.outputs.release }}
+      package: ${{ steps.source.outputs.package }}
+    steps:
+      - name: Read current GitHub Pages publishing source
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+        run: |
+          set -euo pipefail
+          curl --silent --show-error --fail --max-time 25 \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/pages" > "$RUNNER_TEMP/studio-pages.json"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          site = json.loads((Path(os.environ["RUNNER_TEMP"]) / "studio-pages.json").read_text())
+          mode = site.get("build_type")
+          if mode not in {"legacy", "workflow"}:
+              raise SystemExit("Pages source could not be verified; no publication is allowed.")
+          dry_run = os.environ.get("DRY_RUN") == "true"
+          release = mode == "workflow" and not dry_run
+          if release and (site.get("cname") != "www.cdstudiotecnico.it" or site.get("https_enforced") is not True):
+              raise SystemExit("The expected custom domain and HTTPS must be configured before production publication.")
+          if mode == "legacy":
+              source = site.get("source") or {}
+              print(f"Pages build_type=legacy; branch source {source.get('branch', 'unknown')} {source.get('path', '')}. Production deploy skipped.")
+          elif dry_run:
+              print("Pages build_type=workflow; dry run requested. Production deploy skipped.")
+          else:
+              print("Pages build_type=workflow; expected domain and HTTPS verified. Publication requires all tests.")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print(f"release={str(release).lower()}", file=out)
+              print(f"package={str(release or dry_run).lower()}", file=out)
+          PY
+  quality:
+    needs: prepare
+    if: needs.prepare.outputs.package == 'true'
+    uses: ./.github/workflows/site-quality.yml
+  package:
+    needs: [prepare, quality]
+    if: needs.prepare.outputs.package == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Package website only
+        run: |
+          set -euo pipefail
+          mkdir public
+          git archive "$GITHUB_SHA" | tar -x -C public
+          rm -rf public/.github public/scripts
+          rm -f public/.gitignore public/package.json public/package-lock.json public/README.md
+          test "$(cat public/CNAME)" = www.cdstudiotecnico.it
+          test -f public/index.html
+          test -f public/preventivo.html
+          test -f public/robots.txt
+          test -f public/sitemap.xml
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: 'public'
+  deploy:
+    needs: [prepare, package]
+    if: github.ref == 'refs/heads/main' && needs.prepare.outputs.release == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Confirm this is still the latest main revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          current=$(curl --silent --show-error --fail --max-time 25 \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/git/ref/heads/main" |
+            python3 -c 'import json,sys; print(json.load(sys.stdin)["object"]["sha"])')
+          if [ "$current" != "$GITHUB_SHA" ]; then
+            echo "Production deploy refused: this workflow does not refer to current main."
+            exit 1
+          fi
+      - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        id: deployment
