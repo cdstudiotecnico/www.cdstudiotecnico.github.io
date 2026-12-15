@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
+import {get} from 'node:http';
 import {once} from 'node:events';
 import {setTimeout as delay} from 'node:timers/promises';
 import {fileURLToPath} from 'node:url';
@@ -15,7 +16,15 @@ try {
   let ready = false;
   for (let attempt = 0; attempt < 50; attempt++) {
     if (server.exitCode !== null) throw Error('Local web server failed to start');
-    try { ready = (await fetch(root)).ok; } catch {}
+    ready = await new Promise(resolve => {
+      const probe = get(root, response => {
+        response.on('end', () => resolve(response.statusCode === 200));
+        response.on('error', () => resolve(false));
+        response.resume();
+      });
+      probe.setTimeout(1000, () => probe.destroy());
+      probe.on('error', () => resolve(false));
+    });
     if (ready) break;
     await delay(100);
   }

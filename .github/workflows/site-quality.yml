@@ -29,6 +29,6 @@ jobs:
       - name: Check that the generated homepage CSS is up to date
         run: node scripts/rebuild-home-css.mjs --check
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium --only-shell
       - name: Test mobile navigation and quote selection without sending data
         run: node scripts/smoke-mobile.mjs
