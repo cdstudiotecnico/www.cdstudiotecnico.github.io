@@ -2286,17 +2286,43 @@ body:has(#cd-consent:not([hidden])) .whatsapp-float { visibility: hidden; }
 body:has(#cd-consent:not([hidden])) .cd-home-shortcut, body.mobile-nav-active .cd-home-shortcut { visibility:hidden; }
 @media(prefers-reduced-motion:reduce){.cd-home-shortcut{transition:none}}
 
-/* Official identity: responsive logo, navy and gold. */
+/* Official identity: preserve the 450:128 brand artwork in every context. */
 :root{--heading-color:#102d4b;--cd-brand-gold:#ad873c}
 .header.light-background{--background-color:#fff;border-bottom:1px solid #e6dfd0;padding:10px 0}
-.header .container-fluid{gap:12px}
-.header .cd-brand-header{flex:0 1 270px;min-width:0}
-.header .cd-brand-header img{width:100%;height:auto;max-height:none;max-width:270px;object-fit:contain;margin:0}
-.cd-brand-image{display:inline-block;width:min(100%,320px);height:auto;max-width:100%;object-fit:contain;margin:10px 0 16px}
-.cd-hero-title{font-size:clamp(28px,4.5vw,46px);line-height:1.15;color:#102d4b;overflow-wrap:break-word}
-#hero{background-attachment:scroll!important;min-height: min(660px,85svh)!important;padding:48px 0}
+.header .container-fluid{gap:12px;min-width:0}
+.header .cd-brand-header{flex:0 1 270px;min-width:0;max-width:100%;line-height:1}
+.header .cd-brand-header img[src*="logo-cd-studio-nuovo.webp"]{
+  display:block;width:100%!important;height:auto!important;max-width:270px!important;max-height:none!important;
+  aspect-ratio:450/128;object-fit:contain;object-position:left center;
+  margin:0!important;transform:none!important;filter:none!important;flex-shrink:1;min-width:0;
+}
+img.cd-brand-image[src*="logo-cd-studio-nuovo.webp"]{
+  display:block!important;width:min(100%,320px)!important;height:auto!important;
+  max-width:100%!important;max-height:none!important;aspect-ratio:450/128;object-fit:contain;object-position:center;
+  margin:0 auto 20px!important;padding:0!important;transform:none!important;filter:none!important;position:static!important;
+}
+.page-wrapper .section-title img.cd-brand-image{width:min(100%,340px)!important}
 .header .navmenu>ul>li>a:before{background:#ad873c}
-@media(min-width:1200px) and (max-width:1450px){.header .cd-brand-header{flex-basis:220px}.header .navmenu>ul>li{padding:10px 7px}.header .navmenu a{font-size:13px}.header .header-social-links{padding-right:0;white-space:nowrap}}
-@media(max-width:1199px){.header .cd-brand-header{flex:0 1 240px;max-width:calc(100% - 112px)}.header .header-social-links{flex:none;padding-right:0}.header .navmenu{flex:none}}
-@media(max-width:480px){.header .cd-brand-header{flex:0 1 224px;max-width:calc(100% - 44px)}.header .header-social-links{display:none}.header .mobile-nav-toggle{margin:0}.header .container-fluid{gap:8px}#hero{min-height:0!important;padding:44px 0}}
+.cd-hero-title{font-size:clamp(28px,4.5vw,46px);line-height:1.15;color:#102d4b;overflow-wrap:break-word}
+#hero{background-attachment:scroll!important;min-height:min(660px,85svh)!important;padding:48px 0}
+@media(min-width:1200px) and (max-width:1450px){
+  .header .cd-brand-header{flex-basis:220px}
+  .header .navmenu>ul>li{padding:10px 7px}
+  .header .navmenu a{font-size:13px}
+  .header .header-social-links{padding-right:0;white-space:nowrap}
+}
+@media(max-width:1199px){
+  .header .cd-brand-header{flex:0 1 260px;max-width:calc(100% - 112px)}
+  .header .header-social-links{flex:none;padding-right:0}
+  .header .navmenu{flex:none}
+}
+@media(max-width:600px){
+  .header.light-background{padding:8px 0}
+  .header .container-fluid{gap:10px}
+  .header .cd-brand-header{flex:0 1 245px;max-width:calc(100% - 48px)}
+  .header .header-social-links{display:none}
+  .header .mobile-nav-toggle{margin:0}
+  img.cd-brand-image[src*="logo-cd-studio-nuovo.webp"]{width:min(100%,280px)!important;margin:0 auto 16px!important}
+  #hero{min-height:0!important;padding:44px 0}
+}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.header{transition:none}}
