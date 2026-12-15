@@ -252,11 +252,34 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@400;600;700&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
   <link href="assets/css/main.css" rel="stylesheet">
 
+<style>
+.cd-service-directory{padding:clamp(28px,5vw,64px) 0;color:#273747}
+.cd-service-intro{max-width:820px;margin:0 auto 30px;text-align:center;padding:0 12px}
+.cd-service-kicker{color:#78591d;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.cd-service-directory h1{color:#102d4b;font-size:clamp(28px,4vw,44px);line-height:1.2}
+.cd-service-intro p{line-height:1.7}
+.cd-service-index{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 36px}
+.cd-service-index a{border:1px solid #d5dee7;border-radius:6px;color:#102d4b;text-decoration:none;padding:10px 14px;font-size:.9rem}
+.cd-sector{margin:0 0 38px;scroll-margin-top:110px}
+.cd-sector h2{color:#102d4b;font-size:clamp(22px,3vw,29px);border-bottom:1px solid #ddd7ca;padding-bottom:12px;margin:0 0 18px}
+.cd-sector-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cd-service-card{border:1px solid #dfe5ec;border-radius:8px;background:#fff;padding:clamp(16px,2.4vw,24px);min-width:0;scroll-margin-top:110px;display:flex;flex-direction:column;overflow-wrap:break-word}
+.cd-service-card h3{color:#102d4b;font-size:clamp(18px,2.2vw,22px);line-height:1.3}
+.cd-service-card>p{line-height:1.6}
+.cd-service-card details{border-top:1px solid #dfe5ec;border-bottom:1px solid #dfe5ec;margin:6px 0 16px}
+.cd-service-card summary{cursor:pointer;padding:14px 0;font-weight:600;color:#102d4b;line-height:1.4}
+.cd-service-answer{padding:0 0 8px;line-height:1.6;font-size:.94rem}
+.cd-service-answer h4{font-size:1rem;color:#102d4b;margin:10px 0 5px}
+.cd-service-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+.cd-service-button,.cd-service-outline{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1px solid #102d4b;border-radius:6px;text-decoration:none;font-size:.92rem;font-weight:600;max-width:100%;text-align:center;line-height:1.35}
+.cd-service-button{background:#102d4b;color:#fff}.cd-service-outline{color:#102d4b;background:#fff}
+.cd-service-button:hover,.cd-service-button:focus-visible{background:#214b70;color:#fff}
+.cd-service-outline:hover,.cd-service-outline:focus-visible,.cd-service-index a:hover{background:#f0f3f6;color:#102d4b}
+.cd-service-directory a:focus-visible,.cd-service-directory summary:focus-visible{outline:2px solid #af8a41;outline-offset:3px}
+@media(max-width:700px){.cd-sector-grid{grid-template-columns:1fr}.cd-service-index{justify-content:flex-start}.cd-service-actions a{flex:1 1 140px}}
+</style>
 </head>
 
 <body class="services-page">
@@ -295,270 +318,12 @@
 
   <!-- Main -->
   <main class="main">
-
-    <!-- Servizi -->
-    <section id="services" class="services section">
-
-      <!-- Titolo -->
-     <div class="container section-title text-center" data-aos="fade-up">
-
-   <!-- Logo Studio Tecnico -->
- <div class="section-title" data-aos="fade-up" style="text-align: center; margin-top: 10px; margin-bottom: 10px;">
-  <img src="assets/img/logo.png" alt="Logo CD Studio Tecnico" 
-     class="img-fluid" 
-     style="max-width: 200px; margin-top: 5px; margin-bottom: 5px; filter: drop-shadow(0 3px 8px rgba(0,0,0,0.2));">
-      <div class="container section-title" data-aos="fade-up">
-          <h2 style="font-weight: 700; color: #356c6c;">Servizi</h2>
-  <p>Consulenza Tecnica e Servizi di Ingegneria per Privati, Aziende e Professionisti.</p>
-        
-        <div class="text-center mt-4" data-aos="fade-up" data-aos-delay="150">
-    
-    <p style="max-width: 720px; margin: 0 auto 16px auto; color:#555; font-size:1.02rem; line-height:1.6;">
-      <u><strong>Clicca scorrendo in basso sul servizio richiesto e richiedi un preventivo</strong></u>.</p>
-
-        <div class="text-center mt-4" data-aos="fade-up" data-aos-delay="150">
-
-  <p style="max-width: 720px; margin: 0 auto 16px auto; color:#555; font-size:1.02rem; line-height:1.6;">
-    Analizza alcuni incarichi svolti dal nostro Studio. Accedi al Portfolio.</p>
-
-  <!-- TASTO PORTFOLIO -->
-  <a href="portfolio.html"
-     style="
-       display: inline-flex;
-       align-items: center;
-       gap: 10px;
-       padding: 10px 26px;
-       border-radius: 28px;
-       border: 1.8px solid rgba(53,108,108,0.6);
-       color: #356c6c;
-       font-weight: 600;
-       text-decoration: none;
-       background: rgba(255,255,255,0.85);
-       box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-       transition: transform 0.25s ease, box-shadow 0.25s ease;
-     "
-     onmouseover="this.style.transform='translateY(-1px)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.12)';"
-     onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 8px rgba(0,0,0,0.08)';"
-  >
-    <i class="bi bi-folder2-open"></i>
-    Consulta il Portfolio
-  </a>
-</div>
-<!-- FINE TASTO PORTFOLIO -->
-    <div class="text-center mt-4 mb-5" data-aos="fade-up" data-aos-delay="300">
-        </div>
-
-        <div class="text-center mt-4 mb-5" data-aos="fade-up" data-aos-delay="300">
-     
-      <!-- Contenuto -->
-      <div class="container">
-        <div class="row gy-4">
-
+<section class="cd-service-directory" aria-labelledby="titolo-servizi">
 <div class="container">
-  <div class="row gy-4">
-
-    <!-- Perizie Tecniche Semplice e Giurate -->
-    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="30">
-      <div class="service-item item-cyan position-relative">
-        <div class="icon"><i class="bi bi-clipboard-data"></i></div>
-        <h3 id="perizie">Perizie Tecniche</h3>
-        <p>Redazione di perizie semplici, asseverate e giurate per ogni esigenza tecnica e legale. Lo studio si occupa di perizie di danni, perizie di stato di fatto, abitabilità, distacco termico condominiale, stime di beni e conformità urbanistico-catastale. Tutte le relazioni sono redatte con rigore metodologico e conformi alle normative vigenti.</p>
-      </div>
-    </div>
-
-    <!-- Attestati APE -->
-    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="60">
-      <div class="service-item item-orange position-relative">
-        <div class="icon"><i class="bi bi-lightning-charge"></i></div>
-        <h3 id="ape">Attestati di Prestazione Energetica (APE)</h3>
-        <p>Redazione di APE validi su tutto il territorio nazionale per edifici residenziali, commerciali e industriali. Abilitati al rilascio di APE per locazioni, vendite, mutui e surroghe, ristrutturazioni e miglioramenti energetici. Analisi di salto di classe e ottimizzazione dei consumi con metodologia green.</p>
-      </div>
-    </div>
-
-        <!-- Pratiche ENEA/GSE -->
-    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="150">
-      <div class="service-item item-orange position-relative">
-        <div class="icon"><i class="bi bi-plug"></i></div>
-        <h3>Pratiche ENEA e GSE</h3>
-        <p>Gestione completa di pratiche ENEA e GSE per detrazioni fiscali e incentivi energetici. Supporto tecnico per Conto Termico, Bonus Casa, Ecobonus e Asseverazioni di Congruità con computi metrici dettagliati secondo le linee guida vigenti.</p>
-      </div>
-    </div>
-
-    <!-- 3️⃣ Certificazioni DICO -->
-    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="90">
-      <div class="service-item item-teal position-relative">
-        <div class="icon"><i class="bi bi-check2-circle"></i></div>
-        <h3>Certificazioni di Conformità Impianti (DICO)</h3>
-        <p>Rilascio di Dichiarazioni di Conformità ai sensi del D.M. 37/2008 per tutte le tipologie impiantistiche: elettriche, idriche, termiche, gas, climatizzazione e speciali. Copertura completa per nuove installazioni, modifiche e manutenzioni straordinarie.</p>
-      </div>
-    </div>
-
-    <!-- Progettazione -->
-    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="120">
-      <div class="service-item item-indigo position-relative">
-        <div class="icon"><i class="bi bi-building"></i></div>
-        <h3>Progettazione Civile, Edile, Ambientale e Impiantistica</h3>
-        <p>Progettazione architettonica, strutturale, impiantistica e ambientale per nuove costruzioni, ristrutturazioni e riqualificazioni. Lo studio segue ogni fase dal rilievo alla definizione esecutiva, garantendo soluzioni ottimizzate e conformi alle normative.</p>
-      </div>
-    </div>
-
-
-    <!-- Pratiche Catastali -->
-    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="180">
-      <div class="service-item item-pink position-relative">
-        <div class="icon"><i class="bi bi-map"></i></div>
-        <h3>Pratiche Catastali e Rilievi Topografici</h3>
-        <p>Nuovi accatastamenti, variazioni DOCFA, fusioni, divisioni, ampliamenti e aggiornamenti planimetrici. Redazione di pratiche Pregeo e rilievi topografici di precisione per riconfinamenti, garantendo coerenza tra stato di fatto e documentazione catastale.</p>
-      </div>
-    </div>
-
-    <!-- Pratiche Urbanistiche -->
-    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="210">
-      <div class="service-item item-cyan position-relative">
-        <div class="icon"><i class="bi bi-geo-alt"></i></div>
-        <h3>Pratiche Urbanistiche ed Edilizie</h3>
-        <p>Predisposizione di CILA, SCIA, DIA, Permessi di Costruire e pratiche di agibilità. Gestione di cambi di destinazione d’uso e opere interne o esterne con elaborati tecnici completi e conformità urbanistico-catastale.</p>
-      </div>
-    </div>
-
-    <!-- Sanatorie -->
-    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="240">
-      <div class="service-item item-red position-relative">
-        <div class="icon"><i class="bi bi-hammer"></i></div>
-        <h3>Sanatorie Edilizie e Regolarizzazioni</h3>
-        <p>Gestione delle pratiche di sanatoria e accertamento di conformità per opere realizzate in difformità o senza titolo. Analisi tecnica, rilievi e redazione di elaborati per regolarizzazioni e condoni edilizi.</p>
-      </div>
-    </div>
-
-    <!-- Sicurezza Luoghi Lavoro -->
-    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="270">
-      <div class="service-item item-red position-relative">
-        <div class="icon"><i class="bi bi-shield-check"></i></div>
-        <h3>Sicurezza nei Luoghi di Lavoro e Sistemi Anticaduta</h3>
-        <p>Servizi CSP, CSE e RSPP per cantieri e aziende. Progettazione di sistemi anticaduta e calcoli strutturali di ancoraggi e linee vita. Redazione Elaborato Tecnico di Copertura (ETC) e DVR per privati e imprese, secondo D.Lgs. 81/2008.</p>
-      </div>
-    </div>
-
-    <!-- Relazioni Idrauliche -->
-    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
-      <div class="service-item item-teal position-relative">
-        <div class="icon"><i class="bi bi-droplet"></i></div>
-        <h3>Relazioni Idrauliche e Opere di Protezione</h3>
-        <p>Redazione di relazioni di invarianza, compatibilità e rischio idraulico. Progettazione di opere di prevenzione e protezione idraulica per ambiti privati e pubblici, secondo le linee guida regionali e la normativa di difesa del suolo.</p>
-      </div>
-    </div>
-
-    <!-- Ristrutturazioni Edilizie -->
-    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="330">
-      <div class="service-item item-indigo position-relative">
-        <div class="icon"><i class="bi bi-bricks"></i></div>
-        <h3>Ristrutturazioni Edilizie e Bonus</h3>
-        <p>Progettazione e direzione lavori di interventi di ristrutturazione e manutenzione straordinaria. Gestione pratiche e asseverazioni per Bonus Ristrutturazione, efficientamento energetico e detrazioni fiscali con comunicazioni ENEA.</p>
-      </div>
-    </div>
-
-    <!-- Installazione Impianti -->
-    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="360">
-      <div class="service-item item-teal position-relative">
-        <div class="icon"><i class="bi bi-tools"></i></div>
-        <h3>Progettazione e Installazione Impianti Tecnologici</h3>
-        <p>Progettazione, installazione e certificazione di impianti elettrici, termici, idrici, gas, VMC, fotovoltaici, solari termici, antincendio, videosorveglianza e reti dati. Conformità al D.M. 37/2008 e redazione DICO e schemi funzionali completi.</p>
-      </div>
-    </div>
-
-    <!-- Bonifica Siti -->
-    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="390">
-      <div class="service-item item-orange position-relative">
-        <div class="icon"><i class="bi bi-recycle"></i></div>
-        <h3>Bonifica Ambientale e Trattamento Acque</h3>
-        <p>Progettazione e direzione lavori per bonifiche e messa in sicurezza di siti contaminati. Realizzazione e autorizzazioni per fognature, depuratori, vasche Imhoff e impianti di trattamento acque reflue e potabili civili o industriali.</p>
-      </div>
-    </div>
-
-    <!-- Prevenzione Incendi -->
-    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="420">
-      <div class="service-item item-red position-relative">
-        <div class="icon"><i class="bi bi-fire"></i></div>
-        <h3>Prevenzione Incendi</h3>
-        <p>Progettazione antincendio, SCIA VVF, rinnovi, deroghe e asseverazioni secondo il Codice di Prevenzione Incendi. Servizi completi per attività civili, industriali e commerciali con approccio Fire Safety Engineering.</p>
-      </div>
-    </div>
-
-  <!-- Ingegneria Forense -->
-<div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="450">
-  <div class="service-item item-cyan position-relative">
-    <div class="icon"><i class="bi bi-clipboard-check"></i></div>
-    <h3>Ingegneria Forense (CTU/CTP)</h3>
-    <p>Consulenze tecniche d’ufficio e di parte per contenziosi civili e amministrativi. Redazione di relazioni, stime e accertamenti tecnici in ambito strutturale, edilizio e impiantistico.</p>
-  </div>
-</div>
-    
-    <!-- Energie Rinnovabili -->
-    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="480">
-      <div class="service-item item-teal position-relative">
-        <div class="icon"><i class="bi bi-sun"></i></div>
-        <h3>Energie Rinnovabili e GSE</h3>
-        <p>Progettazione di impianti fotovoltaici e solari termici, pratiche con Terna, GSE e E-distribuzione. Studi di fattibilità energetica e computi per incentivi e detrazioni.</p>
-      </div>
-    </div>
-
-    <!-- Valutazioni Ambientali -->
-    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="510">
-      <div class="service-item item-orange position-relative">
-        <div class="icon"><i class="bi bi-globe2"></i></div>
-        <h3>Valutazioni Ambientali (VIA / VAS)</h3>
-        <p>Redazione di studi ambientali e relazioni tecniche per VIA, VAS e impatti su suolo, aria e acque. Analisi di compatibilità ambientale e supporto a enti e privati.</p>
-      </div>
-    </div>
-
-    <!-- Infrastrutture Viarie -->
-    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="540">
-      <div class="service-item item-indigo position-relative">
-        <div class="icon"><i class="bi bi-signpost-2"></i></div>
-        <h3>Infrastrutture Viarie e Stabilità dei Pendii</h3>
-        <p>Progetti stradali, opere di sostegno e consolidamento geotecnico. Interventi per la sicurezza e la protezione del territorio in ambito urbano e rurale.</p>
-      </div>
-    </div>
-
-    <!-- Analisi Acustiche -->
-    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="570">
-      <div class="service-item item-cyan position-relative">
-        <div class="icon"><i class="bi bi-soundwave"></i></div>
-        <h3>Analisi Acustiche e Illuminotecniche</h3>
-        <p>Valutazioni acustiche previsionali e collaudi in opera, studi illuminotecnici per interni ed esterni, ottimizzazione comfort e requisiti energetici.</p>
-      </div>
-    </div>
-
-    <!-- Direzione Lavori -->
-    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
-      <div class="service-item item-indigo position-relative">
-        <div class="icon"><i class="bi bi-diagram-3"></i></div>
-        <h3>Direzione Lavori e Collaudi</h3>
-        <p>Direzione lavori, collaudi tecnici e coordinamento sicurezza (CSP, CSE, RSPP). Supervisione cantieri e redazione documentazione tecnico-amministrativa completa.</p>
-      </div>
-    </div>
-
-    <!-- Consulenza Notarile -->
-    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="630">
-      <div class="service-item item-pink position-relative">
-        <div class="icon"><i class="bi bi-file-earmark-text"></i></div>
-        <h3>Consulenza Notarile e Perizie Giurate</h3>
-        <p>Supporto tecnico a studi notarili per atti di compravendita, successione, divisione e donazione. Redazione di perizie giurate e relazioni di conformità urbanistico-catastale presso notai convenzionati.</p>
-      </div>
-    </div>
-
-    <!-- Consulenza Tecnica -->
-    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="660">
-      <div class="service-item item-cyan position-relative">
-        <div class="icon"><i class="bi bi-people"></i></div>
-        <h3>Consulenza Tecnica Professionale e Multidisciplinare</h3>
-        <p>Servizi di consulenza tecnica per privati, aziende e professionisti. Verifiche di conformità, analisi di fattibilità, valutazioni tecniche e perizie CTP/CTU. Supporto completo per interventi edilizi, energetici e ambientali.</p>
-  </div>
-</div>
-
-    </section><!-- /Servizi -->
-
-  </main>
+<div class="cd-service-intro"><p class="cd-service-kicker">CD Studio Tecnico</p><h1 id="titolo-servizi">Servizi di ingegneria e consulenza tecnica</h1><p>Esplora i servizi per settore, consulta le risposte alle domande frequenti e scopri quali documenti preparare per il preventivo. Ogni incarico viene valutato in base alla prestazione richiesta e alle verifiche necessarie.</p><a class="cd-service-button" href="preventivo.html">Richiedi preventivo</a> <a class="cd-service-outline" href="portfolio.html">Consulta il portfolio</a></div>
+<nav aria-label="Settori dei servizi" class="cd-service-index"><a href="#settore-perizie">Perizie, stime e consulenza forense</a><a href="#settore-immobili">Catasto, urbanistica ed edilizia</a><a href="#settore-energia">Energia, impianti e certificazioni</a><a href="#settore-progettazione">Progettazione, direzione lavori e sicurezza</a><a href="#settore-ambiente">Ambiente, acque e territorio</a><a href="#settore-consulenza">Consulenza tecnica multidisciplinare</a></nav>
+<section class="cd-sector" id="settore-perizie"><h2>Perizie, stime e consulenza forense</h2><div class="cd-sector-grid"><article class="cd-service-card" id="perizie"><h3>Perizie tecniche, asseverate e giurate</h3><p>Accertamenti tecnici, stato dei luoghi e relazioni per esigenze documentali e legali.</p><details><summary>Domande frequenti e documenti</summary><div class="cd-service-answer"><h4>Che tipo di perizia mi occorre?</h4><p>La forma semplice, asseverata o giurata dipende dalla finalità e dagli adempimenti richiesti.</p><h4>Quali documenti preparare?</h4><p>Oggetto, finalità, fotografie, documenti tecnici e precedenti relazioni.</p><h4>Quanto costa e quanto tempo occorre?</h4><p>Preventivo e tempistiche vengono definiti in base alla documentazione, alla complessità e alle verifiche richieste.</p></div></details><div class="cd-service-actions"><a href="preventivo.html" class="cd-service-button">Richiedi preventivo</a></div></article><article class="cd-service-card" id="stima-immobiliare"><h3>Perizie di stima immobiliare</h3><p>Valutazioni del valore di mercato degli immobili.</p><details><summary>Domande frequenti e documenti</summary><div class="cd-service-answer"><h4>Quando è utile una perizia di stima?</h4><p>Per compravendite, divisioni, successioni o altre esigenze valutative; la finalità determina il tipo di elaborato.</p><h4>Quali documenti preparare?</h4><p>Visura, planimetria, documenti di provenienza, fotografie e informazioni sullo stato del bene.</p><h4>Quanto costa e quanto tempo occorre?</h4><p>Preventivo e tempistiche vengono definiti in base alla documentazione, alla complessità e alle verifiche richieste.</p></div></details><div class="cd-service-actions"><a href="portfolio-perizia-stima-giurata-abitazione.html" class="cd-service-outline">Approfondisci</a><a href="preventivo.html" class="cd-service-button">Richiedi preventivo</a></div></article><article class="cd-service-card" id="danni-infiltrazioni"><h3>Perizie per danni e infiltrazioni</h3><p>Documentazione dei danni, analisi delle possibili cause e stima degli interventi.</p><details><summary>Domande frequenti e documenti</summary><div class="cd-service-answer"><h4>La relazione individua la causa del danno?</h4><p>L’analisi considera le evidenze e le verifiche necessarie, distinguendo accertamenti e ipotesi.</p><h4>Quali documenti preparare?</h4><p>Fotografie datate, cronologia dei danni, ubicazione e precedenti accertamenti.</p><h4>Quanto costa e quanto tempo occorre?</h4><p>Preventivo e tempistiche vengono definiti in base alla documentazione, alla complessità e alle verifiche richieste.</p></div></details><div class="cd-service-actions"><a href="portfolio-perizia-danni-infiltrazioni.html" class="cd-service-outline">Approfondisci</a><a href="preventivo.html" class="cd-service-button">Richiedi preventivo</a></div></article><article class="cd-service-card" id="distacco-termico"><h3>Perizia per distacco dall’impianto termico condominiale</h3><p>Valutazione degli effetti del distacco dal riscaldamento centralizzato sul funzionamento e sulle spese comuni.</p><details><summary>Domande frequenti e documenti</summary><div class="cd-service-answer"><h4>L’esito della perizia è sempre favorevole?</h4><p>No. Dipende dalle verifiche e dalle condizioni dell’impianto e dell’edificio.</p><h4>Quali documenti preparare?</h4><p>Planimetria, dati dell’impianto, consumi e ripartizione delle spese, ove disponibili.</p><h4>Quanto costa e quanto tempo occorre?</h4><p>Preventivo e tempistiche vengono definiti in base alla documentazione, alla complessità e alle verifiche richieste.</p></div></details><div class="cd-service-actions"><a href="perizia-distacco-riscaldamento-centralizzato.html" class="cd-service-outline">Approfondisci</a><a href="preventivo.html" class="cd-service-button">Richiedi preventivo</a></div></article><article class="cd-service-card" id="ingegneria-forense"><h3>Ingegneria forense (CTU/CTP)</h3><p>Consulenze e accertamenti tecnici per contenziosi, secondo il ruolo e l’incarico.</p><details><summary>Domande frequenti e documenti</summary><div class="cd-service-answer"><h4>Posso richiedere una consulenza di parte?</h4><p>Sì, previa valutazione dei quesiti, delle competenze necessarie e dell’eventuale conflitto di interessi.</p><h4>Quali documenti preparare?</h4><p>Atti, quesiti, documentazione tecnica e scadenze.</p><h4>Quanto costa e quanto tempo occorre?</h4><p>Preventivo e tempistiche vengono definiti in base alla documentazione, alla complessità e alle verifiche richieste.</p></div></details><div class="cd-service-actions"><a href="preventivo.html" class="cd-service-button">Richiedi preventivo</a></div></article><article class="cd-service-card" id="consulenza-notarile"><h3>Consulenza notarile e perizie giurate</h3><p>Supporto tecnico per compravendite, successioni, divisioni e donazioni.</p><details><summary>Domande frequenti e documenti</summary><div class="cd-service-answer"><h4>La relazione sostituisce le verifiche notarili?</h4><p>No, riguarda gli aspetti tecnici concordati e integra l’attività notarile.</p><h4>Quali documenti preparare?</h4><p>Dati catastali, titoli edilizi disponibili, atti di provenienza e richieste del notaio.</p><h4>Quanto costa e quanto tempo occorre?</h4><p>Preventivo e tempistiche vengono definiti in base alla documentazione, alla complessità e alle verifiche richieste.</p></div></details><div class="cd-service-actions"><a href="preventivo.html" class="cd-service-button">Richiedi preventivo</a></div></article></div></section><section class="cd-sector" id="settore-immobili"><h2>Catasto, urbanistica ed edilizia</h2><div class="cd-sector-grid"><article class="cd-service-card" id="catasto"><h3>Pratiche catastali e rilievi topografici</h3><p>Accatastamenti, variazioni DOCFA, planimetrie, Pregeo e rilievi.</p><details><summary>Domande frequenti e documenti</summary><div class="cd-service-answer"><h4>Una variazione catastale regolarizza anche l’urbanistica?</h4><p>No, gli aspetti catastali e urbanistico-edilizi richiedono verifiche distinte.</p><h4>Quali documenti preparare?</h4><p>Visure, planimetrie, documentazione disponibile, modifiche e ubicazione.</p><h4>Quanto costa e quanto tempo occorre?</h4><p>Preventivo e tempistiche vengono definiti in base alla documentazione, alla complessità e alle verifiche richieste.</p></div></details><div class="cd-service-actions"><a href="preventivo.html" class="cd-service-button">Richiedi preventivo</a></div></article><article class="cd-service-card" id="urbanistica"><h3>Pratiche urbanistiche ed edilizie</h3><p>Verifiche di conformità, pratiche edilizie, cambi di destinazione d’uso e agibilità.</p><details><summary>Domande frequenti e documenti</summary><div class="cd-service-answer"><h4>Quale pratica edilizia serve?</h4><p>Il procedimento dipende dalle opere, dall’immobile e dalle norme applicabili.</p><h4>Quali documenti preparare?</h4><p>Comune, descrizione dell’intervento, planimetrie e titoli edilizi disponibili.</p><h4>Quanto costa e quanto tempo occorre?</h4><p>Preventivo e tempistiche vengono definiti in base alla documentazione, alla complessità e alle verifiche richieste.</p></div></details><div class="cd-service-actions"><a href="preventivo.html" class="cd-service-button">Richiedi preventivo</a></div></article><article class="cd-service-card" id="sanatorie"><h3>Sanatorie edilizie e regolarizzazioni</h3><p>Verifica della possibilità di regolarizzare difformità o opere prive di titolo.</p><details><summary>Domande frequenti e documenti</summary><div class="cd-service-answer"><h4>Tutte le difformità sono sanabili?</h4><p>No. Occorre valutare le condizioni normative e la documentazione del caso concreto.</p><h4>Quali documenti preparare?</h4><p>Titoli edilizi, elaborati autorizzati, stato attuale ed eventuali provvedimenti.</p><h4>Quanto costa e quanto tempo occorre?</h4><p>Preventivo e tempistiche vengono definiti in base alla documentazione, alla complessità e alle verifiche richieste.</p></div></details><div class="cd-service-actions"><a href="preventivo.html" class="cd-service-button">Richiedi preventivo</a></div></article><article class="cd-service-card" id="ristrutturazioni"><h3>Ristrutturazioni edilizie e bonus</h3><p>Progettazione, direzione lavori e supporto tecnico per interventi edilizi ed energetici.</p><details><summary>Domande frequenti e documenti</summary><div class="cd-service-answer"><h4>Quando valutare gli incentivi?</h4><p>Prima dei lavori, per verificare requisiti, interventi, documenti e condizioni applicabili.</p><h4>Quali documenti preparare?</h4><p>Descrizione delle opere, preventivi, planimetrie e informazioni sull’immobile.</p><h4>Quanto costa e quanto tempo occorre?</h4><p>Preventivo e tempistiche vengono definiti in base alla documentazione, alla complessità e alle verifiche richieste.</p></div></details><div class="cd-service-actions"><a href="preventivo.html" class="cd-service-button">Richiedi preventivo</a></div></article></div></section><section class="cd-sector" id="settore-energia"><h2>Energia, impianti e certificazioni</h2><div class="cd-sector-grid"><article class="cd-service-card" id="ape"><h3>Attestati di prestazione energetica (APE)</h3><p>Valutazioni energetiche e APE secondo i requisiti e le procedure applicabili.</p><details><summary>Domande frequenti e documenti</summary><div class="cd-service-answer"><h4>Quando è necessario l’APE?</h4><p>La necessità dipende dal tipo di immobile, dall’operazione e dalle disposizioni vigenti.</p><h4>Quali documenti preparare?</h4><p>Planimetria, dati catastali, caratteristiche dell’involucro e degli impianti.</p><h4>Quanto costa e quanto tempo occorre?</h4><p>Preventivo e tempistiche vengono definiti in base alla documentazione, alla complessità e alle verifiche richieste.</p></div></details><div class="cd-service-actions"><a href="preventivo.html" class="cd-service-button">Richiedi preventivo</a></div></article><article class="cd-service-card" id="enea-gse"><h3>Pratiche ENEA e GSE</h3><p>Supporto per comunicazioni ENEA, incentivi energetici, Conto Termico e congruità.</p><details><summary>Domande frequenti e documenti</summary><div class="cd-service-answer"><h4>Quando contattare lo Studio?</h4><p>Preferibilmente prima dell’intervento, per valutare documenti, requisiti e scadenze.</p><h4>Quali documenti preparare?</h4><p>Fatture, dati dell’intervento, schede tecniche, pagamenti e documenti di fine lavori.</p><h4>Quanto costa e quanto tempo occorre?</h4><p>Preventivo e tempistiche vengono definiti in base alla documentazione, alla complessità e alle verifiche richieste.</p></div></details><div class="cd-service-actions"><a href="preventivo.html" class="cd-service-button">Richiedi preventivo</a></div></article><article class="cd-service-card" id="dico"><h3>Conformità degli impianti (DICO e verifiche)</h3><p>Assistenza tecnica per la conformità e la documentazione di impianti elettrici, idrici, termici, gas e climatizzazione.</p><details><summary>Domande frequenti e documenti</summary><div class="cd-service-answer"><h4>Chi rilascia la DICO?</h4><p>Nei casi previsti dal D.M. 37/2008, la rilascia l’impresa installatrice abilitata. Lo Studio valuta le prestazioni tecniche e documentali necessarie.</p><h4>Quali documenti preparare?</h4><p>Documentazione esistente, epoca e caratteristiche dell’impianto, schemi e fotografie.</p><h4>Quanto costa e quanto tempo occorre?</h4><p>Preventivo e tempistiche vengono definiti in base alla documentazione, alla complessità e alle verifiche richieste.</p></div></details><div class="cd-service-actions"><a href="preventivo.html" class="cd-service-button">Richiedi preventivo</a></div></article><article class="cd-service-card" id="impianti"><h3>Progettazione e installazione di impianti tecnologici</h3><p>Progettazione e coordinamento di impianti elettrici, termici, idrici, gas, VMC, fotovoltaici e speciali, con soggetti abilitati ove necessario.</p><details><summary>Domande frequenti e documenti</summary><div class="cd-service-answer"><h4>Cosa comprende l’incarico?</h4><p>Analisi, progettazione, schemi e verifiche secondo l’ambito concordato.</p><h4>Quali documenti preparare?</h4><p>Planimetrie, esigenze di utilizzo, caratteristiche dell’impianto e obiettivi.</p><h4>Quanto costa e quanto tempo occorre?</h4><p>Preventivo e tempistiche vengono definiti in base alla documentazione, alla complessità e alle verifiche richieste.</p></div></details><div class="cd-service-actions"><a href="preventivo.html" class="cd-service-button">Richiedi preventivo</a></div></article><article class="cd-service-card" id="rinnovabili"><h3>Energie rinnovabili e pratiche GSE</h3><p>Studi e progettazione di impianti fotovoltaici e solari termici; supporto alle pratiche con gli enti competenti.</p><details><summary>Domande frequenti e documenti</summary><div class="cd-service-answer"><h4>Si può valutare la fattibilità prima di installare?</h4><p>Sì, considerando ubicazione, superfici, fabbisogno, vincoli e condizioni tecniche.</p><h4>Quali documenti preparare?</h4><p>Dati dell’immobile, consumi, fotografie, progetto o preventivo.</p><h4>Quanto costa e quanto tempo occorre?</h4><p>Preventivo e tempistiche vengono definiti in base alla documentazione, alla complessità e alle verifiche richieste.</p></div></details><div class="cd-service-actions"><a href="preventivo.html" class="cd-service-button">Richiedi preventivo</a></div></article></div></section><section class="cd-sector" id="settore-progettazione"><h2>Progettazione, direzione lavori e sicurezza</h2><div class="cd-sector-grid"><article class="cd-service-card" id="progettazione"><h3>Progettazione civile, edile, ambientale e impiantistica</h3><p>Studi di fattibilità, rilievi e progettazione nei settori di competenza.</p><details><summary>Domande frequenti e documenti</summary><div class="cd-service-answer"><h4>Da quale fase si può partire?</h4><p>Dalla definizione delle esigenze e dalla verifica preliminare di fattibilità.</p><h4>Quali documenti preparare?</h4><p>Ubicazione, obiettivi, elaborati disponibili, vincoli e opere previste.</p><h4>Quanto costa e quanto tempo occorre?</h4><p>Preventivo e tempistiche vengono definiti in base alla documentazione, alla complessità e alle verifiche richieste.</p></div></details><div class="cd-service-actions"><a href="preventivo.html" class="cd-service-button">Richiedi preventivo</a></div></article><article class="cd-service-card" id="direzione-lavori"><h3>Direzione lavori e collaudi</h3><p>Supervisione, verifiche e documentazione delle opere, secondo l’incarico e le abilitazioni richieste.</p><details><summary>Domande frequenti e documenti</summary><div class="cd-service-answer"><h4>L’incarico può riguardare lavori già iniziati?</h4><p>Va valutato lo stato dei lavori, la documentazione e la possibilità di assumere l’incarico.</p><h4>Quali documenti preparare?</h4><p>Progetto, contratto, titoli, dati dell’impresa e stato di avanzamento.</p><h4>Quanto costa e quanto tempo occorre?</h4><p>Preventivo e tempistiche vengono definiti in base alla documentazione, alla complessità e alle verifiche richieste.</p></div></details><div class="cd-service-actions"><a href="preventivo.html" class="cd-service-button">Richiedi preventivo</a></div></article><article class="cd-service-card" id="sicurezza"><h3>Sicurezza nei luoghi di lavoro e sistemi anticaduta</h3><p>Coordinamento sicurezza, documentazione, progettazione di sistemi anticaduta secondo i requisiti dell’incarico.</p><details><summary>Domande frequenti e documenti</summary><div class="cd-service-answer"><h4>Come si individua la prestazione necessaria?</h4><p>In base alla natura dell’attività, ai rischi, alla configurazione del cantiere e agli obblighi applicabili.</p><h4>Quali documenti preparare?</h4><p>Descrizione del cantiere o dell’attività, planimetrie, lavorazioni e soggetti coinvolti.</p><h4>Quanto costa e quanto tempo occorre?</h4><p>Preventivo e tempistiche vengono definiti in base alla documentazione, alla complessità e alle verifiche richieste.</p></div></details><div class="cd-service-actions"><a href="preventivo.html" class="cd-service-button">Richiedi preventivo</a></div></article><article class="cd-service-card" id="antincendio"><h3>Prevenzione incendi</h3><p>Progettazione e supporto per procedimenti antincendio, secondo requisiti e abilitazioni.</p><details><summary>Domande frequenti e documenti</summary><div class="cd-service-answer"><h4>Come capire quali adempimenti servono?</h4><p>Si parte dall’attività esercitata, dalle dimensioni, dalle caratteristiche dei locali e dalla documentazione disponibile.</p><h4>Quali documenti preparare?</h4><p>Planimetrie, attività svolta, affollamento, impianti e pratiche precedenti.</p><h4>Quanto costa e quanto tempo occorre?</h4><p>Preventivo e tempistiche vengono definiti in base alla documentazione, alla complessità e alle verifiche richieste.</p></div></details><div class="cd-service-actions"><a href="preventivo.html" class="cd-service-button">Richiedi preventivo</a></div></article><article class="cd-service-card" id="acustica"><h3>Analisi acustiche e illuminotecniche</h3><p>Valutazioni e studi di comfort acustico e illuminazione, con verifiche e soggetti qualificati ove richiesti.</p><details><summary>Domande frequenti e documenti</summary><div class="cd-service-answer"><h4>È possibile valutare un intervento prima della realizzazione?</h4><p>Sì, definendo i requisiti, il contesto, le sorgenti e le caratteristiche progettuali.</p><h4>Quali documenti preparare?</h4><p>Planimetrie, destinazione d’uso, contesto, descrizione delle sorgenti o degli impianti.</p><h4>Quanto costa e quanto tempo occorre?</h4><p>Preventivo e tempistiche vengono definiti in base alla documentazione, alla complessità e alle verifiche richieste.</p></div></details><div class="cd-service-actions"><a href="preventivo.html" class="cd-service-button">Richiedi preventivo</a></div></article></div></section><section class="cd-sector" id="settore-ambiente"><h2>Ambiente, acque e territorio</h2><div class="cd-sector-grid"><article class="cd-service-card" id="idraulica"><h3>Relazioni idrauliche e opere di protezione</h3><p>Studi di compatibilità, invarianza e rischio idraulico e opere di protezione.</p><details><summary>Domande frequenti e documenti</summary><div class="cd-service-answer"><h4>Da cosa dipende l’analisi?</h4><p>Dalla localizzazione, dalle caratteristiche del bacino, dalle opere e dagli strumenti territoriali applicabili.</p><h4>Quali documenti preparare?</h4><p>Ubicazione, elaborati topografici, progetto, dati idrologici disponibili.</p><h4>Quanto costa e quanto tempo occorre?</h4><p>Preventivo e tempistiche vengono definiti in base alla documentazione, alla complessità e alle verifiche richieste.</p></div></details><div class="cd-service-actions"><a href="portfolio-studio-idraulico.html" class="cd-service-outline">Approfondisci</a><a href="preventivo.html" class="cd-service-button">Richiedi preventivo</a></div></article><article class="cd-service-card" id="bonifica-acque"><h3>Bonifica ambientale e trattamento acque</h3><p>Studi, progettazione e supporto autorizzativo per siti, fognature, depurazione e trattamento acque.</p><details><summary>Domande frequenti e documenti</summary><div class="cd-service-answer"><h4>Quale soluzione è appropriata?</h4><p>Va valutata in funzione delle caratteristiche del sito o delle acque, degli obiettivi e dei vincoli.</p><h4>Quali documenti preparare?</h4><p>Ubicazione, caratteristiche del sito, analisi disponibili, portate e destinazione d’uso.</p><h4>Quanto costa e quanto tempo occorre?</h4><p>Preventivo e tempistiche vengono definiti in base alla documentazione, alla complessità e alle verifiche richieste.</p></div></details><div class="cd-service-actions"><a href="portfolio-marsala-depurazione.html" class="cd-service-outline">Approfondisci</a><a href="preventivo.html" class="cd-service-button">Richiedi preventivo</a></div></article><article class="cd-service-card" id="valutazioni-ambientali"><h3>Valutazioni ambientali (VIA / VAS)</h3><p>Studi e relazioni di compatibilità ambientale, secondo il procedimento applicabile.</p><details><summary>Domande frequenti e documenti</summary><div class="cd-service-answer"><h4>Tutti i progetti richiedono una VIA?</h4><p>No, l’assoggettamento dipende dalla tipologia, dalle dimensioni, dal contesto e dalla disciplina applicabile.</p><h4>Quali documenti preparare?</h4><p>Descrizione del progetto o piano, ubicazione, elaborati e vincoli noti.</p><h4>Quanto costa e quanto tempo occorre?</h4><p>Preventivo e tempistiche vengono definiti in base alla documentazione, alla complessità e alle verifiche richieste.</p></div></details><div class="cd-service-actions"><a href="preventivo.html" class="cd-service-button">Richiedi preventivo</a></div></article><article class="cd-service-card" id="infrastrutture"><h3>Infrastrutture viarie e stabilità dei pendii</h3><p>Progettazione e studi per opere stradali, sostegno, consolidamento e protezione del territorio.</p><details><summary>Domande frequenti e documenti</summary><div class="cd-service-answer"><h4>Sono necessarie indagini preliminari?</h4><p>La loro natura ed estensione dipendono dal sito, dal rischio e dall’opera.</p><h4>Quali documenti preparare?</h4><p>Rilievi, caratteristiche del sito, informazioni geologiche disponibili e progetto.</p><h4>Quanto costa e quanto tempo occorre?</h4><p>Preventivo e tempistiche vengono definiti in base alla documentazione, alla complessità e alle verifiche richieste.</p></div></details><div class="cd-service-actions"><a href="preventivo.html" class="cd-service-button">Richiedi preventivo</a></div></article></div></section><section class="cd-sector" id="settore-consulenza"><h2>Consulenza tecnica multidisciplinare</h2><div class="cd-sector-grid"><article class="cd-service-card" id="consulenza"><h3>Consulenza tecnica professionale e multidisciplinare</h3><p>Analisi di fattibilità, conformità e valutazioni tecniche per privati, imprese e professionisti.</p><details><summary>Domande frequenti e documenti</summary><div class="cd-service-answer"><h4>Non so quale servizio scegliere: posso chiedere una valutazione?</h4><p>Sì. Descrivi l’esigenza: lo Studio individuerà le prestazioni pertinenti prima del conferimento dell’incarico.</p><h4>Quali documenti preparare?</h4><p>Obiettivo, ubicazione, documenti disponibili e scadenze.</p><h4>Quanto costa e quanto tempo occorre?</h4><p>Preventivo e tempistiche vengono definiti in base alla documentazione, alla complessità e alle verifiche richieste.</p></div></details><div class="cd-service-actions"><a href="preventivo.html" class="cd-service-button">Richiedi preventivo</a></div></article></div></section>
+</div></section></main>
 
   <footer id="footer" class="footer light-background">
 
@@ -594,27 +359,11 @@
 
   <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
 
-<script>
-  // Rende cliccabile l'intero riquadro del servizio
-  document.querySelectorAll('.service-item').forEach(card => {
-    card.style.cursor = 'pointer';
-    card.addEventListener('click', () => {
-      window.location.href = 'preventivo.html';
-    });
-  });
-</script>
+
 
 <a href="https://wa.me/393289250353?text=Buongiorno%2C%20vorrei%20richiedere%20un%20preventivo" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contatta CD Studio Tecnico su WhatsApp" title="WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 0 1 0 16c-1.5 0-2.9-.4-4.1-1.1l-.5-.3-2.6.7.7-2.5-.3-.5A8 8 0 0 1 12 4zm-3.5 3.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.5 1 2.7c.1.2 1.8 2.9 4.5 4 2.2.9 2.7.7 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.6-.4l-1.8-.8c-.3-.1-.5-.2-.7.1l-.8 1c-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.3-1.4-.8-.7-1.4-1.5-1.5-1.8-.2-.3 0-.4.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.4-.4-.4-.6-.4z"/></svg>
