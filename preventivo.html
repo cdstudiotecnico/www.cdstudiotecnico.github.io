@@ -245,6 +245,10 @@
 
 
  
+  <style>
+    #header button.mobile-nav-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    #preventivo #message-field::placeholder { color: #56677b; opacity: 1; }
+  </style>
 </head>
 
 <body class="contact-page">
@@ -253,8 +257,9 @@
     <div class="container-fluid position-relative d-flex align-items-center justify-content-between">
         <a href="/" aria-label="CD Studio Tecnico – Home" class="cd-home-wordmark text-decoration-none">CD Studio Tecnico</a>
 
-      <nav id="navmenu" class="navmenu">
-        <ul>
+      <nav id="navmenu" class="navmenu" aria-label="Navigazione principale">
+        <button type="button" class="mobile-nav-toggle d-xl-none bi bi-list border-0 bg-transparent p-0" aria-label="Menu principale" aria-controls="cd-route-nav" aria-expanded="false"></button>
+        <ul id="cd-route-nav">
           <li><a href="/">Home</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="resume.html">Curriculum</a></li>
@@ -264,7 +269,6 @@
           <li><a href="pagamenti.html">Pagamenti</a></li> 
           <li><a href="contact.html">Contatti</a></li>
         </ul>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
 
       <div class="header-social-links">
@@ -409,7 +413,7 @@
   </footer>
 
   <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <a href="#" id="scroll-top" aria-label="Torna all’inizio della pagina" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
 
   
 
@@ -511,7 +515,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 
   <!-- Main JS File -->
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js?v=20261215-nav"></script>
 
 
 </body>

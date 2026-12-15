@@ -23,11 +23,23 @@
   const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
 
   function mobileNavToogle() {
-    document.querySelector('body').classList.toggle('mobile-nav-active');
+    const isOpen = document.body.classList.toggle('mobile-nav-active');
+    if (mobileNavToggleBtn.hasAttribute('aria-expanded')) {
+      mobileNavToggleBtn.setAttribute('aria-expanded', String(isOpen));
+    }
     mobileNavToggleBtn.classList.toggle('bi-list');
     mobileNavToggleBtn.classList.toggle('bi-x');
   }
   if (mobileNavToggleBtn) mobileNavToggleBtn.addEventListener('click', mobileNavToogle);
+  if (mobileNavToggleBtn?.hasAttribute('aria-expanded')) {
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || event.defaultPrevented ||
+          mobileNavToggleBtn.getAttribute('aria-expanded') !== 'true') return;
+      event.preventDefault();
+      mobileNavToogle();
+      mobileNavToggleBtn.focus();
+    });
+  }
 
   /**
    * Hide mobile nav on same-page/hash links

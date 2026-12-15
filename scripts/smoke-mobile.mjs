@@ -82,6 +82,20 @@ try {
     await go('preventivo.html' + suffix);
     await expectValue('');
   }
+  for (const route of ['preventivo.html', 'contact.html']) {
+    await go(route);
+    const menu = page.getByRole('button', {name:'Menu principale'});
+    await menu.focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await menu.getAttribute('aria-expanded'), 'true');
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(() => document.activeElement.textContent.trim()), 'Home');
+    await page.keyboard.press('Escape');
+    assert.equal(await menu.getAttribute('aria-expanded'), 'false');
+    assert(await menu.evaluate(button => button === document.activeElement));
+    const box = await menu.boundingBox();
+    assert(box && box.width >= 44 && box.height >= 44, 'Menu target is at least 44 px');
+  }
   await context.close();
 
   const noJs = await makeContext({javaScriptEnabled:false});
