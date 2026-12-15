@@ -196,7 +196,12 @@
 .cd-hero-secondary:hover,.cd-hero-secondary:focus-visible{background:#e8eef4;color:#102d4b}
 .cd-hero-actions a:focus-visible{outline:2px solid #ad873c;outline-offset:3px}
 .cd-hero-availability{display:flex;flex-wrap:wrap;gap:10px 24px;border-top:1px solid #c9d2dc;padding-top:18px;font-size:14px;font-weight:600;color:#102d4b}
-.cd-hero-availability span{display:inline-flex;align-items:center;gap:8px}
+.cd-hero-availability>.cd-hero-detail{display:inline-flex;align-items:baseline;gap:8px;max-width:100%;min-width:0}
+.cd-hero-detail i{flex:none}
+.cd-hero-detail-label{min-width:0;line-height:1.55;text-wrap:pretty}
+.cd-home-keep{white-space:nowrap}
+#hero .cd-hero-copy h1,.cd-home-services h2,.cd-home-card h3{text-wrap:balance}
+#hero .cd-hero-lead,#hero .cd-hero-description,#hero .cd-hero-remote,.cd-home-services p{ text-wrap:pretty }
 .cd-hero-availability i{color:#78591d;font-size:18px}
 #hero .cd-hero-remote{font-size:13px;line-height:1.5;color:#415367;margin:10px 0 0}
 @media(max-width:600px){
@@ -259,7 +264,10 @@
         <a href="preventivo.html" class="cd-hero-primary">Richiedi un preventivo <span aria-hidden="true">→</span></a>
         <a href="services.html" class="cd-hero-secondary">Esplora i servizi</a>
       </div>
-      <div class="cd-hero-availability"><span><i class="bi bi-globe-americas" aria-hidden="true"></i> Online in tutta Italia</span><span><i class="bi bi-geo-alt" aria-hidden="true"></i> In sede a Partinico (PA)</span></div>
+      <div class="cd-hero-availability">
+        <span class="cd-hero-detail"><i class="bi bi-globe-americas" aria-hidden="true"></i><span class="cd-hero-detail-label">Online in tutta Italia</span></span>
+        <span class="cd-hero-detail"><i class="bi bi-geo-alt" aria-hidden="true"></i><span class="cd-hero-detail-label">In sede a Partinico, <span class="cd-home-keep">in provincia di Palermo</span></span></span>
+      </div>
       <p class="cd-hero-remote">Gestisci il tuo incarico a distanza, senza recarti presso lo Studio.</p>
     </div>
   </div>
@@ -275,10 +283,10 @@
 <div class="col-md-6 col-lg-4"><article class="cd-home-card"><i class="bi bi-droplet" aria-hidden="true"></i><h3>Perizie per danni e infiltrazioni</h3><p>Documentazione dei danni, analisi delle possibili cause e stima dei ripristini.</p><a href="portfolio-perizia-danni-infiltrazioni.html">Approfondisci <span aria-hidden="true">→</span></a></article></div>
 <div class="col-md-6 col-lg-4"><article class="cd-home-card"><i class="bi bi-thermometer-half" aria-hidden="true"></i><h3>Distacco dall’impianto termico condominiale</h3><p>Perizie tecniche per il distacco dal riscaldamento centralizzato.</p><a href="perizia-distacco-riscaldamento-centralizzato.html">Approfondisci <span aria-hidden="true">→</span></a></article></div>
 <div class="col-md-6 col-lg-4"><article class="cd-home-card"><i class="bi bi-building" aria-hidden="true"></i><h3>Conformità urbanistica e catastale</h3><p>Verifiche documentali e pratiche tecniche per gli immobili.</p><a href="services.html#settore-immobili">Approfondisci <span aria-hidden="true">→</span></a></article></div>
-<div class="col-md-6 col-lg-4"><article class="cd-home-card"><i class="bi bi-lightning-charge" aria-hidden="true"></i><h3>Certificazioni energetiche (APE)</h3><p>Valutazioni e attestazioni energetiche secondo i requisiti applicabili.</p><a href="services.html#ape">Approfondisci <span aria-hidden="true">→</span></a></article></div>
-<div class="col-md-6 col-lg-4"><article class="cd-home-card"><i class="bi bi-tools" aria-hidden="true"></i><h3>Dichiarazioni di conformità impianti (DICO)</h3><p>Rilascio tramite la nostra impresa installatrice abilitata, con l’Ing. Dario Cucchiara responsabile tecnico, per tutte le tipologie impiantistiche oggetto di abilitazione.</p><a href="services.html#dico">Approfondisci <span aria-hidden="true">→</span></a></article></div>
+<div class="col-md-6 col-lg-4"><article class="cd-home-card"><i class="bi bi-lightning-charge" aria-hidden="true"></i><h3>Certificazioni <span class="cd-home-keep">energetiche (APE)</span></h3><p>Valutazioni e attestazioni energetiche secondo i requisiti applicabili.</p><a href="services.html#ape">Approfondisci <span aria-hidden="true">→</span></a></article></div>
+<div class="col-md-6 col-lg-4"><article class="cd-home-card"><i class="bi bi-tools" aria-hidden="true"></i><h3>Dichiarazioni di conformità <span class="cd-home-keep">impianti (DICO)</span></h3><p>Rilascio tramite la nostra impresa installatrice abilitata, con l’Ing. Dario Cucchiara responsabile tecnico, per tutte le tipologie impiantistiche oggetto di abilitazione.</p><a href="services.html#dico">Approfondisci <span aria-hidden="true">→</span></a></article></div>
 </div>
-<div class="mt-4 p-3 p-md-4 rounded-3 border" style="background:#f5f7fa;color:#102d4b;"><h3 class="h5">Come funziona il servizio a distanza</h3><div class="row g-3"><div class="col-md-4"><strong>1. Richiedi un preventivo</strong><p class="mb-0">Seleziona il servizio, ovunque ti trovi in Italia.</p></div><div class="col-md-4"><strong>2. Invia la documentazione</strong><p class="mb-0">Ricevi istruzioni e l’elenco dei documenti richiesti.</p></div><div class="col-md-4"><strong>3. Ricevi gli elaborati</strong><p class="mb-0">Lo Studio gestisce l’incarico e la consegna digitale, dopo le verifiche necessarie.</p></div></div><p class="small mt-3 mb-0">Non occorre recarsi presso la nostra sede. Gli accertamenti tecnici obbligatori vengono organizzati nell’ambito dell’incarico.</p></div><div class="d-flex flex-wrap justify-content-center gap-2 mt-4"><a href="services.html" class="cd-home-all">Esplora tutti i servizi</a><a href="preventivo.html" class="cd-home-quote">Richiedi preventivo</a></div>
+<div class="mt-4 p-3 p-md-4 rounded-3 border" style="background:#f5f7fa;color:#102d4b;"><h3 class="h5">Come funziona il servizio a distanza</h3><div class="row g-3"><div class="col-md-4"><strong>1. Richiedi un preventivo</strong><p class="mb-0">Seleziona il servizio, ovunque ti trovi in Italia.</p></div><div class="col-md-4"><strong>2. Invia la documentazione</strong><p class="mb-0">Ricevi istruzioni e l’elenco dei documenti richiesti.</p></div><div class="col-md-4"><strong>3. Ricevi gli elaborati</strong><p class="mb-0">Lo Studio gestisce l’incarico e la consegna digitale, dopo le verifiche necessarie.</p></div></div><p class="small mt-3 mb-0">Non occorre recarsi presso la nostra sede. Gli accertamenti tecnici obbligatori vengono organizzati nell’ambito dell’incarico.</p></div><div class="d-flex flex-wrap justify-content-center gap-2 mt-4"><a href="services.html" class="cd-home-all">Esplora tutti i servizi</a><a href="preventivo.html" class="cd-home-quote">Richiedi un preventivo</a></div>
 </div></section>
 
   </main>
@@ -287,7 +295,7 @@
   <footer id="footer" class="footer light-background">
     <div class="container">
       <div class="copyright text-center">
-        <p><span>Sede legale e operativa:</span> <strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Via%20Pisa%2020%2C%2090047%20Partinico%20PA" target="_blank" rel="noopener">Via Pisa 20, 90047 Partinico (PA)</a></strong></p>
+        <p><span>Sede legale e operativa:</span> <strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Via%20Pisa%2020%2C%2090047%20Partinico%20PA" target="_blank" rel="noopener">Via Pisa 20, 90047 Partinico, <span class="cd-home-keep">in provincia di Palermo</span></a></strong></p>
         <p><span>P.IVA:</span> <strong>06513<span style="display:none;">-</span>140829</strong></p>
       </div>
       <div class="social-links d-flex justify-content-center">
