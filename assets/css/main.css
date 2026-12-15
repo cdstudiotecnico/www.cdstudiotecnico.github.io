@@ -2027,7 +2027,6 @@ media (max-width: 576px) {
   .portfolio-text p { font-size: 0.85rem; }
 }
 
-<style>
   /* Filtri moderni */
   .portfolio-filters {
     list-style: none;
@@ -2097,7 +2096,6 @@ media (max-width: 576px) {
     font-size: 0.95rem;
     margin-bottom: 12px;
   }
-</style>
 
 /* --- Tipografia e corpo --- */
 body {
@@ -2459,3 +2457,18 @@ body.contact-page .scroll-top{display:none!important}
  .cd-home-shortcut{min-height:44px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
  .scroll-top.active{bottom:calc(68px + env(safe-area-inset-bottom,0px))}
 }
+
+/* Digital expertise: calm typography and a balanced three-part layout. */
+.cd-digital-section{padding:clamp(28px,5vw,56px) 0}
+.cd-digital-profile{max-width:1080px;margin:0 auto;padding:clamp(20px,4vw,36px);background:#f7f9fc;border:1px solid #dfe5ec;border-radius:12px}
+.cd-digital-intro{max-width:720px;margin:0 0 24px}
+.cd-digital-kicker{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;font-weight:650;color:#78591d;margin:0 0 8px}
+.cd-digital-profile h2{color:#102d4b;font-size:clamp(23px,3vw,32px);line-height:1.25;letter-spacing:-.02em;margin:0 0 12px}
+.cd-digital-profile p:not(.cd-digital-kicker){font-size:.95rem;line-height:1.65;color:#45596c;margin:0}
+.cd-digital-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cd-digital-grid article{min-width:0;background:#fff;border:1px solid #dfe5ec;border-radius:8px;padding:20px}
+.cd-digital-grid i{display:block;color:#856422;font-size:22px;margin-bottom:12px}
+.cd-digital-grid h3{font-size:1.05rem;line-height:1.4;margin:0 0 9px;color:#102d4b}
+.cd-digital-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:18px;color:#102d4b;font-size:.92rem;font-weight:600;text-decoration:underline;text-underline-offset:3px;line-height:1.5}
+#competenze-digitali{scroll-margin-top:100px}
+@media(max-width:767px){.cd-digital-grid{grid-template-columns:minmax(0,1fr);gap:10px}.cd-digital-grid article{padding:17px}.cd-digital-profile{padding:20px 17px}}
