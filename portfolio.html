@@ -15,8 +15,8 @@
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
   <!-- Titolo e Descrizione -->
-  <title>Portfolio Tecnico | Progetti Pubblici e Privati – CD Studio Tecnico Ing. Dario Cucchiara</title>
-  <meta name="description" content="Portfolio tecnico dello Studio Ing. Dario Cucchiara. Opere pubbliche, progetti privati, studi idraulici, progettazione strutturale e direzione lavori in Sicilia e online in tutta Italia.">
+  <title>Portfolio e progetti | CD Studio Tecnico</title>
+  <meta name="description" content="Progetti e casi studio di CD Studio Tecnico: opere pubbliche, perizie, impianti, studi idraulici e interventi di ingegneria ambientale.">
   <meta name="author" content="Ing. Dario Cucchiara">
   <meta name="robots" content="index, follow">
   <meta name="keywords" content="studio tecnico, ingegnere civile, ingegnere edile, ingegnere ambientale, certificazione energetica, sicurezza cantieri, perizie tecniche, pratiche urbanistiche, ingegneria online, progettazione strutturale, ingegnere Palermo, consulenze tecniche online">
@@ -239,232 +239,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@400;600;700&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
   
   <link href="assets/css/main.css?v=20261215-2" rel="stylesheet">
 
-  <style>
-  /* ===============================
-     TITOLO SEZIONE
-  =============================== */
-  .section-title {
-    position: relative;
-    text-align: center;
-    margin-bottom: 25px;
-  }
-
-  .section-title img {
-    position: relative;
-    z-index: 3;
-    max-width: 200px;
-    transform: scale(1.0);
-    margin-top: -25px;
-    margin-bottom: 0;
-    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.25));
-    pointer-events: none;
-  }
-
-  .section-title h2 {
-    font-family: 'Poppins', sans-serif;
-    font-weight: 600;
-    color: #102d4b;
-    font-size: 1.8rem;
-    margin-bottom: 15px;
-  }
-
-  /* ===============================
-     FILTRI
-  =============================== */
-  .filter-buttons {
-    text-align: center;
-    margin-top: 25px;
-    margin-bottom: 40px;
-  }
-
-  .filter-buttons button {
-    border: 2px solid #102d4b;
-    background: transparent;
-    color: #102d4b;
-    padding: 8px 22px;
-    border-radius: 30px;
-    font-size: 1rem;
-    font-weight: 500;
-    margin: 0 8px;
-    transition: all 0.3s ease;
-  }
-
-  .filter-buttons button.active,
-  .filter-buttons button:hover {
-    background: #102d4b;
-    color: #fff;
-  }
-
-  /* ===============================
-     BOX PORTFOLIO CENTRALE
-  =============================== */
-  .portfolio-center-box {
-    max-width: 1000px;
-    margin: 0 auto;
-    background: #fff;
-    border-radius: 16px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-    overflow: hidden;
-    transition: all 0.4s ease;
-  }
-
-  /* ===============================
-     SWIPER
-  =============================== */
-  .swiper {
-    width: 100%;
-    height: auto;
-    margin: 0 auto;
-    border-radius: 14px;
-    overflow: hidden;
-    position: relative;
-  }
-
-  .swiper-slide {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-  }
-
-  /* ✅ Immagini 1280x720 intere, senza ritagli */
-  .swiper-slide img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    height: auto;
-    object-fit: contain;
-    background-color: #f5f5f5;
-    display: block;
-    transition: transform 0.5s ease;
-  }
-
-  .swiper-slide img:hover {
-    transform: scale(1.02);
-  }
-
-  /* ===============================
-     INFO PROGETTO
-  =============================== */
-  .project-info {
-    padding: 25px 35px 35px;
-  }
-
-  .project-info h4 {
-    color: #102d4b;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 600;
-    margin-bottom: 10px;
-    font-size: 1.35rem;
-  }
-
-  .project-info p {
-    color: #555;
-    font-size: 1rem;
-    margin-bottom: 18px;
-  }
-
-  .btn-discover {
-    display: inline-block;
-    border: 2px solid #102d4b;
-    background: transparent;
-    color: #102d4b;
-    padding: 6px 18px;
-    border-radius: 30px;
-    font-size: 0.95rem;
-    font-weight: 500;
-    text-decoration: none;
-    transition: all 0.3s ease;
-  }
-
-  .btn-discover:hover {
-    background: #102d4b;
-    color: #fff;
-  }
-
-  /* ===============================
-     PUNTINI + FRECCE
-  =============================== */
-  .swiper-pagination {
-    position: relative;
-    bottom: 0;
-    margin-top: 6px;
-    margin-bottom: 0;
-  }
-
-  .swiper-pagination-bullet {
-    width: 12px;
-    height: 12px;
-    background: rgba(53, 108, 108, 0.9);
-    border: 2px solid rgba(255, 255, 255, 0.8);
-    opacity: 0.45;
-    margin: 0 5px;
-    transition: all 0.3s ease;
-  }
-
-  .swiper-pagination-bullet-active {
-    background: #102d4b;
-    opacity: 1;
-    box-shadow: 0 0 6px rgba(53, 108, 108, 0.6);
-  }
-
-  .swiper-button-prev,
-  .swiper-button-next {
-    color: #fff;
-    background: rgba(53, 108, 108, 0.75);
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.3s ease;
-  }
-
-  .swiper-button-prev:hover,
-  .swiper-button-next:hover {
-    background: rgba(53, 108, 108, 1);
-    transform: scale(1.08);
-  }
-
-  .swiper-button-prev::after,
-  .swiper-button-next::after {
-    font-size: 18px;
-    font-weight: bold;
-  }
-
-  /* ===============================
-     RESPONSIVE
-  =============================== */
-  @media (max-width: 992px) {
-    .portfolio-center-box {
-      max-width: 95%;
-    }
-
-    .swiper-slide img {
-      max-height: 360px;
-    }
-  }
-
-  @media (max-width: 600px) {
-    .project-info {
-      padding: 20px;
-    }
-
-    .project-info h4 {
-      font-size: 1.2rem;
-    }
-
-    .swiper-slide img {
-      max-height: 260px;
-    }
-  }
-</style>
+  <style>.cd-project-directory{padding:clamp(28px,5vw,64px) 0;color:#415367}.cd-project-directory .container{max-width:1120px}.cd-project-intro{max-width:760px;margin:0 auto 30px;text-align:center}.cd-project-kicker{color:#78591d;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-weight:650}.cd-project-intro h1{color:#102d4b;font-size:clamp(28px,4vw,42px);line-height:1.2}.cd-project-intro p{line-height:1.65}.cd-project-filters:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 32px}.cd-project-filters button,.cd-project-end a{border:1px solid #102d4b;background:#fff;color:#102d4b;border-radius:6px;min-height:44px;padding:10px 15px;font-weight:600;text-decoration:none}.cd-project-filters button[aria-pressed=true],.cd-project-end a:last-child{background:#102d4b;color:white}.cd-project-group{margin-bottom:36px}.cd-project-group h2{color:#102d4b;font-size:clamp(21px,3vw,28px);border-bottom:1px solid #ddd7ca;padding-bottom:12px;margin:0 0 18px}.cd-project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.cd-project-card{display:flex;flex-direction:column;min-width:0;border:1px solid #dfe5ec;border-radius:10px;overflow:hidden;background:#fff}.cd-project-image{display:block;aspect-ratio:16/9;background:#f4f6f8}.cd-project-image img{width:100%;height:100%;object-fit:contain;display:block}.cd-project-copy{display:flex;flex:1;flex-direction:column;padding:18px}.cd-project-copy h3{font-size:1.06rem;line-height:1.35;color:#102d4b;margin:0 0 10px}.cd-project-copy h3 a,.cd-project-link{color:#102d4b}.cd-project-copy p{font-size:.92rem;line-height:1.6;margin:0 0 14px}.cd-project-link{margin-top:auto;min-height:44px;display:inline-flex;align-items:center;font-size:.9rem;font-weight:600;gap:6px}.cd-project-end{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:24px 0}.cd-project-directory [hidden]{display:none!important}.cd-project-directory :is(a,button):focus-visible{outline:2px solid #ad873c;outline-offset:3px}@media(max-width:900px){.cd-project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.cd-project-grid{grid-template-columns:minmax(0,1fr)}.cd-project-copy{padding:17px}}</style>
 
 </head>
 
@@ -497,35 +275,21 @@
   </div>
 </header>
 
-  <main class="main">
-  
-    <section id="portfolio" class="portfolio section">
-      <div class="section-title" data-aos="fade-up">
-        <h1 class="cd-page-heading">Portfolio dei progetti</h1>
-        <p>Una selezione di opere pubbliche e incarichi privati. Scegli il settore ed esplora le schede per conoscere gli interventi, le soluzioni e i risultati.</p>
-      </div>
-
-      <div class="filter-buttons" data-aos="fade-up" data-aos-delay="100">
-        <button class="filter-btn active" data-filter="public">Opere Pubbliche</button>
-        <button class="filter-btn" data-filter="private">Progetti Privati</button>
-      </div>
-
-      <div class="portfolio-center-box" data-aos="fade-up" data-aos-delay="200">
-        <div class="swiper portfolioSwiper">
-          <div class="swiper-wrapper" id="slides-container">
-            <!-- Le slide verranno generate dinamicamente -->
-          </div>
-
-          <div class="swiper-pagination"></div>
-          <div class="swiper-button-next"></div>
-          <div class="swiper-button-prev"></div>
-        </div>
-      </div>
-    </section>
-
-
-    
-  </main>
+  <main class="main"><section class="cd-project-directory" aria-labelledby="cd-project-heading"><div class="container"><header class="cd-project-intro"><p class="cd-project-kicker">Esperienze professionali</p><h1 id="cd-project-heading">Portfolio dei progetti</h1><p>Una selezione di opere pubbliche, studi e incarichi privati. Esplora le esperienze dello Studio nei settori dell’ingegneria civile, edile, ambientale e impiantistica.</p></header><nav class="cd-project-filters" aria-label="Categorie dei progetti" hidden><button type="button" data-project-filter="all" aria-pressed="true">Tutti</button><button type="button" data-project-filter="public" aria-pressed="false">Opere pubbliche</button><button type="button" data-project-filter="private" aria-pressed="false">Progetti privati</button></nav><section class="cd-project-group" data-project-group="public"><h2>Opere pubbliche e studi</h2><div class="cd-project-grid"><article class="cd-project-card"><a class="cd-project-image" href="portfolio-parco-urbano.html" tabindex="-1" aria-hidden="true"><img src="assets/img/portfolio/montelepre-parco-urbano-1.jpeg" alt="" loading="lazy" decoding="async" width="640" height="360"></a><div class="cd-project-copy"><h3><a href="portfolio-parco-urbano.html">Anfiteatro – Montelepre</a></h3><p>Riqualificazione e pavimentazione delle aree pubbliche adiacenti all’anfiteatro.</p><a class="cd-project-link" href="portfolio-parco-urbano.html" aria-label="Scopri il progetto: Anfiteatro – Montelepre">Scopri il progetto <span aria-hidden="true">→</span></a></div></article>
+<article class="cd-project-card"><a class="cd-project-image" href="portfolio-mediterranea-perennial-park-cermenate.html" tabindex="-1" aria-hidden="true"><img src="assets/img/portfolio/giardino1.jpg" alt="" loading="lazy" decoding="async" width="640" height="360"></a><div class="cd-project-copy"><h3><a href="portfolio-mediterranea-perennial-park-cermenate.html">Mediterranea Perennial Park – Cermenate (CO)</a></h3><p>Gestione delle acque meteoriche, adattamento alla morfologia del suolo, utilizzo di materiali permeabili, scelte progettuali orientate alla sostenibilità e al rispetto del territorio.</p><a class="cd-project-link" href="portfolio-mediterranea-perennial-park-cermenate.html" aria-label="Scopri il progetto: Mediterranea Perennial Park – Cermenate (CO)">Scopri il progetto <span aria-hidden="true">→</span></a></div></article>
+<article class="cd-project-card"><a class="cd-project-image" href="portfolio-rotatoria.html" tabindex="-1" aria-hidden="true"><img src="assets/img/portfolio/rotatoria6.jpg" alt="" loading="lazy" decoding="async" width="640" height="360"></a><div class="cd-project-copy"><h3><a href="portfolio-rotatoria.html">Progetto Rotatoria – Partinico</a></h3><p>Progetto tecnico viabilistico sviluppato durante tirocinio presso l’Ufficio Tecnico di Partinico.</p><a class="cd-project-link" href="portfolio-rotatoria.html" aria-label="Scopri il progetto: Progetto Rotatoria – Partinico">Scopri il progetto <span aria-hidden="true">→</span></a></div></article>
+<article class="cd-project-card"><a class="cd-project-image" href="portfolio-erosione.html" tabindex="-1" aria-hidden="true"><img src="assets/img/portfolio/erosione1.jpg" alt="" loading="lazy" decoding="async" width="640" height="360"></a><div class="cd-project-copy"><h3><a href="portfolio-erosione.html">Studio sull'Erosione Fluviale dei Ponti - S.S. 640 Agrigento</a></h3><p>Studio per la protezione contro l'erosione dei ponti su fiume con modellazione idraulica.</p><a class="cd-project-link" href="portfolio-erosione.html" aria-label="Scopri il progetto: Studio sull'Erosione Fluviale dei Ponti - S.S. 640 Agrigento">Scopri il progetto <span aria-hidden="true">→</span></a></div></article>
+<article class="cd-project-card"><a class="cd-project-image" href="portfolio-nocella.html" tabindex="-1" aria-hidden="true"><img src="assets/img/portfolio/nocella-13.jpg" alt="" loading="lazy" decoding="async" width="640" height="360"></a><div class="cd-project-copy"><h3><a href="portfolio-nocella.html">Qualità delle Acque – Fiume Nocella</a></h3><p>Studio ambientale e modellazione della qualità fluviale mediante xQUAL2Kw. Analisi di BOD₅, ossigeno disciolto, azoto e fosforo con valutazione dei carichi inquinanti e supporto alla gestione del corpo idrico.</p><a class="cd-project-link" href="portfolio-nocella.html" aria-label="Scopri il progetto: Qualità delle Acque – Fiume Nocella">Scopri il progetto <span aria-hidden="true">→</span></a></div></article>
+<article class="cd-project-card"><a class="cd-project-image" href="portfolio-marsala-depurazione.html" tabindex="-1" aria-hidden="true"><img src="assets/img/portfolio/marsala-01.jpg" alt="" loading="lazy" decoding="async" width="640" height="360"></a><div class="cd-project-copy"><h3><a href="portfolio-marsala-depurazione.html">Impianto di Depurazione Comunale – Marsala</a></h3><p>Caso Studio del Comune di Marsala: progetto e dimensionamento completo con tavole Autocad di un impianto di depurazione per reflui urbani.</p><a class="cd-project-link" href="portfolio-marsala-depurazione.html" aria-label="Scopri il progetto: Impianto di Depurazione Comunale – Marsala">Scopri il progetto <span aria-hidden="true">→</span></a></div></article>
+<article class="cd-project-card"><a class="cd-project-image" href="portfolio-potabilizzazione.html" tabindex="-1" aria-hidden="true"><img src="assets/img/portfolio/potab-01.jpg" alt="" loading="lazy" decoding="async" width="640" height="360"></a><div class="cd-project-copy"><h3><a href="portfolio-potabilizzazione.html">Impianto di Potabilizzazione – Progetto di Massima</a></h3><p>Schema di processo, dimensionamento delle unità e trattamento delle acque ad uso potabile.</p><a class="cd-project-link" href="portfolio-potabilizzazione.html" aria-label="Scopri il progetto: Impianto di Potabilizzazione – Progetto di Massima">Scopri il progetto <span aria-hidden="true">→</span></a></div></article></div></section><section class="cd-project-group" data-project-group="private"><h2>Progetti e incarichi privati</h2><div class="cd-project-grid"><article class="cd-project-card"><a class="cd-project-image" href="portfolio-fotovoltaico-montelepre.html" tabindex="-1" aria-hidden="true"><img src="assets/img/portfolio/fotovoltaico.jpg" alt="" loading="lazy" decoding="async" width="640" height="360"></a><div class="cd-project-copy"><h3><a href="portfolio-fotovoltaico-montelepre.html">Impianto Fotovoltaico – Montelepre</a></h3><p>Impianto FTV 7 kW Grid-Connected + Sistema di Accumulo da 10 kWh.</p><a class="cd-project-link" href="portfolio-fotovoltaico-montelepre.html" aria-label="Scopri il progetto: Impianto Fotovoltaico – Montelepre">Scopri il progetto <span aria-hidden="true">→</span></a></div></article>
+<article class="cd-project-card"><a class="cd-project-image" href="portfolio-studio-idraulico.html" tabindex="-1" aria-hidden="true"><img src="assets/img/portfolio/trappeto-idraulico-1.jpeg" alt="" loading="lazy" decoding="async" width="640" height="360"></a><div class="cd-project-copy"><h3><a href="portfolio-studio-idraulico.html">Studio Idraulico – Trappeto</a></h3><p>Studio di compatibilità idraulica di un tratto fluviale con modellazione deflusso.</p><a class="cd-project-link" href="portfolio-studio-idraulico.html" aria-label="Scopri il progetto: Studio Idraulico – Trappeto">Scopri il progetto <span aria-hidden="true">→</span></a></div></article>
+<article class="cd-project-card"><a class="cd-project-image" href="portfolio-imhoff.html" tabindex="-1" aria-hidden="true"><img src="assets/img/portfolio/imhoff1.jpg" alt="" loading="lazy" decoding="async" width="640" height="360"></a><div class="cd-project-copy"><h3><a href="portfolio-imhoff.html">Trattamento Reflui – Alcamo</a></h3><p>Realizzazione impianto reflui con vasca Imhoff, pozzetti, tubazioni e drenaggi.</p><a class="cd-project-link" href="portfolio-imhoff.html" aria-label="Scopri il progetto: Trattamento Reflui – Alcamo">Scopri il progetto <span aria-hidden="true">→</span></a></div></article>
+<article class="cd-project-card"><a class="cd-project-image" href="portfolio-muro-confine-trappeto.html" tabindex="-1" aria-hidden="true"><img src="assets/img/portfolio/muro3.JPG" alt="" loading="lazy" decoding="async" width="640" height="360"></a><div class="cd-project-copy"><h3><a href="portfolio-muro-confine-trappeto.html">Muro Confine - Trappeto</a></h3><p>Muro abitazione privata isolato a protezione da alveo e stabilità sponda.</p><a class="cd-project-link" href="portfolio-muro-confine-trappeto.html" aria-label="Scopri il progetto: Muro Confine - Trappeto">Scopri il progetto <span aria-hidden="true">→</span></a></div></article>
+<article class="cd-project-card"><a class="cd-project-image" href="portfolio-rimozione-amianto-tetto.html" tabindex="-1" aria-hidden="true"><img src="assets/img/portfolio/tetto1.jpeg" alt="" loading="lazy" decoding="async" width="640" height="360"></a><div class="cd-project-copy"><h3><a href="portfolio-rimozione-amianto-tetto.html">Bonifica Amianto - Partinico</a></h3><p>Bonifica amianto e rifacimento copertura di una civile abitazione.</p><a class="cd-project-link" href="portfolio-rimozione-amianto-tetto.html" aria-label="Scopri il progetto: Bonifica Amianto - Partinico">Scopri il progetto <span aria-hidden="true">→</span></a></div></article>
+<article class="cd-project-card"><a class="cd-project-image" href="portfolio-solare-termico.html" tabindex="-1" aria-hidden="true"><img src="assets/img/portfolio/solare5.jpg" alt="" loading="lazy" decoding="async" width="640" height="360"></a><div class="cd-project-copy"><h3><a href="portfolio-solare-termico.html">Solare Termico - Partinico</a></h3><p>Installazione di impianto solare termico con collettori e bollitore. Incentivo Conto Termico GSE con sconto diretto in fattura.</p><a class="cd-project-link" href="portfolio-solare-termico.html" aria-label="Scopri il progetto: Solare Termico - Partinico">Scopri il progetto <span aria-hidden="true">→</span></a></div></article>
+<article class="cd-project-card"><a class="cd-project-image" href="portfolio-perizia-danni-infiltrazioni.html" tabindex="-1" aria-hidden="true"><img src="assets/img/portfolio/perizia-infiltrazioni1.jpeg" alt="" loading="lazy" decoding="async" width="640" height="360"></a><div class="cd-project-copy"><h3><a href="portfolio-perizia-danni-infiltrazioni.html">Perizia di Danni - Pistoia</a></h3><p>Perizia tecnica estimativa per danni da infiltrazioni d’acqua, ricostruzione del nesso causale e stima economica degli interventi di ripristino.</p><a class="cd-project-link" href="portfolio-perizia-danni-infiltrazioni.html" aria-label="Scopri il progetto: Perizia di Danni - Pistoia">Scopri il progetto <span aria-hidden="true">→</span></a></div></article>
+<article class="cd-project-card"><a class="cd-project-image" href="portfolio-perizia-stima-giurata-abitazione.html" tabindex="-1" aria-hidden="true"><img src="assets/img/portfolio/stima1.jpg" alt="" loading="lazy" decoding="async" width="640" height="360"></a><div class="cd-project-copy"><h3><a href="portfolio-perizia-stima-giurata-abitazione.html">Perizia Stima Giurata – Pont Saint Martin</a></h3><p>Stima di mercato di un’abitazione con giuramento davanti al notaio di fiducia dello Studio. Per il servizio di perizia giurata, il verbale è annotato nel repertorio notarile.</p><a class="cd-project-link" href="portfolio-perizia-stima-giurata-abitazione.html" aria-label="Scopri il progetto: Perizia Stima Giurata – Pont Saint Martin">Scopri il progetto <span aria-hidden="true">→</span></a></div></article>
+<article class="cd-project-card"><a class="cd-project-image" href="portfolio-stufa-pellet-detrazione.html" tabindex="-1" aria-hidden="true"><img src="assets/img/portfolio/pellet3.jpg" alt="" loading="lazy" decoding="async" width="640" height="360"></a><div class="cd-project-copy"><h3><a href="portfolio-stufa-pellet-detrazione.html">Stufa a Pellet – Partinico</a></h3><p>Intervento completo: posa professionale della stufa a pellet Moretti Design Hybrid 12 kW, realizzazione canna fumaria a norma, collaudo tecnico e prima accensione certificata. Pratica ENEA (Ecobonus) con detrazione fiscale 50%.</p><a class="cd-project-link" href="portfolio-stufa-pellet-detrazione.html" aria-label="Scopri il progetto: Stufa a Pellet – Partinico">Scopri il progetto <span aria-hidden="true">→</span></a></div></article></div></section><div class="cd-project-end"><a href="services.html">Esplora i servizi</a><a href="preventivo.html">Richiedi preventivo</a></div></div></section></main>
 
   <footer id="footer" class="footer light-background">
 
@@ -561,10 +325,8 @@
   <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   
-  <script src="assets/vendor/aos/aos.js"></script>
   
   
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
   
   
   
@@ -572,163 +334,7 @@
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
 
-  <script>
-    AOS.init();
-
-// Database dei progetti
-const projects = {
-  public: [
-    {
-      img: "assets/img/portfolio/montelepre-parco-urbano-1.jpeg",
-      title: "Anfiteatro – Montelepre",
-      desc: "Riqualificazione e pavimentazione delle aree pubbliche adiacenti all’anfiteatro.",
-      link: "portfolio-parco-urbano.html"
-    },
-        {
-      img: "assets/img/portfolio/giardino1.jpg",
-      title: "Mediterranea Perennial Park – Cermenate (CO)",
-      desc: "Gestione delle acque meteoriche, adattamento alla morfologia del suolo, utilizzo di materiali permeabili, scelte progettuali orientate alla sostenibilità e al rispetto del territorio.",
-      link: "portfolio-mediterranea-perennial-park-cermenate.html"
-    },
-     {
-      img: "assets/img/portfolio/rotatoria6.jpg",
-      title: "Progetto Rotatoria – Partinico",
-      desc: "Progetto tecnico viabilistico sviluppato durante tirocinio presso l’Ufficio Tecnico di Partinico.",
-      link: "portfolio-rotatoria.html"
-    },
-    {
-      img: "assets/img/portfolio/erosione1.jpg",
-      title: "Studio sull'Erosione Fluviale dei Ponti - S.S. 640 Agrigento",
-      desc: "Studio per la protezione contro l'erosione dei ponti su fiume con modellazione idraulica.",
-      link: "portfolio-erosione.html"
-    },
-{
-  img: "assets/img/portfolio/nocella-13.jpg",
-  title: "Qualità delle Acque – Fiume Nocella",
-  desc: "Studio ambientale e modellazione della qualità fluviale mediante xQUAL2Kw. Analisi di BOD₅, ossigeno disciolto, azoto e fosforo con valutazione dei carichi inquinanti e supporto alla gestione del corpo idrico.",
-  link: "portfolio-nocella.html"
-},
-    {
-  img: "assets/img/portfolio/marsala-01.jpg",
-  title: "Impianto di Depurazione Comunale – Marsala",
-  desc: "Caso Studio del Comune di Marsala: progetto e dimensionamento completo con tavole Autocad di un impianto di depurazione per reflui urbani.",
-  link: "portfolio-marsala-depurazione.html"
-},
-    {
-  img: "assets/img/portfolio/potab-01.jpg",
-  title: "Impianto di Potabilizzazione – Progetto di Massima",
-  desc: "Schema di processo, dimensionamento delle unità e trattamento delle acque ad uso potabile.",
-  link: "portfolio-potabilizzazione.html"
-}
-  ],
-  private: [
-        {
-      img: "assets/img/portfolio/fotovoltaico.jpg",
-      title: "Impianto Fotovoltaico – Montelepre",
-      desc: "Impianto FTV 7 kW Grid-Connected + Sistema di Accumulo da 10 kWh.",
-      link: "portfolio-fotovoltaico-montelepre.html"
-    },
-    {
-      img: "assets/img/portfolio/trappeto-idraulico-1.jpeg",
-      title: "Studio Idraulico – Trappeto",
-      desc: "Studio di compatibilità idraulica di un tratto fluviale con modellazione deflusso.",
-      link: "portfolio-studio-idraulico.html"
-    },
-    {
-      img: "assets/img/portfolio/imhoff1.jpg",
-      title: "Trattamento Reflui – Alcamo",
-      desc: "Realizzazione impianto reflui con vasca Imhoff, pozzetti, tubazioni e drenaggi.",
-      link: "portfolio-imhoff.html"
-    },
-    {
-      img: "assets/img/portfolio/muro3.JPG",
-      title: "Muro Confine - Trappeto",
-      desc: "Muro abitazione privata isolato a protezione da alveo e stabilità sponda.",
-      link: "portfolio-muro-confine-trappeto.html"
-    },
-    {
-      img: "assets/img/portfolio/tetto1.jpeg",
-      title: "Bonifica Amianto - Partinico",
-      desc: "Bonifica amianto e rifacimento copertura di una civile abitazione.",
-      link: "portfolio-rimozione-amianto-tetto.html"
-    },
-    {
-  img: "assets/img/portfolio/solare5.jpg",
-  title: "Solare Termico - Partinico",
-  desc: "Installazione di impianto solare termico con collettori e bollitore. Incentivo Conto Termico GSE con sconto diretto in fattura.",
-  link: "portfolio-solare-termico.html"
-},
-    {
-  img: "assets/img/portfolio/perizia-infiltrazioni1.jpeg",
-  title: "Perizia di Danni - Pistoia",
-  desc: "Perizia tecnica estimativa per danni da infiltrazioni d’acqua, ricostruzione del nesso causale e stima economica degli interventi di ripristino.",
-  link: "portfolio-perizia-danni-infiltrazioni.html"
-},
-{
-  img: "assets/img/portfolio/stima1.jpg",
-  title: "Perizia Stima Giurata – Pont Saint Martin",
-  desc: "Stima di mercato di un’abitazione con giuramento davanti al notaio di fiducia dello Studio. Per il servizio di perizia giurata, il verbale è annotato nel repertorio notarile.",
-  link: "portfolio-perizia-stima-giurata-abitazione.html"
-},
-    {
-  img: "assets/img/portfolio/pellet3.jpg",
-  title: "Stufa a Pellet – Partinico",
-  desc: "Intervento completo: posa professionale della stufa a pellet Moretti Design Hybrid 12 kW, realizzazione canna fumaria a norma, collaudo tecnico e prima accensione certificata. Pratica ENEA (Ecobonus) con detrazione fiscale 50%.",
-  link: "portfolio-stufa-pellet-detrazione.html"
-}
-  ]
-};
-
-    let swiper;
-    const container = document.getElementById("slides-container");
-
-function loadSlides(type) {
-  // Avvia dissolvenza in uscita
-  container.classList.add("fade-out");
-
-  setTimeout(() => {
-    container.innerHTML = "";
-    projects[type].forEach(p => {
-      container.innerHTML += `
-        <div class="swiper-slide">
-          <img src="${p.img}" alt="">
-          <div class="project-info">
-            <h4>${p.title}</h4>
-            <p>${p.desc}</p>
-            <a href="${p.link}" class="btn-discover">Scopri di più</a>
-          </div>
-        </div>`;
-    });
-
-    // Ricrea swiper da zero
-    if (swiper) swiper.destroy(true, true);
-    new Swiper(".portfolioSwiper", {
-  loop: true,
-  preloadImages: true,
-  watchSlidesProgress: true,
-  autoplay: { delay: 3800, disableOnInteraction: false },
-      pagination: { el: ".swiper-pagination", clickable: true },
-      navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
-      speed: 800
-    });
-
-    // Fade in
-    container.classList.remove("fade-out");
-  }, 400); // tempo in ms della dissolvenza
-}
-
-    // Inizializzazione
-    loadSlides("public");
-
-    // Gestione pulsanti filtro
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        loadSlides(btn.dataset.filter);
-      });
-    });
-  </script>
+  <script>(()=>{const nav=document.querySelector('.cd-project-filters');if(!nav)return;nav.hidden=false;nav.addEventListener('click',event=>{const button=event.target.closest('button[data-project-filter]');if(!button)return;const filter=button.dataset.projectFilter;nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));document.querySelectorAll('[data-project-group]').forEach(g=>{g.hidden=filter!=='all'&&g.dataset.projectGroup!==filter})})})();</script>
 <a href="https://wa.me/393289250353?text=Buongiorno%2C%20vorrei%20richiedere%20un%20preventivo" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contatta CD Studio Tecnico su WhatsApp" title="WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 0 1 0 16c-1.5 0-2.9-.4-4.1-1.1l-.5-.3-2.6.7.7-2.5-.3-.5A8 8 0 0 1 12 4zm-3.5 3.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.5 1 2.7c.1.2 1.8 2.9 4.5 4 2.2.9 2.7.7 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.6-.4l-1.8-.8c-.3-.1-.5-.2-.7.1l-.8 1c-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.3-1.4-.8-.7-1.4-1.5-1.5-1.8-.2-.3 0-.4.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.4-.4-.4-.6-.4z"/></svg>
 </a>
