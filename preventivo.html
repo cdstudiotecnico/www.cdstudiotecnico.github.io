@@ -434,6 +434,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // A contextual link can suggest one allowed service; the choice stays editable.
   const requestedServices = new URLSearchParams(window.location.search).getAll("servizio");
   const serviceField = form.querySelector("#service-field");
+  const subjectField = form.querySelector("#subject-field");
   if (requestedServices.length === 1 && serviceField && serviceField.value === "") {
     switch (requestedServices[0]) {
       case "perizie-giurate":
@@ -441,6 +442,20 @@ document.addEventListener("DOMContentLoaded", function () {
         break;
       case "perizie-danni-infiltrazioni":
         serviceField.value = "Perizie danni e infiltrazioni";
+        break;
+      case "docfa":
+        serviceField.value = "Pratiche Urbanistiche e Catastali";
+        if (subjectField && subjectField.value === "") subjectField.value = "Preventivo DOCFA";
+        break;
+      case "enea":
+        serviceField.value = "Pratiche ENEA e Asseverazioni";
+        if (subjectField && subjectField.value === "") subjectField.value = "Preventivo pratica ENEA";
+        break;
+      case "ape":
+        serviceField.value = "Certificazioni Energetiche (APE)";
+        break;
+      case "dico":
+        serviceField.value = "Certificazioni Impianti (DICO)";
         break;
     }
   }
