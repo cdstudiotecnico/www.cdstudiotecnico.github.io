@@ -434,8 +434,15 @@ document.addEventListener("DOMContentLoaded", function () {
   // A contextual link can suggest one allowed service; the choice stays editable.
   const requestedServices = new URLSearchParams(window.location.search).getAll("servizio");
   const serviceField = form.querySelector("#service-field");
-  if (requestedServices.length === 1 && requestedServices[0] === "perizie-giurate" && serviceField && serviceField.value === "") {
-    serviceField.value = "Perizie Giurate";
+  if (requestedServices.length === 1 && serviceField && serviceField.value === "") {
+    switch (requestedServices[0]) {
+      case "perizie-giurate":
+        serviceField.value = "Perizie Giurate";
+        break;
+      case "perizie-danni-infiltrazioni":
+        serviceField.value = "Perizie danni e infiltrazioni";
+        break;
+    }
   }
 
   const loading = form.querySelector(".loading");
