@@ -370,9 +370,9 @@
 
             <!-- Messaggi e Pulsante -->
             <div class="col-12 cd-form-submit">
-              <div class="loading" style="display:none;">Invio in corso...</div>
-              <div class="error-message" style="display:none; color:red;">Errore durante l'invio! Riprova più tardi.</div>
-              <div class="sent-message" style="display:none; color:green;">Messaggio inviato con successo! Ti risponderemo al più presto.</div>
+              <div class="loading" role="status" style="display:none;">Invio in corso...</div>
+              <div class="error-message" role="alert" aria-atomic="true" style="display:none; color:#fff; background:#8a1f2c;"></div>
+              <div class="sent-message" role="status" style="display:none; color:#fff; background:#176444;">Messaggio inviato con successo! Ti risponderemo al più presto.</div>
               <p class="cd-form-privacy">Prima di inviare la richiesta, consulta l’<a href="privacy.html" target="_blank" rel="noopener">informativa sulla privacy</a>.</p>
               <button type="submit" class="btn btn-primary">Invia richiesta di preventivo</button>
             </div>
@@ -469,6 +469,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
   let sending = false;
   const submitButton = form.querySelector('button[type="submit"]');
+  function showError(message) {
+    sending = false;
+    if (submitButton) submitButton.disabled = false;
+    loading.style.display = "none";
+    errorMessage.style.display = "block";
+    errorMessage.textContent = message;
+    errorMessage.scrollIntoView({ block: "nearest" });
+  }
+
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
     if (sending) return;
@@ -482,59 +491,49 @@ document.addEventListener("DOMContentLoaded", function () {
     sending = true; if(submitButton) submitButton.disabled = true;
     loading.style.display = "block";
     errorMessage.style.display = "none";
+    errorMessage.textContent = "";
     sentMessage.style.display = "none";
 
+    let response;
     try {
-      const response = await fetch(form.action, {
+      response = await fetch(form.action, {
         method: form.method,
         body: new FormData(form),
         headers: { Accept: "application/json" },
       });
-
-      loading.style.display = "none";
-
-      if (response.ok) {
-        sentMessage.style.display = "block";
-        form.reset();
-
-        // Conferma immediata dopo la risposta positiva di Formspree.
-        // Se lo script privacy non è disponibile, non impedire la conferma:
-        // in quel caso non vengono inoltrati identificativi pubblicitari.
-        let confirmationUrl = "grazie.html";
-        try {
-          if (window.CDPrivacy && typeof window.CDPrivacy.markSuccess === "function") {
-            confirmationUrl = window.CDPrivacy.markSuccess("studio_quote_success", confirmationUrl);
-          }
-        } catch (_) {
-          confirmationUrl = "grazie.html";
-        }
-        window.location.assign(confirmationUrl);
-      } else {
-        sending = false; if(submitButton) submitButton.disabled = false;
-        const data = await response.json();
-        if (data.errors) {
-          errorMessage.textContent = data.errors.map(e => e.message).join(", ");
-        } else {
-          errorMessage.textContent = "Errore durante l'invio, riprova.";
-        }
-        errorMessage.style.display = "block";
-
-        // Nasconde il messaggio rosso dopo 3 secondi
-        setTimeout(() => {
-          errorMessage.style.display = "none";
-        }, 3000);
-      }
-    } catch (error) {
-      sending = false; if(submitButton) submitButton.disabled = false;
-      loading.style.display = "none";
-      errorMessage.textContent = "Errore di connessione, controlla la rete.";
-      errorMessage.style.display = "block";
-
-      // Nasconde anche in caso di eccezione
-      setTimeout(() => {
-        errorMessage.style.display = "none";
-      }, 3000);
+    } catch (_) {
+      showError("Invio non confermato. Controlla la connessione. Se hai dubbi, contatta lo Studio prima di inviare di nuovo.");
+      return;
     }
+
+    // Una risposta di errore può essere vuota o in formato HTML.
+    if (!response.ok) {
+      if (response.status === 429) {
+        showError("Troppi tentativi. Attendi qualche minuto prima di riprovare.");
+      } else if (response.status === 400 || response.status === 422) {
+        showError("Richiesta non accettata. Controlla i campi e riprova. Se il problema persiste, contatta lo Studio.");
+      } else {
+        showError("Invio non confermato. Riprova più tardi o contatta lo Studio tramite il pulsante WhatsApp.");
+      }
+      return;
+    }
+
+    loading.style.display = "none";
+    sentMessage.style.display = "block";
+    form.reset();
+
+    // Conferma immediata dopo la risposta positiva di Formspree.
+    // Se lo script privacy non è disponibile, non impedire la conferma:
+    // in quel caso non vengono inoltrati identificativi pubblicitari.
+    let confirmationUrl = "grazie.html";
+    try {
+      if (window.CDPrivacy && typeof window.CDPrivacy.markSuccess === "function") {
+        confirmationUrl = window.CDPrivacy.markSuccess("studio_quote_success", confirmationUrl);
+      }
+    } catch (_) {
+      confirmationUrl = "grazie.html";
+    }
+    window.location.assign(confirmationUrl);
   });
 });
 </script>
