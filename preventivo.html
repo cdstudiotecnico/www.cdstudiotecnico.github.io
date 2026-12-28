@@ -284,7 +284,7 @@
     <div class="cd-form-intro">
       <p class="cd-form-kicker">Consulenza tecnica in tutta Italia</p>
       <h1 id="cd-quote-heading">Richiedi un preventivo</h1>
-      <p class="cd-form-lead">Descrivi la tua esigenza. Ti invieremo un preventivo personalizzato e le istruzioni per trasmettere la documentazione.</p>
+      <p class="cd-form-lead"><strong id="cd-service-name"></strong><span id="cd-service-help">Descrivi la tua esigenza.</span> Ti invieremo un preventivo personalizzato e le istruzioni per trasmettere la documentazione.</p>
       <p class="cd-form-remote"><i class="bi bi-globe-americas" aria-hidden="true"></i> Gestisci il tuo incarico a distanza, senza recarti in sede.</p>
     </div>
     <nav class="cd-form-shortcuts" aria-label="Collegamenti rapidi"><a href="/" class="cd-home-shortcut" aria-label="Torna alla homepage di CD Studio Tecnico" title="Torna alla Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5M5 9v12h14V9M9 21v-7h6v7"/></svg><span>Home</span></a><a href="https://wa.me/393289250353?text=Buongiorno%2C%20vorrei%20richiedere%20un%20preventivo" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contatta CD Studio Tecnico su WhatsApp" title="WhatsApp">
@@ -461,6 +461,22 @@ document.addEventListener("DOMContentLoaded", function () {
         serviceField.value = "Certificazioni Impianti (DICO)";
         break;
     }
+  }
+
+  const serviceName = document.querySelector("#cd-service-name");
+  const serviceHelp = document.querySelector("#cd-service-help");
+  if (serviceField && serviceField.selectedOptions && serviceName && serviceHelp) {
+    const defaultHelp = serviceHelp.textContent;
+    function updateServiceSummary() {
+      const option = serviceField.selectedOptions[0];
+      const label = option && option.value ? option.text.trim() : "";
+      serviceName.textContent = label ? label + ". " : "";
+      serviceHelp.textContent = label ? "Puoi cambiare servizio nel modulo." : defaultHelp;
+    }
+    updateServiceSummary();
+    serviceField.addEventListener("change", updateServiceSummary);
+    form.addEventListener("reset", () => setTimeout(updateServiceSummary, 0));
+    window.addEventListener("pageshow", updateServiceSummary);
   }
 
   const loading = form.querySelector(".loading");
