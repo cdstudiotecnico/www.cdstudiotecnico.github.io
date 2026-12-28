@@ -332,7 +332,7 @@
               <select name="service" id="service-field" class="form-control" required>
         <option value="">Seleziona</option>
         <option>Perizie Tecniche</option>
-        <option>Perizie di Stima</option>
+        <option data-hint="Indica il tipo di immobile, la superficie indicativa e lo scopo della stima.">Perizie di Stima</option>
         <option data-hint="Descrivi cosa va periziato e a quale scopo.">Perizie Giurate</option>
         <option data-hint="Descrivi il riscaldamento attuale e il distacco che vorresti realizzare.">Perizia distacco impianto termico condominiale</option>
         <option data-hint="Descrivi il danno, dove si trova e quando è comparso.">Perizie danni e infiltrazioni</option>
@@ -341,7 +341,7 @@
         <option>Fornitura ed Installazione Impianti</option>
         <option>Progettazione</option>
         <option data-hint="Descrivi la pratica o le modifiche apportate all’immobile.">Pratiche Urbanistiche e Catastali</option>
-        <option>Sanatorie Urbanistiche</option>
+        <option data-hint="Descrivi la difformità e indica, se lo sai, quando sono stati eseguiti i lavori.">Sanatorie Urbanistiche</option>
         <option>Pratiche Autorizzazione Scarico</option>
         <option>Sicurezza Luoghi Lavoro (DVR,POS,PSC)</option>
         <option>Rilievi Topografici</option>       
@@ -438,6 +438,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const subjectField = form.querySelector("#subject-field");
   const canPreselect = requestedServices.length === 1 && serviceField && serviceField.value === "";
   let initialSubject = "";
+  let initialTip = "";
   if (canPreselect) {
     switch (requestedServices[0]) {
       case "perizie-giurate":
@@ -448,6 +449,24 @@ document.addEventListener("DOMContentLoaded", function () {
         break;
       case "distacco-termico":
         serviceField.value = "Perizia distacco impianto termico condominiale";
+        break;
+      case "stima-immobiliare":
+        serviceField.value = "Perizie di Stima";
+        initialSubject = "Preventivo perizia di stima immobiliare";
+        break;
+      case "catasto":
+        serviceField.value = "Pratiche Urbanistiche e Catastali";
+        initialSubject = "Preventivo pratica catastale";
+        initialTip = "Specifica la richiesta catastale e indica se hai già una visura o una planimetria.";
+        break;
+      case "urbanistica":
+        serviceField.value = "Pratiche Urbanistiche e Catastali";
+        initialSubject = "Preventivo pratica urbanistica o edilizia";
+        initialTip = "Descrivi le opere previste o già eseguite e indica se hai un titolo edilizio.";
+        break;
+      case "sanatorie":
+        serviceField.value = "Sanatorie Urbanistiche";
+        initialSubject = "Preventivo verifica di sanabilità";
         break;
       case "docfa":
         serviceField.value = "Pratiche Urbanistiche e Catastali";
@@ -488,15 +507,20 @@ document.addEventListener("DOMContentLoaded", function () {
     const defaultHelp = serviceHelp.textContent;
     const tip = document.querySelector("#cd-service-tip");
     const defaultTip = tip && tip.textContent;
+    const linkedService = serviceField.value;
     function updateServiceSummary() {
       const option = serviceField.selectedOptions[0];
       const label = option && option.value ? option.text.trim() : "";
-      if (tip) tip.textContent = (label && option.dataset.hint) || defaultTip;
+      const linkedTip = serviceField.value === linkedService && initialTip;
+      if (tip) tip.textContent = (label && (linkedTip || option.dataset.hint)) || defaultTip;
       serviceName.textContent = label ? label + ". " : "";
       serviceHelp.textContent = label ? "Puoi cambiare servizio nel modulo." : defaultHelp;
     }
     updateServiceSummary();
-    serviceField.addEventListener("change", updateServiceSummary);
+    serviceField.addEventListener("change", () => {
+      initialTip = "";
+      updateServiceSummary();
+    });
     form.addEventListener("reset", () => setTimeout(updateServiceSummary, 0));
     window.addEventListener("pageshow", updateServiceSummary);
   }
