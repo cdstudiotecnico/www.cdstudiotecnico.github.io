@@ -247,7 +247,7 @@
  
   <style>
     #header button.mobile-nav-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-    #preventivo #message-field::placeholder { color: #56677b; opacity: 1; }
+    #cd-message-help { display: block; margin-bottom: .5rem; color: #46596f; }
   </style>
 </head>
 
@@ -333,20 +333,20 @@
         <option value="">Seleziona</option>
         <option>Perizie Tecniche</option>
         <option>Perizie di Stima</option>
-        <option>Perizie Giurate</option>
-        <option>Perizia distacco impianto termico condominiale</option>
-        <option>Perizie danni e infiltrazioni</option>
-        <option>Certificazioni Energetiche (APE)</option>
-        <option>Certificazioni Impianti (DICO)</option>
+        <option data-hint="Descrivi cosa va periziato e a quale scopo.">Perizie Giurate</option>
+        <option data-hint="Descrivi il riscaldamento attuale e il distacco che vorresti realizzare.">Perizia distacco impianto termico condominiale</option>
+        <option data-hint="Descrivi il danno, dove si trova e quando è comparso.">Perizie danni e infiltrazioni</option>
+        <option data-hint="Indica il tipo di immobile, la superficie indicativa e a cosa ti serve l’APE.">Certificazioni Energetiche (APE)</option>
+        <option data-hint="Specifica il tipo di impianto e se i lavori sono previsti, in corso o conclusi.">Certificazioni Impianti (DICO)</option>
         <option>Fornitura ed Installazione Impianti</option>
         <option>Progettazione</option>
-        <option>Pratiche Urbanistiche e Catastali</option>
+        <option data-hint="Descrivi la pratica o le modifiche apportate all’immobile.">Pratiche Urbanistiche e Catastali</option>
         <option>Sanatorie Urbanistiche</option>
         <option>Pratiche Autorizzazione Scarico</option>
         <option>Sicurezza Luoghi Lavoro (DVR,POS,PSC)</option>
         <option>Rilievi Topografici</option>       
         <option>Ristrutturazioni</option>
-        <option>Pratiche ENEA e Asseverazioni</option>
+        <option data-hint="Descrivi l’intervento e, se i lavori sono conclusi, indica quando sono terminati.">Pratiche ENEA e Asseverazioni</option>
         <option>Pratiche Impianti Fotovoltaici</option>
         <option>Consulenza Tecnica di Parte (CTP)</option>
         <option>Modellazione Autocad</option>
@@ -359,13 +359,14 @@
             <!-- Oggetto -->
             <div class="col-12">
               <label for="subject-field" class="pb-2">Oggetto</label>
-              <input type="text" name="subject" id="subject-field" class="form-control" placeholder="Es. Perizia di stima immobiliare" required>
+              <input type="text" name="subject" id="subject-field" class="form-control" placeholder="Sintesi della richiesta" required>
             </div>
 
             <!-- Messaggio -->
             <div class="col-12">
               <label for="message-field" class="pb-2">Messaggio</label>
-              <textarea name="message" id="message-field" class="form-control" rows="5" placeholder="Descrivi il servizio richiesto, il Comune interessato ed eventuali scadenze." required></textarea>
+              <small id="cd-message-help">Indica il Comune ed eventuali scadenze. <span id="cd-service-tip">Descrivi il servizio richiesto.</span></small>
+              <textarea name="message" id="message-field" class="form-control" rows="5" aria-describedby="cd-message-help" required></textarea>
             </div>
 
             <!-- Messaggi e Pulsante -->
@@ -435,7 +436,9 @@ document.addEventListener("DOMContentLoaded", function () {
   const requestedServices = new URLSearchParams(window.location.search).getAll("servizio");
   const serviceField = form.querySelector("#service-field");
   const subjectField = form.querySelector("#subject-field");
-  if (requestedServices.length === 1 && serviceField && serviceField.value === "") {
+  const canPreselect = requestedServices.length === 1 && serviceField && serviceField.value === "";
+  let initialSubject = "";
+  if (canPreselect) {
     switch (requestedServices[0]) {
       case "perizie-giurate":
         serviceField.value = "Perizie Giurate";
@@ -448,11 +451,11 @@ document.addEventListener("DOMContentLoaded", function () {
         break;
       case "docfa":
         serviceField.value = "Pratiche Urbanistiche e Catastali";
-        if (subjectField && subjectField.value === "") subjectField.value = "Preventivo DOCFA";
+        initialSubject = "Preventivo DOCFA";
         break;
       case "enea":
         serviceField.value = "Pratiche ENEA e Asseverazioni";
-        if (subjectField && subjectField.value === "") subjectField.value = "Preventivo pratica ENEA";
+        initialSubject = "Preventivo pratica ENEA";
         break;
       case "ape":
         serviceField.value = "Certificazioni Energetiche (APE)";
@@ -463,13 +466,32 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
+  // Update only our own suggestion. Any edit, including clearing it, belongs to the visitor.
+  if (serviceField && serviceField.selectedOptions && subjectField) {
+    let suggested = subjectField.value === "" ? "" : null;
+    const keepSubject = () => { suggested = null; };
+    subjectField.addEventListener("input", keepSubject);
+    subjectField.addEventListener("change", keepSubject);
+    function suggestSubject(specific = "") {
+      if (suggested === null || subjectField.value !== suggested) return keepSubject();
+      const option = serviceField.selectedOptions[0];
+      suggested = option && option.value ? specific || "Preventivo – " + option.text.trim() : "";
+      subjectField.value = suggested;
+    }
+    if (canPreselect && serviceField.value) suggestSubject(initialSubject);
+    serviceField.addEventListener("change", () => suggestSubject());
+  }
+
   const serviceName = document.querySelector("#cd-service-name");
   const serviceHelp = document.querySelector("#cd-service-help");
   if (serviceField && serviceField.selectedOptions && serviceName && serviceHelp) {
     const defaultHelp = serviceHelp.textContent;
+    const tip = document.querySelector("#cd-service-tip");
+    const defaultTip = tip && tip.textContent;
     function updateServiceSummary() {
       const option = serviceField.selectedOptions[0];
       const label = option && option.value ? option.text.trim() : "";
+      if (tip) tip.textContent = (label && option.dataset.hint) || defaultTip;
       serviceName.textContent = label ? label + ". " : "";
       serviceHelp.textContent = label ? "Puoi cambiare servizio nel modulo." : defaultHelp;
     }
