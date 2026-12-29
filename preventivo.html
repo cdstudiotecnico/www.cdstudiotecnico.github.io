@@ -2,7 +2,7 @@
 <html lang="it">
 
   <head>
-  <script src="privacy-consent.js?v=20261215-2" data-gtm="GTM-TDC4FVDX" data-analytics="no"></script>
+  <script src="privacy-consent.js?v=20261229-1" data-sync-choice="yes" data-gtm="GTM-TDC4FVDX" data-analytics="no"></script>
 
 
           
@@ -294,7 +294,7 @@
 <span>WhatsApp</span></a></nav>
     <div class="cd-form-card">
       <div class="cd-form-card-heading"><h2>I tuoi dati</h2><p>Compila tutti i campi per consentirci di valutare la richiesta.</p></div>
-      <form action="https://formspree.io/f/xjkpnylz" method="POST" class="php-email-form" novalidate>
+      <form action="https://formspree.io/f/xjkpnylz" method="POST" class="php-email-form">
 
           <div class="cd-quote-fields">
 
@@ -333,7 +333,7 @@
               <label for="service-field" class="pb-2">Servizio richiesto</label>
               <select name="service" id="service-field" class="form-control" required>
         <option value="">Seleziona</option>
-        <option>Perizie Tecniche</option>
+        <option data-hint="Descrivi cosa va esaminato e a quale scopo.">Perizie Tecniche</option>
         <option data-hint="Indica il tipo di immobile, la superficie indicativa e lo scopo della stima.">Perizie di Stima</option>
         <option data-hint="Descrivi cosa va periziato e a quale scopo.">Perizie Giurate</option>
         <option data-hint="Descrivi il riscaldamento attuale e il distacco che vorresti realizzare.">Perizia distacco impianto termico condominiale</option>
@@ -341,19 +341,20 @@
         <option data-hint="Indica il tipo di immobile, la superficie indicativa e a cosa ti serve l’APE.">Certificazioni Energetiche (APE)</option>
         <option data-hint="Specifica il tipo di impianto e se i lavori sono previsti, in corso o conclusi.">Certificazioni Impianti (DICO)</option>
         <option>Fornitura ed Installazione Impianti</option>
-        <option>Progettazione</option>
+        <option data-hint="Descrivi l’opera da progettare e indica dove si trova.">Progettazione</option>
         <option data-hint="Descrivi la pratica o le modifiche apportate all’immobile.">Pratiche Urbanistiche e Catastali</option>
         <option data-hint="Descrivi la difformità e indica, se lo sai, quando sono stati eseguiti i lavori.">Sanatorie Urbanistiche</option>
         <option>Pratiche Autorizzazione Scarico</option>
         <option>Sicurezza Luoghi Lavoro (DVR,POS,PSC)</option>
         <option>Rilievi Topografici</option>       
-        <option>Ristrutturazioni</option>
+        <option data-hint="Indica il tipo di immobile e i lavori che vorresti eseguire.">Ristrutturazioni</option>
         <option data-hint="Descrivi l’intervento e, se i lavori sono conclusi, indica quando sono terminati.">Pratiche ENEA e Asseverazioni</option>
+        <option data-hint="Indica il tipo di intervento e la pratica o l’incentivo che vuoi valutare.">Pratiche GSE</option>
         <option>Pratiche Impianti Fotovoltaici</option>
         <option>Consulenza Tecnica di Parte (CTP)</option>
         <option>Modellazione Autocad</option>
         <option>Bonus Ristrutturazione/Risparmio Energetico</option>
-        <option>Consulenza Tecnica</option>
+        <option data-hint="Spiega quale problema vuoi risolvere e indica eventuali scadenze.">Consulenza Tecnica</option>
         <option>Altri Servizi Tecnici</option>
               </select>
             </div>
@@ -443,18 +444,40 @@ document.addEventListener("DOMContentLoaded", function () {
   let initialTip = "";
   if (canPreselect) {
     switch (requestedServices[0]) {
+      case "perizie-tecniche":
+        serviceField.value = "Perizie Tecniche";
+        initialSubject = "Preventivo perizia tecnica";
+        break;
+      case "ristrutturazioni":
+        serviceField.value = "Ristrutturazioni";
+        initialSubject = "Preventivo ristrutturazione";
+        break;
+      case "progettazione":
+        serviceField.value = "Progettazione";
+        initialSubject = "Preventivo progettazione";
+        break;
+      case "consulenza":
+        serviceField.value = "Consulenza Tecnica";
+        initialSubject = "Preventivo consulenza tecnica";
+        break;
+      case "gse":
+        serviceField.value = "Pratiche GSE";
+        initialSubject = "Preventivo pratica GSE";
+        break;
       case "perizie-giurate":
         serviceField.value = "Perizie Giurate";
         break;
       case "perizie-danni-infiltrazioni":
         serviceField.value = "Perizie danni e infiltrazioni";
+        initialSubject = "Perizia danni e infiltrazioni";
         break;
       case "distacco-termico":
         serviceField.value = "Perizia distacco impianto termico condominiale";
+        initialSubject = "Perizia distacco termico";
         break;
       case "stima-immobiliare":
         serviceField.value = "Perizie di Stima";
-        initialSubject = "Preventivo perizia di stima immobiliare";
+        initialSubject = "Preventivo stima immobiliare";
         break;
       case "catasto":
         serviceField.value = "Pratiche Urbanistiche e Catastali";
@@ -480,6 +503,7 @@ document.addEventListener("DOMContentLoaded", function () {
         break;
       case "ape":
         serviceField.value = "Certificazioni Energetiche (APE)";
+        initialSubject = "Preventivo APE";
         break;
       case "dico":
         serviceField.value = "Certificazioni Impianti (DICO)";

@@ -74,6 +74,58 @@ try {
   await page.getByRole('button', {name:'Preferenze cookie', exact:true}).click();
   await panel.getByRole('button', {name:'Salva preferenze'}).waitFor();
 
+  // No form submission. Use a fresh local session to exercise a change in a second tab.
+  await page.evaluate(() => localStorage.removeItem('cd_consent_v1'));
+  await page.goto(new URL('/preventivo.html?servizio=urbanistica', root).href, { waitUntil: 'load' });
+  const formCookies = page.locator('#cd-consent');
+  await formCookies.waitFor({state:'visible'});
+  const notice = formCookies.locator('a[href="privacy.html"]');
+  assert.equal(await notice.getAttribute('target'), '_blank');
+  assert.match(await notice.getAttribute('rel'), /noopener/);
+  const oldDoc = await page.locator('form #subject-field').elementHandle();
+  const otherPage = await context.newPage();
+  await otherPage.goto(new URL('/privacy.html', root).href, {waitUntil:'load'});
+  await otherPage.locator('#cd-consent [data-action="reject"]').click();
+  await page.locator('#cd-consent[hidden]').waitFor({state:'attached', timeout:5000});
+  assert.equal(await oldDoc.evaluate(el => el.isConnected), true, 'Form must stay open');
+  await otherPage.close();
+  await oldDoc.dispose();
+  await expectValue('Pratiche Urbanistiche e Catastali');
+  assert.equal(await page.locator('.php-email-form [required]').count(), 8);
+  assert.equal(await page.locator('.php-email-form[novalidate]').count(), 0);
+  const subject = page.locator('#subject-field');
+  await go('services.html');
+  const links = await page.locator('article a[href^="preventivo.html?servizio="]').evaluateAll(
+    list => list.map(link => link.getAttribute('href'))
+  );
+  for (const [service, expected] of [
+    ['perizie-tecniche', 'Perizie Tecniche'],
+    ['ristrutturazioni', 'Ristrutturazioni'],
+    ['progettazione', 'Progettazione'],
+    ['consulenza', 'Consulenza Tecnica'],
+    ['gse', 'Pratiche GSE'],
+    ['dico', 'Certificazioni Impianti (DICO)'],
+    ['urbanistica', 'Pratiche Urbanistiche e Catastali'],
+    ['enea', 'Pratiche ENEA e Asseverazioni'],
+    ['perizie-giurate', 'Perizie Giurate'],
+    ['perizie-danni-infiltrazioni', 'Perizie danni e infiltrazioni'],
+    ['distacco-termico', 'Perizia distacco impianto termico condominiale'],
+    ['stima-immobiliare', 'Perizie di Stima'],
+    ['catasto', 'Pratiche Urbanistiche e Catastali'],
+    ['sanatorie', 'Sanatorie Urbanistiche'],
+    ['docfa', 'Pratiche Urbanistiche e Catastali'],
+    ['ape', 'Certificazioni Energetiche (APE)'],
+  ]) {
+    const href = 'preventivo.html?servizio=' + service;
+    assert.ok(links.includes(href), href);
+    await go(href);
+    await expectValue(expected);
+    assert.ok((await subject.inputValue()).trim().length > 0);
+    await subject.fill('Oggetto personalizzato');
+    await field.selectOption({label:service === 'ape' ? 'Ristrutturazioni' : 'Certificazioni Energetiche (APE)'});
+    assert.equal(await subject.inputValue(), 'Oggetto personalizzato');
+  }
+
   await go('portfolio-perizia-stima-giurata-abitazione.html');
   await page.locator('a[href="preventivo.html?servizio=perizie-giurate"]').click();
   await page.waitForURL('**/preventivo.html?servizio=perizie-giurate');

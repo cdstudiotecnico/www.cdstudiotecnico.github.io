@@ -12,7 +12,16 @@
   gtag('consent','default',state(null));
   gtag('set','ads_data_redaction',true);
   gtag('set','allow_ad_personalization_signals',false);
-  try { const x=JSON.parse(localStorage.getItem(key)); if(x && x.version===1 && Date.now()-x.time>=0 && Date.now()-x.time<duration && typeof x.ads==='boolean' && typeof x.analytics==='boolean') choice=x; } catch (_) {}
+  function readChoice() {
+    try {
+      const x=JSON.parse(localStorage.getItem(key));
+      const age=Date.now()-x?.time;
+      if(x?.version===1 && age>=0 && age<duration &&
+         typeof x.ads==='boolean' && typeof x.analytics==='boolean') return x;
+    } catch (_) {}
+    return null;
+  }
+  choice=readChoice();
   let pending = false;
   if(config.success) {
     try {const x=JSON.parse(sessionStorage.getItem(leadKey)); sessionStorage.removeItem(leadKey); pending=!!(x && x.event===config.success && Date.now()-x.time>=0 && Date.now()-x.time<300000); } catch (_) {}
@@ -51,6 +60,14 @@
     const open=document.createElement('button');open.id='cd-cookie-settings';open.type='button';open.textContent='Preferenze cookie';const preferences=document.createElement('div');preferences.className='cd-cookie-preferences';preferences.appendChild(open);(document.querySelector('#footer .container')||document.querySelector('.thankyou-box')||document.querySelector('.page-wrapper')||document.querySelector('main')||document.body).appendChild(preferences);
     const panel=document.createElement('section'); panel.id='cd-consent';panel.setAttribute('role','region');panel.setAttribute('aria-label','Preferenze cookie');panel.hidden=!!choice;
     panel.innerHTML=`<h2>Privacy e preferenze cookie</h2><p>Utilizziamo strumenti necessari per il funzionamento del sito e, soltanto con il tuo consenso, strumenti Google per misurare ${hasAnalytics?'le visite e ':''}le campagne pubblicitarie. Puoi rifiutare senza limitare i servizi. <a href="privacy.html">Informativa privacy e cookie</a>.</p><div id="cd-options" hidden><label><input id="cd-ads" type="checkbox"> Misurazione pubblicitaria Google Ads</label>${hasAnalytics?'<label><input id="cd-analytics" type="checkbox"> Statistiche di navigazione Google Analytics</label>':''}</div><div class="cd-actions"><button type="button" data-action="reject" class="cd-primary">Rifiuta tutti</button><button type="button" data-action="accept" class="cd-primary">Accetta tutti</button><button type="button" data-action="custom">Personalizza</button><button type="button" data-action="save" hidden>Salva preferenze</button></div>`;
+    if (config.syncChoice === 'yes') {
+      const info = panel.querySelector('a[href="privacy.html"]');
+      if (info) {
+        info.target = '_blank';
+        info.rel = 'noopener noreferrer';
+        info.textContent += ' (nuova scheda)';
+      }
+    }
     document.body.appendChild(panel);
     const ads=panel.querySelector('#cd-ads'),analytics=panel.querySelector('#cd-analytics'),opts=panel.querySelector('#cd-options'),save=panel.querySelector('[data-action=save]');
     function showOptions(){opts.hidden=false;save.hidden=false;ads.checked=!!choice?.ads;if(analytics)analytics.checked=!!choice?.analytics;}
@@ -58,6 +75,31 @@
     function commit(a,b){const old=choice;choice={version:1,time:Date.now(),ads:a,analytics:hasAnalytics&&b};try{localStorage.setItem(key,JSON.stringify(choice));}catch(_){}gtag('consent','update',state(choice));clearCookies(choice);panel.hidden=true;open.focus({preventScroll:true});if(loaded&&old&&(old.ads!==choice.ads||old.analytics!==choice.analytics)){location.reload();return;}start();}
     panel.addEventListener('click',e=>{const action=e.target.dataset.action;if(action==='custom')showOptions();if(action==='reject')commit(false,false);if(action==='accept')commit(true,true);if(action==='save')commit(ads.checked,!!analytics?.checked);});
   }
-  window.addEventListener('storage',e=>{if(e.key===key||e.key===null)location.reload();});
+  window.addEventListener('storage',e=>{
+    if(e.key!==key && e.key!==null) return;
+    if(config.syncChoice!=='yes') {
+      location.reload();
+      return;
+    }
+    // Keep an unfinished quote open when another tab records a choice.
+    // If permission is withdrawn after tags have loaded, keep the full reset.
+    const next=readChoice();
+    if(loaded && (!next || (choice?.ads && !next.ads) ||
+        (hasAnalytics && choice?.analytics && !next.analytics))) {
+      location.reload();
+      return;
+    }
+    choice=next;
+    gtag('consent','update',state(choice));
+    clearCookies(choice || {ads:false,analytics:false});
+    start();
+    const panel=document.getElementById('cd-consent');
+    if(!panel) return;
+    panel.hidden=!!choice;
+    for(const name of ['ads','analytics']) {
+      const control=panel.querySelector('#cd-'+name);
+      if(control) control.checked=!!choice?.[name];
+    }
+  });
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();
