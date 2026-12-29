@@ -248,6 +248,8 @@
   <style>
     #header button.mobile-nav-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     #cd-message-help { display: block; margin-bottom: .5rem; color: #46596f; }
+    #preventivo #service-field { -webkit-appearance: menulist; appearance: auto; }
+    #preventivo .sent-message a { color: inherit; text-decoration: underline; }
   </style>
 </head>
 
@@ -373,7 +375,7 @@
             <div class="col-12 cd-form-submit">
               <div class="loading" role="status" style="display:none;">Invio in corso...</div>
               <div class="error-message" role="alert" aria-atomic="true" style="display:none; color:#fff; background:#8a1f2c;"></div>
-              <div class="sent-message" role="status" style="display:none; color:#fff; background:#176444;">Messaggio inviato con successo! Ti risponderemo al più presto.</div>
+              <div class="sent-message" role="status" style="display:none; color:#fff; background:#176444;">Richiesta già inviata. Ti risponderemo al più presto. <a href="preventivo.html">Richiedi un altro preventivo</a></div>
               <p class="cd-form-privacy">Prima di inviare la richiesta, consulta l’<a href="privacy.html" target="_blank" rel="noopener">informativa sulla privacy</a>.</p>
               <button type="submit" class="btn btn-primary">Invia richiesta di preventivo</button>
             </div>
@@ -461,7 +463,7 @@ document.addEventListener("DOMContentLoaded", function () {
         break;
       case "urbanistica":
         serviceField.value = "Pratiche Urbanistiche e Catastali";
-        initialSubject = "Preventivo pratica urbanistica o edilizia";
+        initialSubject = "Preventivo pratica urbanistica";
         initialTip = "Descrivi le opere previste o già eseguite e indica se hai un titolo edilizio.";
         break;
       case "sanatorie":
@@ -481,6 +483,7 @@ document.addEventListener("DOMContentLoaded", function () {
         break;
       case "dico":
         serviceField.value = "Certificazioni Impianti (DICO)";
+        initialSubject = "Preventivo DICO impianti";
         break;
     }
   }
