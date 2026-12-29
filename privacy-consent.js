@@ -61,11 +61,11 @@
     const panel=document.createElement('section'); panel.id='cd-consent';panel.setAttribute('role','region');panel.setAttribute('aria-label','Preferenze cookie');panel.hidden=!!choice;
     panel.innerHTML=`<h2>Privacy e preferenze cookie</h2><p>Utilizziamo strumenti necessari per il funzionamento del sito e, soltanto con il tuo consenso, strumenti Google per misurare ${hasAnalytics?'le visite e ':''}le campagne pubblicitarie. Puoi rifiutare senza limitare i servizi. <a href="privacy.html">Informativa privacy e cookie</a>.</p><div id="cd-options" hidden><label><input id="cd-ads" type="checkbox"> Misurazione pubblicitaria Google Ads</label>${hasAnalytics?'<label><input id="cd-analytics" type="checkbox"> Statistiche di navigazione Google Analytics</label>':''}</div><div class="cd-actions"><button type="button" data-action="reject" class="cd-primary">Rifiuta tutti</button><button type="button" data-action="accept" class="cd-primary">Accetta tutti</button><button type="button" data-action="custom">Personalizza</button><button type="button" data-action="save" hidden>Salva preferenze</button></div>`;
     if (config.syncChoice === 'yes') {
-      const info = panel.querySelector('a[href="privacy.html"]');
-      if (info) {
-        info.target = '_blank';
-        info.rel = 'noopener noreferrer';
-        info.textContent += ' (nuova scheda)';
+      const noticeLink = panel.querySelector('a[href="privacy.html"]');
+      if (noticeLink) {
+        noticeLink.target = '_blank';
+        noticeLink.rel = 'noopener noreferrer';
+        noticeLink.textContent += ' (nuova scheda)';
       }
     }
     document.body.appendChild(panel);
@@ -81,7 +81,7 @@
       location.reload();
       return;
     }
-    // Keep an unfinished quote open when another tab records a choice.
+    // Keep the form open when another tab records a choice.
     // If permission is withdrawn after tags have loaded, keep the full reset.
     const next=readChoice();
     if(loaded && (!next || (choice?.ads && !next.ads) ||
